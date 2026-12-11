@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "9a2ca0ee32875daa55a1a43cccb5ea95",
+  "priority": [
+    "wbd-hud",
+    "power-center",
+    "design-guidelines",
+    "smart-tv"
+  ]
+}

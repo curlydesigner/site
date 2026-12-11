@@ -45,7 +45,7 @@ in their desired order, for example:
 
     python3 scripts/portfolio_content.py create --project design-guidelines --project customer-satisfaction-kiosk --project colour-accessibility
 
-Run the creation command only in a private data checkout; never commit the resulting content/profiles/<id>.json to public Git. Its immutable ID
+Create or reuse content/profiles/<id>.json on develop. Commit only the validated public-safe configuration. Its immutable ID
 is derived from the ordered selection. Identical selections reuse a URL.
 The public page at /portfolio/p/<id>/ contains the same portfolio archive
 design and all existing projects, with the selected cards first. Each card
@@ -55,15 +55,17 @@ profile. The default homepage, archive and case studies are not personalized.
 Only the version, opaque selection ID and ordered project slugs belong in
 the profile config. Keep employer names, posting IDs, job descriptions,
 requirements, scores, notes, resume data and application state in the
-private job-hunt system. Profiles are public, unlisted and marked noindex;
+private job-hunt system. Profiles and their configuration files are public. Pages are marked noindex;
 they are NOT password-protected or confidential. Profile pages omit the
-inherited analytics snippet and suppress referrers. No public index of
-profile URLs is generated. The opaque ID is not an access-control token.
+inherited analytics snippet and suppress referrers. No website index of profile URLs is generated; Git exposes the configuration IDs. The opaque ID is not an access-control token.
 
 ## Build and publish
 
-Develop publishes to the existing here.now mount; master publishes the general
-website to GitHub Pages. Private profile selections are staged temporarily
-for here.now, never committed in public Git. Keep selections immutable and
-verify the exact public URL before private job-hunt handoff. See
-../docs/DEVELOPMENT-AND-RELEASE.md.
+Both environments build the tracked profile configurations directly from this
+repository. Develop publishes to the existing here.now mount; master publishes
+to GitHub Pages. The generic homepage, archive and all case studies remain
+unchanged. Profile pages retain the existing noindex/no-referrer and no
+analytics policy. Phase 1 may append only immutable selections on develop.
+Verify the exact here.now URL before private application handoff; never
+publish applicant or job mappings to this public repository.
+See ../docs/DEVELOPMENT-AND-RELEASE.md and ../docs/PROFILE-INTEGRATION.md.

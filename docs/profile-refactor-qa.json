@@ -1,0 +1,132 @@
+{
+  "source_tree": "81a8e6742dac1901f225321bc8a1b3368141c4e6",
+  "catalog": {
+    "projects": 15,
+    "verified_evidence": 80,
+    "skills": 23
+  },
+  "prior_public_files": 453,
+  "identical_public_files": 453,
+  "new_profile_files": 1,
+  "profile_bytes": 36240,
+  "total_test_distribution_bytes": 292766896,
+  "static_validation": {
+    "html": 97,
+    "local_references": 2328,
+    "projects": 15,
+    "profiles": 1,
+    "issues": 0
+  },
+  "browser_checks": [
+    {
+      "name": "profile order and all 15 cards at 1440",
+      "ok": true,
+      "details": {
+        "cards": [
+          "design-guidelines",
+          "customer-satisfaction-kiosk",
+          "colour-accessibility",
+          "wbd-hud",
+          "smart-tv",
+          "bb-brand",
+          "empty-data",
+          "labella-umbrella",
+          "wizits",
+          "tjx-market",
+          "sharplight",
+          "bwin",
+          "power-center",
+          "Interior-Illustrations",
+          "3d-exhibition"
+        ],
+        "active": "Portfolio",
+        "robots": "noindex,nofollow",
+        "referrer": "no-referrer",
+        "width": 1428
+      }
+    },
+    {
+      "name": "profile privacy at 1440",
+      "ok": true
+    },
+    {
+      "name": "all local images load at 1440",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "profile order and all 15 cards at 390",
+      "ok": true,
+      "details": {
+        "cards": [
+          "design-guidelines",
+          "customer-satisfaction-kiosk",
+          "colour-accessibility",
+          "wbd-hud",
+          "smart-tv",
+          "bb-brand",
+          "empty-data",
+          "labella-umbrella",
+          "wizits",
+          "tjx-market",
+          "sharplight",
+          "bwin",
+          "power-center",
+          "Interior-Illustrations",
+          "3d-exhibition"
+        ],
+        "active": "Portfolio",
+        "robots": "noindex,nofollow",
+        "referrer": "no-referrer",
+        "width": 378
+      }
+    },
+    {
+      "name": "profile privacy at 390",
+      "ok": true
+    },
+    {
+      "name": "all local images load at 390",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "tailored filter keeps priority",
+      "ok": true,
+      "details": [
+        "design-guidelines",
+        "colour-accessibility",
+        "wbd-hud",
+        "smart-tv",
+        "bb-brand"
+      ]
+    },
+    {
+      "name": "first tailored card opens canonical case study",
+      "ok": true,
+      "details": "/portfolio/portfolio/published/design-guidelines.html"
+    },
+    {
+      "name": "default archive remains original order",
+      "ok": true,
+      "details": [
+        "wbd-hud",
+        "smart-tv",
+        "colour-accessibility",
+        "bb-brand",
+        "design-guidelines",
+        "empty-data",
+        "labella-umbrella",
+        "customer-satisfaction-kiosk",
+        "wizits",
+        "tjx-market",
+        "sharplight",
+        "bwin",
+        "power-center",
+        "Interior-Illustrations",
+        "3d-exhibition"
+      ]
+    }
+  ],
+  "scope": "Temporary local profile and native Firefox preview. Test profile not published or included in main. Existing optimized files compared by SHA-256."
+}

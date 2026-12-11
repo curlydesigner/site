@@ -40,7 +40,6 @@ jobs:
           python3 tests/test_portfolio_content.py
           python3 scripts/build.py --mount '' --origin https://curlydesigner.com
           python3 scripts/validate.py --mount '' --origin https://curlydesigner.com
-          test ! -d dist/p
           printf '%s\n' curlydesigner.com > dist/CNAME
           touch dist/.nojekyll
       - name: Upload validated Pages artifact
@@ -53,9 +52,11 @@ jobs:
       - name: Verify public site
         run: |
           set -euo pipefail
-          for file in index.html portfolio.html portfolio/published/wbd-hud.html assets/css/style.css assets/data/portfolio-projects.json; do
+          shopt -s nullglob
+          for file in index.html portfolio.html portfolio/published/wbd-hud.html assets/css/style.css assets/data/portfolio-projects.json dist/p/*/index.html; do
+            file="${file#dist/}"
             url="https://curlydesigner.com/$file"
-            if [ "$file" = index.html ]; then url=https://curlydesigner.com/; fi
+            if [ "$file" = index.html ]; then url=https://curlydesigner.com/; elif [[ "$file" == p/*/index.html ]]; then url="https://curlydesigner.com/${file%index.html}"; fi
             expected="$(sha256sum "dist/$file" | cut -d' ' -f1)"
             matched=false
             for attempt in {1..12}; do

@@ -1,0 +1,154 @@
+{
+  "source_revision": "d8372e7a29cc884d357da93febc33d766f8e7728",
+  "checks": [
+    {
+      "path": "about.html",
+      "source_sha": "b9b9d637983b42a9f5861200b7957c34bd818a10",
+      "live_sha": "b9b9d637983b42a9f5861200b7957c34bd818a10",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "source_sha": "cf257bf3764bd986ca4294ee0af1b12e136ec311",
+      "live_sha": "cf257bf3764bd986ca4294ee0af1b12e136ec311",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio.html",
+      "source_sha": "75860d5541212a6e3d551def5d66ef050957cdc9",
+      "live_sha": "75860d5541212a6e3d551def5d66ef050957cdc9",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/index.html",
+      "source_sha": "f29062df64fa15f7b8c76212380ba68b8baebc92",
+      "live_sha": "f29062df64fa15f7b8c76212380ba68b8baebc92",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/3d-exhibition.html",
+      "source_sha": "8dc67df82a3c594356dbf10ef9c0f04a5ec88a4a",
+      "live_sha": "8dc67df82a3c594356dbf10ef9c0f04a5ec88a4a",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/Interior-Illustrations.html",
+      "source_sha": "187812f6e78a120dc83db83994ece6ff2a9d2a4b",
+      "live_sha": "187812f6e78a120dc83db83994ece6ff2a9d2a4b",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/bb-brand.html",
+      "source_sha": "26ac202d60291ffa982f1e09e57813a24520f8ba",
+      "live_sha": "26ac202d60291ffa982f1e09e57813a24520f8ba",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/bwin.html",
+      "source_sha": "9a475a6a0d860a2af2f6dc9861a9a4e6497daf63",
+      "live_sha": "9a475a6a0d860a2af2f6dc9861a9a4e6497daf63",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/colour-accessibility.html",
+      "source_sha": "765dfe958ce75fe443de57b226492c0080050719",
+      "live_sha": "765dfe958ce75fe443de57b226492c0080050719",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/customer-satisfaction-kiosk.html",
+      "source_sha": "e31f9d1cb047118a79530da75c4b851be67364bd",
+      "live_sha": "e31f9d1cb047118a79530da75c4b851be67364bd",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/design-guidelines.html",
+      "source_sha": "fd50778b9012bec2416bb01257d4c6798d53d84e",
+      "live_sha": "fd50778b9012bec2416bb01257d4c6798d53d84e",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/empty-data.html",
+      "source_sha": "1a24bbcdc7ce984ba1bfb0aac1cfd575a708bcfb",
+      "live_sha": "1a24bbcdc7ce984ba1bfb0aac1cfd575a708bcfb",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/labella-umbrella.html",
+      "source_sha": "2347c71af2d819cda90cc659ccd3b27c9ec39837",
+      "live_sha": "2347c71af2d819cda90cc659ccd3b27c9ec39837",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/power-center.html",
+      "source_sha": "dbad9727a18e5296bfba63f9cb3d1cda65c7551b",
+      "live_sha": "dbad9727a18e5296bfba63f9cb3d1cda65c7551b",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/sharplight.html",
+      "source_sha": "c6434e323e0545b7abc393b058a50915d09b518f",
+      "live_sha": "c6434e323e0545b7abc393b058a50915d09b518f",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/smart-tv.html",
+      "source_sha": "3e671c0e3e0c9ba9ccc9cc668f765aeb5ae60769",
+      "live_sha": "3e671c0e3e0c9ba9ccc9cc668f765aeb5ae60769",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/tjx-market.html",
+      "source_sha": "b44074bdb44e3f7bf0b6d0ec5c785bea9b6ca4d0",
+      "live_sha": "b44074bdb44e3f7bf0b6d0ec5c785bea9b6ca4d0",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/wbd-hud.html",
+      "source_sha": "ed4bcba23b72d3982f878f94576cc60ac1315542",
+      "live_sha": "ed4bcba23b72d3982f878f94576cc60ac1315542",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "portfolio/published/wizits.html",
+      "source_sha": "2d50a815f34cd853ed12d53a993d2a1ae44d16a1",
+      "live_sha": "2d50a815f34cd853ed12d53a993d2a1ae44d16a1",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "resume.html",
+      "source_sha": "a5ec79eede2b2550fa3584fe655253e92129e0a1",
+      "live_sha": "a5ec79eede2b2550fa3584fe655253e92129e0a1",
+      "http": 200,
+      "match": true
+    },
+    {
+      "path": "teaching.html",
+      "source_sha": "4f9ee06256dde40e7713db013107ea42d25f9bd6",
+      "live_sha": "4f9ee06256dde40e7713db013107ea42d25f9bd6",
+      "http": 200,
+      "match": true
+    }
+  ],
+  "matched": 21,
+  "total": 21
+}

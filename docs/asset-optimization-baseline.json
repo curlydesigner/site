@@ -1,0 +1,272 @@
+{
+  "input_files": 826,
+  "output_files": 453,
+  "input_bytes": 710318716,
+  "output_bytes": 292730656,
+  "excluded_images": 373,
+  "excluded_image_bytes": 326201329,
+  "converted_images": 196,
+  "conversion_modes": {
+    "lossless": 167,
+    "high-quality": 29
+  },
+  "image_conversion_bytes_saved": 91387281,
+  "minimum_photo_psnr_db": 42.084,
+  "dynamic_images_retained": 17,
+  "source_tree": "81a8e6742dac1901f225321bc8a1b3368141c4e6",
+  "static_validation": {
+    "html_files": 96,
+    "local_references": 2267,
+    "catalog_projects": 15,
+    "issues": 0
+  },
+  "note": "Build evidence on Raspberry Pi using Pillow 11.1.0; output bytes may vary slightly across codec platforms. Original source tree unchanged.",
+  "browser_qa": {
+    "browser": "Firefox headless",
+    "build_revision": "8e93d749645a7caaca7ac31678412795521aee13",
+    "representative_viewport_comparisons": [
+      {
+        "page": "home",
+        "width": 1440,
+        "height": 900,
+        "rgb_mae": 0.01334259,
+        "pixel_identical": false
+      },
+      {
+        "page": "archive",
+        "width": 1440,
+        "height": 900,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "case",
+        "width": 1440,
+        "height": 900,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "home",
+        "width": 768,
+        "height": 1024,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "archive",
+        "width": 768,
+        "height": 1024,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "case",
+        "width": 768,
+        "height": 1024,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "home",
+        "width": 390,
+        "height": 844,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "archive",
+        "width": 390,
+        "height": 844,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      },
+      {
+        "page": "case",
+        "width": 390,
+        "height": 844,
+        "rgb_mae": 0.0,
+        "pixel_identical": true
+      }
+    ],
+    "case_studies": [
+      {
+        "page": "3d-exhibition",
+        "ready": true,
+        "loaded": true,
+        "localImages": 50,
+        "failed": []
+      },
+      {
+        "page": "bb-brand",
+        "ready": true,
+        "loaded": true,
+        "localImages": 40,
+        "failed": []
+      },
+      {
+        "page": "bwin",
+        "ready": true,
+        "loaded": true,
+        "localImages": 41,
+        "failed": []
+      },
+      {
+        "page": "colour-accessibility",
+        "ready": true,
+        "loaded": true,
+        "localImages": 61,
+        "failed": []
+      },
+      {
+        "page": "customer-satisfaction-kiosk",
+        "ready": true,
+        "loaded": true,
+        "localImages": 40,
+        "failed": []
+      },
+      {
+        "page": "design-guidelines",
+        "ready": true,
+        "loaded": true,
+        "localImages": 52,
+        "failed": []
+      },
+      {
+        "page": "empty-data",
+        "ready": true,
+        "loaded": true,
+        "localImages": 57,
+        "failed": []
+      },
+      {
+        "page": "Interior-Illustrations",
+        "ready": true,
+        "loaded": true,
+        "localImages": 40,
+        "failed": []
+      },
+      {
+        "page": "labella-umbrella",
+        "ready": true,
+        "loaded": true,
+        "localImages": 38,
+        "failed": []
+      },
+      {
+        "page": "power-center",
+        "ready": true,
+        "loaded": true,
+        "localImages": 41,
+        "failed": []
+      },
+      {
+        "page": "sharplight",
+        "ready": true,
+        "loaded": true,
+        "localImages": 42,
+        "failed": []
+      },
+      {
+        "page": "smart-tv",
+        "ready": true,
+        "loaded": true,
+        "localImages": 52,
+        "failed": []
+      },
+      {
+        "page": "tjx-market",
+        "ready": true,
+        "loaded": true,
+        "localImages": 36,
+        "failed": []
+      },
+      {
+        "page": "wbd-hud",
+        "ready": true,
+        "loaded": true,
+        "localImages": 58,
+        "failed": []
+      },
+      {
+        "page": "wizits",
+        "ready": true,
+        "loaded": true,
+        "localImages": 52,
+        "failed": []
+      }
+    ],
+    "dynamic_slides": [
+      {
+        "slide": 1,
+        "loaded": true
+      },
+      {
+        "slide": 2,
+        "loaded": true
+      },
+      {
+        "slide": 3,
+        "loaded": true
+      },
+      {
+        "slide": 4,
+        "loaded": true
+      },
+      {
+        "slide": 5,
+        "loaded": true
+      },
+      {
+        "slide": 6,
+        "loaded": true
+      },
+      {
+        "slide": 7,
+        "loaded": true
+      },
+      {
+        "slide": 8,
+        "loaded": true
+      },
+      {
+        "slide": 9,
+        "loaded": true
+      },
+      {
+        "slide": 10,
+        "loaded": true
+      },
+      {
+        "slide": 11,
+        "loaded": true
+      },
+      {
+        "slide": 12,
+        "loaded": true
+      },
+      {
+        "slide": 13,
+        "loaded": true
+      },
+      {
+        "slide": 14,
+        "loaded": true
+      },
+      {
+        "slide": 15,
+        "loaded": true
+      },
+      {
+        "slide": 16,
+        "loaded": true
+      },
+      {
+        "slide": 17,
+        "loaded": true
+      }
+    ],
+    "mounted_http_errors": 0,
+    "scope": "Representative viewport comparison and DOM image loading for all 15 published case studies; not exhaustive visual comparisons of every scroll position, animation, or external asset."
+  }
+}

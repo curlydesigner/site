@@ -1,0 +1,285 @@
+{
+  "source_revision": "d8372e7a29cc884d357da93febc33d766f8e7728",
+  "visual_build_revision": "8fad9c9534df2b42eb1a1f2cb45edc603ec1139b",
+  "browser": "Firefox 148.0.2",
+  "viewport_comparisons": [
+    {
+      "page": "home",
+      "width": 1440,
+      "height": 900,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 6.816e-05,
+      "difference_bounds": [
+        712,
+        850,
+        715,
+        854
+      ]
+    },
+    {
+      "page": "archive",
+      "width": 1440,
+      "height": 900,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "case",
+      "width": 1440,
+      "height": 900,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "height": 1024,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "archive",
+      "width": 768,
+      "height": 1024,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "case",
+      "width": 768,
+      "height": 1024,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "height": 844,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    },
+    {
+      "page": "archive",
+      "width": 390,
+      "height": 844,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.96975635,
+      "difference_bounds": [
+        21,
+        681,
+        249,
+        844
+      ]
+    },
+    {
+      "page": "case",
+      "width": 390,
+      "height": 844,
+      "ready": true,
+      "matching_headings": true,
+      "matching_navigation": true,
+      "matching_width": true,
+      "matching_card_count": true,
+      "broken_visible_images": 0,
+      "rgb_mae": 0.0,
+      "difference_bounds": null
+    }
+  ],
+  "synchronized_mobile_archive": {
+    "rgb_mae": 0,
+    "pixel_identical": true
+  },
+  "filter_and_navigation_checks": [
+    {
+      "name": "archive filter design-systems",
+      "ok": true,
+      "details": [
+        "wbd-hud",
+        "smart-tv",
+        "colour-accessibility",
+        "bb-brand",
+        "design-guidelines"
+      ]
+    },
+    {
+      "name": "archive filter enterprise-systems",
+      "ok": true,
+      "details": [
+        "colour-accessibility",
+        "design-guidelines",
+        "empty-data",
+        "power-center"
+      ]
+    },
+    {
+      "name": "archive filter accessibility",
+      "ok": true,
+      "details": [
+        "wbd-hud",
+        "colour-accessibility"
+      ]
+    },
+    {
+      "name": "archive filter 3d",
+      "ok": true,
+      "details": [
+        "Interior-Illustrations",
+        "3d-exhibition"
+      ]
+    },
+    {
+      "name": "archive filter visual-storytelling",
+      "ok": true,
+      "details": [
+        "colour-accessibility",
+        "bb-brand",
+        "design-guidelines",
+        "empty-data",
+        "labella-umbrella",
+        "customer-satisfaction-kiosk",
+        "wizits",
+        "tjx-market",
+        "sharplight",
+        "bwin",
+        "power-center",
+        "Interior-Illustrations",
+        "3d-exhibition"
+      ]
+    },
+    {
+      "name": "archive filter research",
+      "ok": true,
+      "details": [
+        "wbd-hud",
+        "smart-tv",
+        "colour-accessibility",
+        "customer-satisfaction-kiosk"
+      ]
+    },
+    {
+      "name": "archive filter product-design",
+      "ok": true,
+      "details": [
+        "wbd-hud",
+        "smart-tv",
+        "colour-accessibility",
+        "design-guidelines",
+        "empty-data",
+        "labella-umbrella",
+        "customer-satisfaction-kiosk",
+        "wizits",
+        "tjx-market",
+        "power-center"
+      ]
+    },
+    {
+      "name": "portfolio search",
+      "ok": false,
+      "details": "trigger not found"
+    },
+    {
+      "name": "project card opens canonical study",
+      "ok": true,
+      "details": "/portfolio/portfolio/published/wbd-hud.html"
+    },
+    {
+      "name": "mobile menu opens",
+      "ok": true
+    },
+    {
+      "name": "mobile menu closes",
+      "ok": true
+    }
+  ],
+  "case_navigation_checks": [
+    {
+      "name": "original search availability preserved",
+      "ok": true,
+      "details": [
+        false,
+        false
+      ]
+    },
+    {
+      "name": "all case-study navigation projects preserved",
+      "ok": true
+    },
+    {
+      "name": "case-study section links preserved",
+      "ok": true
+    },
+    {
+      "name": "project switcher opens",
+      "ok": true
+    },
+    {
+      "name": "project switcher closes",
+      "ok": true
+    },
+    {
+      "name": "next project opens",
+      "ok": true,
+      "details": "/portfolio/portfolio/published/smart-tv.html"
+    },
+    {
+      "name": "project card opens canonical study",
+      "ok": true,
+      "details": "/portfolio/portfolio/published/wbd-hud.html"
+    },
+    {
+      "name": "mobile menu opens",
+      "ok": true
+    },
+    {
+      "name": "mobile menu closes",
+      "ok": true
+    }
+  ],
+  "scope": "Representative viewport captures, source vs mounted build; interaction checks include archive-slug build fix. Original global header removes legacy search trigger on both versions. Not full-page or all-case-study visual approval."
+}

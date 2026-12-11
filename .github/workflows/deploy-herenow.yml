@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/develop' && vars.PORTFOLIO_HERENOW_ENABLED == 'true'
+    if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -21,23 +21,10 @@ jobs:
       - name: Check deployment configuration
         env:
           HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
-          PROFILE_REPOSITORY: ${{ secrets.PORTFOLIO_PROFILE_REPOSITORY }}
-          PROFILE_TOKEN: ${{ secrets.PORTFOLIO_PROFILES_TOKEN }}
         run: |
           set -euo pipefail
           test -n "$HERENOW_API_KEY" || { echo 'Configure HERENOW_API_KEY'; exit 1; }
-          test -n "$PROFILE_REPOSITORY" || { echo 'Configure PORTFOLIO_PROFILE_REPOSITORY'; exit 1; }
-          test -n "$PROFILE_TOKEN" || { echo 'Configure PORTFOLIO_PROFILES_TOKEN'; exit 1; }
           test "$(cat .herenow/site-slug)" = quartz-basin-k87p
-      - name: Checkout private profile selections
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: ${{ secrets.PORTFOLIO_PROFILE_REPOSITORY }}
-          token: ${{ secrets.PORTFOLIO_PROFILES_TOKEN }}
-          ref: main
-          path: .private-profile-source
-          sparse-checkout: content/profiles
-          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
@@ -51,9 +38,8 @@ jobs:
           python3 tests/test_hosting.py
           python3 tests/test_assets.py
           python3 tests/test_portfolio_content.py
-          python3 scripts/stage_profiles.py .private-profile-source/content/profiles
-          python3 scripts/build.py --development 2>&1 | sed -E 's/[a-f0-9]{32}/[profile-id]/g'
-          python3 scripts/validate.py --development 2>&1 | sed -E 's/[a-f0-9]{32}/[profile-id]/g'
+          python3 scripts/build.py --development
+          python3 scripts/validate.py --development
       - name: Verify hosting identity and retention
         env:
           HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}

@@ -1,21 +1,25 @@
 # Portfolio agent instructions
 
-- Canonical public repository: curlydesigner/site. Develop on develop, deploy
-  to the existing https://studio.curlydesigner.com/portfolio/ here.now mount,
-  review, and obtain explicit owner approval before merging to master.
-  Master deploys https://curlydesigner.com/ using GitHub Pages.
+- Canonical source and public profiles: curlydesigner/site. Work on develop;
+  GitHub Actions deploys it to the existing
+  https://studio.curlydesigner.com/portfolio/ mount. Review changes there
+  and obtain explicit owner approval before promotion to master.
+  Master deploys https://curlydesigner.com/ through GitHub Pages.
   Read docs/DEVELOPMENT-AND-RELEASE.md first.
 - Maintain one static HTML/CSS/JS source, project catalog and shared templates.
   No framework migration or redesign without approval. Preserve image masters,
   quality thresholds, routes, layouts, responsive behavior and interactions.
-- This is public Git. Never commit private profile configurations, applicant
-  records, credentials, private history, drafts or private handoff records.
-  Private selections are staged only in the ephemeral here.now runner.
-  Preserve their immutable IDs and existing URLs. Master serves the general
-  portfolio only. Do not treat noindex as privacy.
+- Profiles are public. Commit only immutable validated version-1 selection
+  JSON (id and priority slugs) on develop. Never commit applicant/employer
+  mappings, posting details, credentials, private history, drafts or private
+  handoff records. Preserve every issued profile URL. Phase 1 may append only
+  these configs; do not change website code or promote master on its behalf.
+- Both builds generate the tracked profiles without any other repository.
+  Profile pages retain noindex/no-referrer and omit analytics. Do not treat
+  these controls or opaque IDs as privacy. No public website profile index.
 - Preserve here.now site quartz-basin-k87p and its /portfolio mount.
-  Never create a replacement site, mutate the Studio root or mounts, or use
-  raw-file upload as a workaround.
+  Never create a replacement site, mutate Studio root or mounts, or publish
+  through a raw-file workaround or the retired legacy publisher.
 - Actions are deployment-only: master Pages and develop here.now. No standalone
   CI, scheduled discovery or duplicate publishers.
 - Never execute sudo, including wrappers or remote approval panels.
