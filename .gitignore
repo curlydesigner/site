@@ -1,3 +1,6 @@
-.history
-.asset-cache
-_site
+dist/
+__pycache__/
+.DS_Store
+dist-assets.json
+.private-profile-source/
+.herenow-skill/

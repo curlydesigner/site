@@ -1,0 +1,85 @@
+name: Deploy development portfolio to here.now
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-herenow-development
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/develop' && vars.PORTFOLIO_HERENOW_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout public website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check deployment configuration
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+          PROFILE_REPOSITORY: ${{ secrets.PORTFOLIO_PROFILE_REPOSITORY }}
+          PROFILE_TOKEN: ${{ secrets.PORTFOLIO_PROFILES_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$HERENOW_API_KEY" || { echo 'Configure HERENOW_API_KEY'; exit 1; }
+          test -n "$PROFILE_REPOSITORY" || { echo 'Configure PORTFOLIO_PROFILE_REPOSITORY'; exit 1; }
+          test -n "$PROFILE_TOKEN" || { echo 'Configure PORTFOLIO_PROFILES_TOKEN'; exit 1; }
+          test "$(cat .herenow/site-slug)" = quartz-basin-k87p
+      - name: Checkout private profile selections
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ secrets.PORTFOLIO_PROFILE_REPOSITORY }}
+          token: ${{ secrets.PORTFOLIO_PROFILES_TOKEN }}
+          ref: main
+          path: .private-profile-source
+          sparse-checkout: content/profiles
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Install pinned image optimizer
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Validate and build
+        run: |
+          set -euo pipefail
+          python3 tests/test_build.py
+          python3 tests/test_hosting.py
+          python3 tests/test_assets.py
+          python3 tests/test_portfolio_content.py
+          python3 scripts/stage_profiles.py .private-profile-source/content/profiles
+          python3 scripts/build.py --development 2>&1 | sed -E 's/[a-f0-9]{32}/[profile-id]/g'
+          python3 scripts/validate.py --development 2>&1 | sed -E 's/[a-f0-9]{32}/[profile-id]/g'
+      - name: Verify hosting identity and retention
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: python3 scripts/verify_hosting.py
+      - name: Checkout pinned official publisher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: heredotnow/skill
+          ref: 8ec223e927bb2247636aa0653536f63385f05298
+          path: .herenow-skill
+          persist-credentials: false
+      - name: Publish development portfolio
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: |
+          set -euo pipefail
+          RECEIPT="$(mktemp)"
+          trap 'rm -f "$RECEIPT"' EXIT
+          if ! bash .herenow-skill/skills/here-now/scripts/publish.sh dist --slug quartz-basin-k87p --client github-actions/portfolio > "$RECEIPT" 2>&1; then
+            echo 'Publisher reported failure; reconcile the exact current version and live bytes before retry.'
+            exit 1
+          fi
+          grep -Fxq 'publish_result.slug=quartz-basin-k87p' "$RECEIPT"
+          grep -Fxq 'publish_result.auth_mode=authenticated' "$RECEIPT"
+          grep -Fxq 'publish_result.persistence=permanent' "$RECEIPT"
+      - name: Verify live publication
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: python3 scripts/verify_hosting.py --live

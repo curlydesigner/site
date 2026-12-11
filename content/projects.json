@@ -1,0 +1,620 @@
+[
+  {
+    "title": "WBD HUD",
+    "category": "Interaction Design",
+    "description": "A dense game HUD system focused on navigation clarity, tile maps, accessibility, and reusable patterns.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/wb-feaut-img.png",
+    "url": "/wbd-hud",
+    "slug": "wbd-hud",
+    "file": "wbd-hud.html",
+    "imageAlt": "Preview of the WBD game HUD navigation case study",
+    "cardTitle": "HUD Navigation Architecture | Design System | Accessibility - for WB Game",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Gaming & IxD",
+      "Design System",
+      "Data Visualization",
+      "Info Architecture",
+      "UX Research"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "product-design",
+        "quote": "Delivered user flows, IA frameworks, wireframes, prototypes, and UX patterns"
+      },
+      {
+        "skill": "design-systems",
+        "quote": "Grayscale Design System"
+      },
+      {
+        "skill": "accessibility",
+        "quote": "Improving contrast, reach, labels, and texture cues"
+      },
+      {
+        "skill": "interaction-design",
+        "quote": "Create a predictable interaction model"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "Restructuring the HUD into clear zones"
+      },
+      {
+        "skill": "gaming",
+        "quote": "high-density gameplay interfaces for AAA strategy games"
+      },
+      {
+        "skill": "ux-research",
+        "quote": "Grounding the system in player behavior, gameplay flow, and visual direction."
+      },
+      {
+        "skill": "data-visualization",
+        "quote": "Tile Map Optimization"
+      },
+      {
+        "skill": "cross-platform",
+        "quote": "mobile, tablet, and desktop screens"
+      },
+      {
+        "skill": "prototyping",
+        "quote": "wireframes, prototypes, and UX patterns"
+      }
+    ]
+  },
+  {
+    "title": "Smart TV UX",
+    "category": "Interaction Design",
+    "description": "Visual-first interaction concepts for cross-device TV experiences and re-engagement flows.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_tv-samsung.png",
+    "url": "/smart-tv",
+    "slug": "smart-tv",
+    "file": "smart-tv.html",
+    "imageAlt": "Preview of a Smart TV interaction design case study",
+    "cardTitle": "Smart TV · Interaction Systems · Cross-Device UX",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Design System",
+      "Data Visualization",
+      "Info Architecture",
+      "UX Research"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "interaction-design",
+        "quote": "Senior Interaction Designer for a system-level re-engagement concept for Smart TV"
+      },
+      {
+        "skill": "media-entertainment",
+        "quote": "re-engagement system"
+      },
+      {
+        "skill": "ux-research",
+        "quote": "What does the research reveal?"
+      },
+      {
+        "skill": "product-design",
+        "quote": "system-level re-engagement concept"
+      }
+    ]
+  },
+  {
+    "title": "Dark Theme",
+    "category": "Accessibility",
+    "description": "BlackBerry dark and light theme guidelines shaped around contrast, readability, and inclusive UX.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_bberry_color1.png",
+    "url": "/colour-accessibility",
+    "slug": "colour-accessibility",
+    "file": "colour-accessibility.html",
+    "imageAlt": "Preview of BlackBerry dark theme accessibility guidelines",
+    "cardTitle": "Dark vs Lights Design System BlackBerry",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Gaming & IxD",
+      "Illustrations",
+      "Design System",
+      "Data Visualization",
+      "UX Research"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "accessibility",
+        "quote": "Established theme-aware contrast and color rules"
+      },
+      {
+        "skill": "design-systems",
+        "quote": "Created a unified dark and light theme system"
+      },
+      {
+        "skill": "security",
+        "quote": "secure HUB+ apps across mobile, tablet, and desktop"
+      },
+      {
+        "skill": "cross-platform",
+        "quote": "across mobile, tablet, and desktop"
+      },
+      {
+        "skill": "ux-research",
+        "quote": "Evaluated interaction patterns, usability friction, and accessibility differences"
+      },
+      {
+        "skill": "product-design",
+        "quote": "Senior UX/UI Product Designer"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "leading system design and scalable IA"
+      }
+    ]
+  },
+  {
+    "title": "BlackBerry Brand",
+    "category": "Branding",
+    "description": "Packaging and brand marketing guidelines across product, print, and visual identity touchpoints.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_bberry_poster2.png",
+    "url": "/bb-brand",
+    "slug": "bb-brand",
+    "file": "bb-brand.html",
+    "imageAlt": "Preview of BlackBerry brand packaging guidelines",
+    "cardTitle": "Design for Brand Marketing",
+    "cardTags": [
+      "Brand Marketing",
+      "Illustrations",
+      "Design System"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "branding",
+        "quote": "Brand identity, layout and industry Standards"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "Brand consistency and Typography"
+      }
+    ]
+  },
+  {
+    "title": "Design System",
+    "category": "Design Systems",
+    "description": "Enterprise web UI guidelines for dashboards, components, empty states, and accessibility rules.",
+    "image": "/assets/posts/2021-06-29-p_bsims_web_guideline/fp_ph_bberry_bsimsportala.png",
+    "url": "/design-guidelines",
+    "slug": "design-guidelines",
+    "file": "design-guidelines.html",
+    "imageAlt": "Preview of enterprise web UI design system guidelines",
+    "cardTitle": "Web UI Design System",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Design System",
+      "Illustrations",
+      "Data Visualization",
+      "Info Architecture"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "enterprise",
+        "quote": "Clarifying complex enterprise workflows across security, communication, and device management."
+      },
+      {
+        "skill": "design-systems",
+        "quote": "Reusable components, contrast, light and dark themes"
+      },
+      {
+        "skill": "accessibility",
+        "quote": "state clarity beyond color alone"
+      },
+      {
+        "skill": "ux-research",
+        "quote": "Research, journeys, information architecture, and task flows"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "Mapping entry points, dashboard paths, settings, details, and recovery."
+      },
+      {
+        "skill": "data-visualization",
+        "quote": "Dense operational data"
+      },
+      {
+        "skill": "cross-platform",
+        "quote": "Desktop, web, and mobile patterns"
+      },
+      {
+        "skill": "product-design",
+        "quote": "Turning research findings into reusable product rules."
+      },
+      {
+        "skill": "interaction-design",
+        "quote": "Testing labels, states, flows, and hierarchy across platforms."
+      },
+      {
+        "skill": "security",
+        "quote": "Security, status, permissions, recovery, and data-heavy product experiences."
+      }
+    ]
+  },
+  {
+    "title": "Empty Data",
+    "category": "Illustration",
+    "description": "Onboarding and empty-state illustrations that guide users through first-use product moments.",
+    "image": "/assets/posts/2021-01-01-b_EmptyData_Illustrations/fp_ph_bberry_emptydata.png",
+    "url": "/empty-data",
+    "slug": "empty-data",
+    "file": "empty-data.html",
+    "imageAlt": "Preview of onboarding and empty-state illustration work",
+    "cardTitle": "Data Illustrations",
+    "cardTags": [
+      "Illustrations",
+      "UX/UI Product Design",
+      "Data Visualization"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "onboarding",
+        "quote": "Consistent layout for onboarding screens"
+      },
+      {
+        "skill": "design-systems",
+        "quote": "Part of a Design System"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "Unified Illustrations for all apps"
+      },
+      {
+        "skill": "product-design",
+        "quote": "UX UI Designer - BlackBerry Security"
+      },
+      {
+        "skill": "cross-platform",
+        "quote": "both for web and mobile"
+      }
+    ]
+  },
+  {
+    "title": "Labella Umbrella",
+    "category": "Branding",
+    "description": "A responsive online store direction combining brand storytelling, layouts, and product imagery.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_bberry_labellaumbrella3.png",
+    "url": "/labella-umbrella",
+    "slug": "labella-umbrella",
+    "file": "labella-umbrella.html",
+    "imageAlt": "Preview of the Labella Umbrella responsive store",
+    "cardTitle": "Responsive Online Store",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Brand Marketing",
+      "Illustrations",
+      "Info Architecture"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "ecommerce",
+        "quote": "Having an online store will make it easier to discover and purchase"
+      },
+      {
+        "skill": "branding",
+        "quote": "reflect their unique designs"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "Typography and Backgrounds"
+      },
+      {
+        "skill": "collaboration",
+        "quote": "working collaboratively, sharing the work in progress"
+      }
+    ]
+  },
+  {
+    "title": "Customer Kiosk",
+    "category": "UX Research",
+    "description": "A service kiosk and app concept for measuring customer satisfaction and operational feedback.",
+    "image": "/assets/posts/2018-05-02-customer-satisfaction-kiosk/fp_customer-journey.jpg",
+    "url": "/customer-satisfaction-kiosk",
+    "slug": "customer-satisfaction-kiosk",
+    "file": "customer-satisfaction-kiosk.html",
+    "imageAlt": "Preview of the customer satisfaction kiosk journey",
+    "cardTitle": "CUSTOMER EXPERIENCE & SATISFACTION",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Illustrations",
+      "Info Architecture",
+      "UX Research",
+      "Data Visualization"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "ux-research",
+        "quote": "I observed how customers interact in the cafeteria space"
+      },
+      {
+        "skill": "service-design",
+        "quote": "customer feedback experience"
+      },
+      {
+        "skill": "journey-mapping",
+        "quote": "Journey Map"
+      },
+      {
+        "skill": "prototyping",
+        "quote": "Low & Mid-Fidelity Wireframes & Design Proposal"
+      },
+      {
+        "skill": "product-design",
+        "quote": "Low & Mid-Fidelity Wireframes & Design Proposal"
+      },
+      {
+        "skill": "hospitality",
+        "quote": "intersection of hospitality and technology"
+      }
+    ]
+  },
+  {
+    "title": "Wizits Game",
+    "category": "Interaction Design",
+    "description": "A mobile game interface with character art, themed screens, animation, and playful UX systems.",
+    "image": "/assets/posts/2015-07-26-wizits/fp_ph_wizits.jpg",
+    "url": "/wizits",
+    "slug": "wizits",
+    "file": "wizits.html",
+    "imageAlt": "Preview of the Wizits mobile game case study",
+    "cardTitle": "Wizits Mobile Game",
+    "cardTags": [
+      "Illustrations",
+      "Gaming & IxD",
+      "UX/UI Product Design",
+      "Video & Sound Editing",
+      "Data Visualization"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "gaming",
+        "quote": "Slotagram is a Facebook game"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "Illustrating and designing game environments, graphics and UI elements"
+      },
+      {
+        "skill": "interaction-design",
+        "quote": "Popup windows with Error and Communication messages"
+      },
+      {
+        "skill": "cross-platform",
+        "quote": "Facebook and Mobile platforms"
+      },
+      {
+        "skill": "collaboration",
+        "quote": "I was working closely with a team of Developers, Tech, Art and Directors."
+      }
+    ]
+  },
+  {
+    "title": "TJX Market",
+    "category": "Interaction Design",
+    "description": "A multi-brand retail app concept exploring navigation, product discovery, and mobile shopping.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_tjx.png",
+    "url": "/tjx-market",
+    "slug": "tjx-market",
+    "file": "tjx-market.html",
+    "imageAlt": "Preview of the TJX Market mobile app concept",
+    "cardTitle": "TJX Market App",
+    "cardTags": [
+      "Illustrations",
+      "UX/UI Product Design"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "product-design",
+        "quote": "designing their internal App for in-company restaurant and food market orders"
+      },
+      {
+        "skill": "branding",
+        "quote": "combination of their different Brands under one"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "their primary Brands’ colors with their secondary colors palette"
+      },
+      {
+        "skill": "accessibility",
+        "quote": "keeping the design simple, readable and accessible"
+      }
+    ]
+  },
+  {
+    "title": "SharpLight",
+    "category": "Branding",
+    "description": "Beauty spa campaign materials spanning print design, promotional layouts, and branded visuals.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_sharplight3.png",
+    "url": "/sharplight",
+    "slug": "sharplight",
+    "file": "sharplight.html",
+    "imageAlt": "Preview of the SharpLight beauty spa campaign",
+    "cardTitle": "Beauty Spa Campaign",
+    "cardTags": [
+      "Brand Marketing"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "branding",
+        "quote": "advertising and marketing materials"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "producing and designing graphics"
+      },
+      {
+        "skill": "collaboration",
+        "quote": "working with different print departments, copywriters and photographers"
+      }
+    ]
+  },
+  {
+    "title": "Bwin Promo",
+    "category": "Branding",
+    "description": "A festive gaming promotion with campaign concepts, interface graphics, and seasonal art direction.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_bwin.png",
+    "url": "/bwin",
+    "slug": "bwin",
+    "file": "bwin.html",
+    "imageAlt": "Preview of the Bwin festive game promotion",
+    "cardTitle": "Festive Game Promotion",
+    "cardTags": [
+      "Gaming & IxD",
+      "Illustrations",
+      "Video & Sound Editing",
+      "Brand Marketing"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "gaming",
+        "quote": "global online gaming company"
+      },
+      {
+        "skill": "branding",
+        "quote": "executing briefs for all Brand elements"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "producing conceptual designs"
+      },
+      {
+        "skill": "localization",
+        "quote": "considering localization for different cultures"
+      }
+    ]
+  },
+  {
+    "title": "Power Center",
+    "category": "Data Visualization",
+    "description": "Battery app interaction design with information architecture, visual states, and usage insights.",
+    "image": "/assets/posts/2021-06-31-p_bb-power_centre/featureimage2.png",
+    "url": "/power-center",
+    "slug": "power-center",
+    "file": "power-center.html",
+    "imageAlt": "Preview of the BlackBerry Power Center app",
+    "cardTitle": "BlackBerry Battery App IXD",
+    "cardTags": [
+      "UX/UI Product Design",
+      "Illustrations",
+      "Data Visualization",
+      "Info Architecture"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "product-design",
+        "quote": "I led the UX re-design for Power Center App"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "Information Architecture"
+      },
+      {
+        "skill": "interaction-design",
+        "quote": "creating wireframes, user flows"
+      },
+      {
+        "skill": "data-visualization",
+        "quote": "Showing an interactive battery level"
+      },
+      {
+        "skill": "design-systems",
+        "quote": "design guidelines that can be used across the team"
+      },
+      {
+        "skill": "prototyping",
+        "quote": "creating wireframes, user flows"
+      },
+      {
+        "skill": "security",
+        "quote": "HUB+ Secure Mobile Productivity Suite"
+      }
+    ]
+  },
+  {
+    "title": "Interior Art",
+    "category": "Illustration",
+    "description": "Interior and architectural illustrations using 3D composition, rooms, textures, and visual mood.",
+    "image": "/assets/posts/2021-06-28-p_Interior-Illustrations/Image3-kitchen.webp",
+    "url": "/Interior-Illustrations",
+    "slug": "Interior-Illustrations",
+    "file": "Interior-Illustrations.html",
+    "imageAlt": "Preview of interior design illustration work",
+    "cardTitle": "Interior Design Illustrations",
+    "cardTags": [
+      "Brand Marketing",
+      "Illustrations",
+      "3D Design"
+    ],
+    "featured": false,
+    "evidence": [
+      {
+        "skill": "visual-design",
+        "quote": "3D/2D Interior Designer & Illustrator"
+      },
+      {
+        "skill": "spatial-design",
+        "quote": "Interior Architecture & Exhibition Design"
+      },
+      {
+        "skill": "collaboration",
+        "quote": "While working on each order with clients"
+      }
+    ]
+  },
+  {
+    "title": "3D Exhibition",
+    "category": "Physical + Digital Experience",
+    "description": "Exhibition work connecting brand identity, spatial planning, interactive kiosks, product displays, and service conversations.",
+    "image": "/assets/posts/FeaturedPortfolio- photos/fp_ph_3D.png",
+    "url": "/3d-exhibition",
+    "slug": "3d-exhibition",
+    "file": "3d-exhibition.html",
+    "imageAlt": "Preview of 3D exhibition design work",
+    "cardTitle": "3D Exhibition Design",
+    "cardTags": [
+      "3D Design",
+      "Brand Marketing"
+    ],
+    "featured": true,
+    "evidence": [
+      {
+        "skill": "spatial-design",
+        "quote": "spatial planning, sketching, 3D modeling, and exhibition design"
+      },
+      {
+        "skill": "branding",
+        "quote": "Translated brand identity"
+      },
+      {
+        "skill": "interaction-design",
+        "quote": "interactive digital touchpoints"
+      },
+      {
+        "skill": "service-design",
+        "quote": "product discovery, digital displays, and business conversations"
+      },
+      {
+        "skill": "visual-design",
+        "quote": "exhibition graphics"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "Information Hierarchy"
+      }
+    ]
+  }
+]

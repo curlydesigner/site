@@ -1,0 +1,67 @@
+name: Deploy production to GitHub Pages
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout public website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Install pinned image optimizer
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Validate and build production
+        run: |
+          set -euo pipefail
+          python3 tests/test_build.py
+          python3 tests/test_hosting.py
+          python3 tests/test_assets.py
+          python3 tests/test_portfolio_content.py
+          python3 scripts/build.py --mount '' --origin https://curlydesigner.com
+          python3 scripts/validate.py --mount '' --origin https://curlydesigner.com
+          test ! -d dist/p
+          printf '%s\n' curlydesigner.com > dist/CNAME
+          touch dist/.nojekyll
+      - name: Upload validated Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: dist
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - name: Verify public site
+        run: |
+          set -euo pipefail
+          for file in index.html portfolio.html portfolio/published/wbd-hud.html assets/css/style.css assets/data/portfolio-projects.json; do
+            url="https://curlydesigner.com/$file"
+            if [ "$file" = index.html ]; then url=https://curlydesigner.com/; fi
+            expected="$(sha256sum "dist/$file" | cut -d' ' -f1)"
+            matched=false
+            for attempt in {1..12}; do
+              actual="$(curl --fail --silent --show-error --max-time 25 -H 'Cache-Control: no-cache' "$url" | sha256sum | cut -d' ' -f1)" || actual=""
+              if [ "$actual" = "$expected" ]; then matched=true; break; fi
+              sleep 10
+            done
+            test "$matched" = true || { echo 'Production live verification failed'; exit 1; }
+          done
