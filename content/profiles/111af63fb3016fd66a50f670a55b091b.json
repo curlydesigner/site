@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "111af63fb3016fd66a50f670a55b091b",
+  "priority": [
+    "design-guidelines",
+    "wbd-hud",
+    "power-center",
+    "colour-accessibility"
+  ]
+}
