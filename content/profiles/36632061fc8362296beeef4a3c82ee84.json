@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "36632061fc8362296beeef4a3c82ee84",
+  "priority": [
+    "wbd-hud",
+    "design-guidelines",
+    "power-center"
+  ]
+}
