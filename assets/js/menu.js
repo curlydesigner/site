@@ -205,7 +205,8 @@
 
         var activeSection = currentSection();
         var isNonSticky = false;
-        var isCaseStudy = document.body.classList.contains('portfolio-case-study-page');
+        var isCaseStudy = document.body.classList.contains('portfolio-case-study-page') ||
+            document.body.classList.contains('observation-page');
         var startsDark = document.body.classList.contains('teaching-page') ||
             document.body.classList.contains('portfolio-page') ||
             document.body.classList.contains('tag-page');

@@ -66,6 +66,9 @@ Everything on the homepage is in [index.html](/Users/victoriapanshin/Design/Curl
 - Portfolio section:
   `section#portfolio`
   This is the homepage case-study grid.
+- Design Observations section:
+  `section#design-observations`
+  This is the three-card article section between Portfolio and Testimonials.
 - What I do section:
   `section.what-i-do`
   This is the 3-column services section on the homepage.
@@ -113,6 +116,21 @@ Main editable sections:
 - Legacy `/category/portfolio` routes redirect to the new portfolio URL.
 - Blog-style archive page:
   [category/blog.html](/Users/victoriapanshin/Design/Curlydesigner/site/category/blog.html)
+
+## Design Observations
+
+Design Observation pages live in [articles](/Users/victoriapanshin/Design/Curlydesigner/site/articles). This is the source folder to use in VS Code.
+
+- Article index: [articles/index.html](/Users/victoriapanshin/Design/Curlydesigner/site/articles/index.html) → `/articles`
+- Designing Connections: [articles/connections/index.html](/Users/victoriapanshin/Design/Curlydesigner/site/articles/connections/index.html) → `/articles/connections`
+- Teaching and Complex UX: [articles/teaching-ux/index.html](/Users/victoriapanshin/Design/Curlydesigner/site/articles/teaching-ux/index.html) → `/articles/teaching-ux`
+- Data to Understanding: [articles/data-understanding/index.html](/Users/victoriapanshin/Design/Curlydesigner/site/articles/data-understanding/index.html) → `/articles/data-understanding`
+
+Shared article styling and behavior:
+
+- [assets/css/design-observations.css](/Users/victoriapanshin/Design/Curlydesigner/site/assets/css/design-observations.css)
+- [assets/js/observation-navigation.js](/Users/victoriapanshin/Design/Curlydesigner/site/assets/js/observation-navigation.js)
+- [assets/img/design-observations](/Users/victoriapanshin/Design/Curlydesigner/site/assets/img/design-observations)
 
 ## Portfolio Case Studies
 

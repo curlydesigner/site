@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">From information to understanding</title>
+  <desc id="description">A connected map of data points, interface cards, and a highlighted route to a decision.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f2f4f8"/>
+      <stop offset=".55" stop-color="#edf1f8"/>
+      <stop offset="1" stop-color="#f4eef7"/>
+    </linearGradient>
+    <filter id="s3" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#273252" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="620" rx="36" fill="url(#bg3)"/>
+  <g opacity=".45" stroke="#9aa7bc" stroke-width="3">
+    <path d="m139 366 182-170 191 95 159-159 187 99 200-70"/>
+    <path d="m105 194 210 178 188-78 173 168 214-113 188 105"/>
+    <path d="m190 500 116-129 201 99 174-183 199 76 161-188"/>
+  </g>
+  <g fill="#fff" stroke="#b8c2d1" stroke-width="5">
+    <circle cx="139" cy="366" r="22"/><circle cx="321" cy="196" r="22"/><circle cx="512" cy="291" r="22"/><circle cx="671" cy="132" r="22"/><circle cx="858" cy="231" r="22"/><circle cx="1058" cy="161" r="22"/>
+    <circle cx="105" cy="194" r="22"/><circle cx="315" cy="372" r="22"/><circle cx="503" cy="294" r="22"/><circle cx="676" cy="462" r="22"/><circle cx="890" cy="349" r="22"/><circle cx="1078" cy="454" r="22"/>
+  </g>
+  <path d="M139 366c139 55 198-119 350-68 139 47 169 143 282 81 125-68 140-186 287-218" fill="none" stroke="#5a55e7" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 25"/>
+  <g filter="url(#s3)">
+    <rect x="393" y="194" width="407" height="249" rx="34" fill="#fff"/>
+    <rect x="430" y="233" width="143" height="17" rx="8" fill="#cbc7dc"/>
+    <rect x="430" y="272" width="88" height="119" rx="13" fill="#e9e7f4"/>
+    <rect x="538" y="326" width="52" height="65" rx="12" fill="#a9a3e8"/>
+    <rect x="610" y="296" width="52" height="95" rx="12" fill="#7a72d7"/>
+    <rect x="682" y="254" width="52" height="137" rx="12" fill="#5a55e7"/>
+    <path d="m548 284 79-48 67 30" fill="none" stroke="#ef7daf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="548" cy="284" r="10" fill="#ef7daf"/><circle cx="627" cy="236" r="10" fill="#ef7daf"/><circle cx="694" cy="266" r="10" fill="#ef7daf"/>
+  </g>
+  <g filter="url(#s3)">
+    <rect x="84" y="91" width="176" height="88" rx="22" fill="#fff"/>
+    <circle cx="126" cy="135" r="20" fill="#6baa9b"/>
+    <rect x="162" y="119" width="63" height="10" rx="5" fill="#c2cad7"/>
+    <rect x="162" y="142" width="43" height="9" rx="5" fill="#e0e4eb"/>
+    <rect x="922" y="401" width="201" height="104" rx="24" fill="#fff"/>
+    <circle cx="970" cy="453" r="26" fill="#ffbf00"/>
+    <path d="m959 453 8 8 16-19" fill="none" stroke="#493b88" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1011" y="431" width="75" height="10" rx="5" fill="#c2cad7"/>
+    <rect x="1011" y="457" width="54" height="9" rx="5" fill="#e0e4eb"/>
+  </g>
+</svg>

@@ -46,6 +46,15 @@ Supporting navigational pages:
   - Slick slider
   - Ionicons loaded from CDN
 
+## Required Case-Study Navigation
+
+Every portfolio case study that is added, redesigned, or modified must preserve both shared portfolio navigation components:
+
+1. The top sliding case-study preview, including project thumbnails and previous/next project controls.
+2. The left-side sticky **On this page** menu, with the existing responsive collapsed behavior on smaller screens.
+
+These components are provided by `assets/js/case-study-navigation.js` and the shared case-study navigation styles in `assets/css/style.css`. Never remove or replace them with page-specific navigation during a case-study redesign. Ensure new section IDs are mapped correctly, the current project exists in `assets/data/portfolio-projects.json`, and both navigation components are verified after each case-study change.
+
 ## How To Edit Safely
 
 1. Edit the target static HTML file directly.

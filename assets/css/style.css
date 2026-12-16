@@ -1944,7 +1944,7 @@ h6 {
     font-weight: light;
 }
 
-.portfolio_item .portfolio_item_hover .item_info span {
+.portfolio_item .portfolio_item_hover .item_info > span {
     display: block;
     color: #fff;
     font-size: 18px;
@@ -1955,7 +1955,7 @@ h6 {
     opacity: 0;
 }
 
-.portfolio_item .portfolio_item_hover .item_info em {
+.portfolio_item .portfolio_item_hover .item_info > em {
     font-style: normal;
     display: inline-block;
     background-color: #fce49b;
@@ -1978,11 +1978,198 @@ h6 {
     transform: translateX(0);
 }
 
-.portfolio_item:hover .item_info em,
-.portfolio_item:hover .item_info span {
+.portfolio_item:hover .item_info > em,
+.portfolio_item:hover .item_info > span {
     opacity: 1;
     -webkit-transform: translateX(0);
     transform: translateX(0);
+}
+
+/* Portfolio card hover hierarchy — portfolio archive only */
+.portfolio-page .portfolio_item {
+    container-type: inline-size;
+}
+
+.portfolio-page .portfolio_item .portfolio_item_hover {
+    background: linear-gradient(180deg, rgba(22, 20, 45, 0.88) 0%, rgba(17, 16, 34, 0.96) 100%);
+}
+
+.portfolio-page .portfolio_item .portfolio-border {
+    position: absolute;
+    inset: 0;
+}
+
+.portfolio-page .portfolio_item .portfolio-card__content {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(7px, 3.2cqw, 13px);
+    width: 100%;
+    height: 100%;
+    padding: clamp(15px, 7cqw, 30px);
+    overflow: hidden;
+    text-align: left;
+    transform: none;
+    font-weight: 400;
+}
+
+.portfolio-page .portfolio-card__eyebrow,
+.portfolio-page .portfolio-project-card__title,
+.portfolio-page .portfolio-card__keywords,
+.portfolio-page .portfolio-card__description,
+.portfolio-page .portfolio-card__arrow {
+    margin: 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 180ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-page .portfolio-card__eyebrow {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    color: #ffbf00;
+    font-size: clamp(9px, 3.4cqw, 12px);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.portfolio-page .portfolio-project-card__title {
+    color: rgba(255, 255, 255, 0.84);
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(17px, 7cqw, 25px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.16;
+}
+
+.portfolio-page .portfolio-card__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.portfolio-page .portfolio-card__pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(201, 201, 201, 0.78);
+    font-size: clamp(9px, 3.25cqw, 11px);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+}
+
+.portfolio-page .portfolio-card__description {
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: clamp(10px, 3.6cqw, 13px);
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.portfolio-page .portfolio-card__arrow {
+    position: absolute;
+    right: clamp(14px, 5.5cqw, 22px);
+    bottom: clamp(12px, 5cqw, 20px);
+    color: rgba(224, 224, 224, 0.68);
+    font-size: clamp(15px, 5cqw, 19px);
+    font-weight: 400;
+    line-height: 1;
+    transform: translate(-3px, 3px);
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-card__eyebrow,
+.portfolio-page .portfolio_item:hover .portfolio-project-card__title,
+.portfolio-page .portfolio_item:hover .portfolio-card__keywords,
+.portfolio-page .portfolio_item:hover .portfolio-card__description,
+.portfolio-page .portfolio_item:hover .portfolio-card__arrow,
+.portfolio-page .portfolio_item:focus .portfolio-card__eyebrow,
+.portfolio-page .portfolio_item:focus .portfolio-project-card__title,
+.portfolio-page .portfolio_item:focus .portfolio-card__keywords,
+.portfolio-page .portfolio_item:focus .portfolio-card__description,
+.portfolio-page .portfolio_item:focus .portfolio-card__arrow {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-card__eyebrow,
+.portfolio-page .portfolio_item:focus .portfolio-card__eyebrow {
+    transition-delay: 80ms;
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-project-card__title,
+.portfolio-page .portfolio_item:focus .portfolio-project-card__title {
+    transition-delay: 115ms;
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-card__keywords,
+.portfolio-page .portfolio_item:focus .portfolio-card__keywords {
+    transition-delay: 150ms;
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-card__description,
+.portfolio-page .portfolio_item:focus .portfolio-card__description {
+    transition-delay: 185ms;
+}
+
+.portfolio-page .portfolio_item:hover .portfolio-card__arrow,
+.portfolio-page .portfolio_item:focus .portfolio-card__arrow {
+    transition-delay: 185ms;
+}
+
+.portfolio-page .portfolio_item:focus {
+    outline: 3px solid #ffbf00;
+    outline-offset: -3px;
+}
+
+.portfolio-page .portfolio_item:focus .portfolio_item_hover {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@container (max-width: 295px) {
+    .portfolio-page .portfolio_item .portfolio-card__content {
+        gap: 7px;
+        padding: 15px;
+    }
+
+    .portfolio-page .portfolio-project-card__title {
+        font-size: 17px;
+    }
+
+    .portfolio-page .portfolio-card__pill {
+        min-height: 22px;
+        padding: 3px 8px;
+    }
+
+    .portfolio-page .portfolio-card__pill:nth-child(n + 3),
+    .portfolio-page .portfolio-card__description {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-page .portfolio-card__eyebrow,
+    .portfolio-page .portfolio-project-card__title,
+    .portfolio-page .portfolio-card__keywords,
+    .portfolio-page .portfolio-card__description,
+    .portfolio-page .portfolio-card__arrow {
+        transition: none;
+    }
 }
 
 .portfolio .categories-grid .categories ul li {

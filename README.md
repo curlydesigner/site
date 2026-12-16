@@ -54,6 +54,7 @@ Stack:
 - `resume.html`
 - `contact.html`
 - `services.html`
+- `articles/` (Design Observations index and article pages)
 - portfolio and article pages in the repo root such as `wbd-hud.html`, `wizits.html`, and `smart-tv.html`
 - `category/`
 - `tag/`

@@ -18,9 +18,10 @@
     <link rel="stylesheet" href="/assets/js/plugins/slick/slick.css">
 
     <!-- main css -->
-    <link href="/assets/css/style.css?v=20260805-4" rel="stylesheet">
+    <link href="/assets/css/style.css?v=20260901-3" rel="stylesheet">
     <link href="/assets/css/testimonials-light.css?v=20260805-3" rel="stylesheet">
     <link href="/assets/css/section-eyebrow.css?v=20260805-1" rel="stylesheet">
+    <link href="/assets/css/design-observations.css?v=20260831-1" rel="stylesheet">
 
 
     <!-- modernizr -->
@@ -266,7 +267,7 @@
 
 <!-- ================= END LOGO GRID SECTION ================= -->
 <!-- portfolio -->
-<section class="portfolio position-relative" id="portfolio">
+<section class="portfolio position-relative portfolio-card-hover-scope" id="portfolio">
     <!-- portfolio div -->
     <div class="portfolio-div">
         <div class="portfolio">
@@ -819,6 +820,59 @@
 </section>
 
 
+<!-- design observations -->
+<section class="design-observations" id="design-observations" aria-labelledby="design-observations-title">
+    <div class="design-observations__shell">
+        <header class="design-observations__header">
+            <h2 class="section-eyebrow section-eyebrow--center" id="design-observations-title">Design Observations</h2>
+            <h3 class="design-observations__title">Looking beyond what we see.</h3>
+            <p>Reflections on products, systems, learning, and the decisions that shape better experiences.</p>
+        </header>
+
+        <div class="observation-card-grid">
+            <article class="observation-card">
+                <a class="observation-card__image" href="/articles/connections" aria-label="Read Designing Connections, Not Isolated Screens">
+                    <img src="/assets/img/design-observations/connections.svg" alt="Connected people and interface layers forming one experience" loading="lazy" decoding="async">
+                </a>
+                <div class="observation-card__content">
+                    <p class="observation-card__category">Product Design</p>
+                    <h3><a href="/articles/connections">Designing Connections, Not Isolated Screens</a></h3>
+                    <p>Why connected experiences start with understanding relationships, not just features.</p>
+                    <a class="observation-card__link" href="/articles/connections">Read observation <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="observation-card">
+                <a class="observation-card__image" href="/articles/teaching-ux" aria-label="Read What Complex UX Can Learn from Teaching">
+                    <img src="/assets/img/design-observations/teaching-ux.svg" alt="Books, notes, and a growing plant representing learning" loading="lazy" decoding="async">
+                </a>
+                <div class="observation-card__content">
+                    <p class="observation-card__category">Design Education</p>
+                    <h3><a href="/articles/teaching-ux">What Complex UX Can Learn from Teaching</a></h3>
+                    <p>Lessons from the classroom that make me a better designer every day.</p>
+                    <a class="observation-card__link" href="/articles/teaching-ux">Read observation <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="observation-card">
+                <a class="observation-card__image" href="/articles/data-understanding" aria-label="Read From Information to Understanding">
+                    <img src="/assets/img/design-observations/data-understanding.svg" alt="A connected data map turning signals into a clear path" loading="lazy" decoding="async">
+                </a>
+                <div class="observation-card__content">
+                    <p class="observation-card__category">Data &amp; Insights</p>
+                    <h3><a href="/articles/data-understanding">From Information to Understanding</a></h3>
+                    <p>Designing data experiences that help people think, decide, and take action.</p>
+                    <a class="observation-card__link" href="/articles/data-understanding">Read observation <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        </div>
+
+        <a class="design-observations__all" href="/articles">View all observations <span aria-hidden="true">→</span></a>
+    </div>
+</section>
+<!-- end design observations -->
+
+
 
 
 <!-- Legacy dark testimonial markup retained as inert content reference. -->
@@ -1351,6 +1405,7 @@
     document.write('<script src="/assets/js/local-draft-portfolio.js?v=' + localDraftVersion + '"><\/script>');
 })();
 </script>
+<script src="/assets/js/portfolio-card-hover.js?v=20260901-4"></script>
 
 <!-- slick slider -->
 <script src="/assets/js/plugins/slick/slick.min.js"></script>

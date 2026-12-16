@@ -53,9 +53,13 @@
             ['after', 'After']
         ],
         'labella-umbrella': [
-            ['case-content-start', 'Overview'], ['simple-but-not-simplest', 'Design Direction'],
-            ['typography-and-backgrounds', 'Typography & Backgrounds'], ['challenges', 'Challenges'],
-            ['labella-interface-screens', 'Interface Screens', { selector: 'img[src*="Screen-Shot-2016"]', closest: 'p' }]
+            ['challenge', 'Challenge'],
+            ['research', 'Research + Exploration'],
+            ['brand', 'Brand + Design Guidelines'],
+            ['experience', 'E-commerce Experience'],
+            ['responsive', 'Responsive + Development'],
+            ['impact', 'Impact + Contribution'],
+            ['reflection', 'Reflection']
         ],
         'Interior-Illustrations': [
             ['case-content-start', 'Overview'], ['my-role', 'My Role'], ['industry', 'Industry'],
@@ -176,7 +180,7 @@
             '</div>'
         ].join('');
 
-        var caseTop = document.querySelector('.case-study-top');
+        var caseTop = document.querySelector('.case-study-top, .lb-hero');
         if (!caseTop) return;
         caseTop.parentNode.insertBefore(nav, caseTop);
 
@@ -261,6 +265,10 @@
     function renderSectionNavigation(slug) {
         var container = document.querySelector('.portfolio-post');
         var content = container && container.querySelector(':scope > .col-md-9, :scope > .case-study-shell');
+        if (!container && slug === 'labella-umbrella') {
+            container = document.querySelector('#labella-content');
+            content = container;
+        }
         if (!container || !content) return;
 
         Array.prototype.forEach.call(container.querySelectorAll('.case-sticky-nav-wrap'), function (oldNav) {
@@ -286,8 +294,12 @@
             }).join(''),
             '</nav>'
         ].join('');
-        container.insertBefore(aside, content);
-        content.classList.add('case-study-content-column');
+        if (content === container) {
+            container.insertBefore(aside, container.firstChild);
+        } else {
+            container.insertBefore(aside, content);
+            content.classList.add('case-study-content-column');
+        }
 
         var toggle = aside.querySelector('.case-section-nav__toggle');
         var currentText = aside.querySelector('.case-section-nav__toggle-current');
