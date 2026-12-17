@@ -4,52 +4,6 @@
     --page-content-gutter: clamp(36px, 6.25vw, 96px);
 }
 
-.section-eyebrow.section-eyebrow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 0 20px;
-    color: #493b88;
-    font-family: "Poppins", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.2em;
-    text-align: left;
-    text-transform: uppercase;
-    text-wrap: balance;
-}
-
-.section-eyebrow.section-eyebrow::before {
-    content: none;
-}
-
-.section-eyebrow.section-eyebrow::after {
-    display: block;
-    width: 30px;
-    height: 2px;
-    margin-top: 10px;
-    border-radius: 999px;
-    background: currentColor;
-    content: "";
-    opacity: 0.78;
-}
-
-.section-eyebrow.section-eyebrow--center {
-    align-items: center;
-    margin-right: auto;
-    margin-left: auto;
-    text-align: center;
-}
-
-.section-eyebrow.section-eyebrow--on-dark {
-    color: #e4d9ff;
-}
-
 /* Testimonials can switch between dark and light themes at runtime. */
 .collaborator-testimonials .section-eyebrow {
     color: #e4d9ff;
@@ -86,7 +40,7 @@ body.portfolio-page .portfolio-hero .section-eyebrow.portfolio-hero__eyebrow {
     margin: 0 0 20px;
     color: #ffc82e;
     font-family: "Poppins", sans-serif;
-    font-size: 14px;
+    font-size: var(--section-label-size);
     font-weight: 600;
     line-height: 1.5;
     letter-spacing: 0.2em;
@@ -129,16 +83,24 @@ body.portfolio-page .portfolio-hero .portfolio-hero__copy {
         left: clamp(18px, 2vw, 28px);
     }
 }
+.about-page :is(#journey-title, #industry-title, #beyond-title, #designer-educator-title),
+.teaching-page :is(.teaching-section-heading, .teaching-where-heading, .academic-practice-title) {
+    font-size: var(--section-heading-size);
+    line-height: 1.23;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+}
+
+.teaching-page .connect-teaching-intro #connect-footer-title-teaching {
+    font-size: var(--section-heading-size);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    margin-bottom: 22px;
+}
 
 @media (max-width: 640px) {
-    .section-eyebrow.section-eyebrow {
-        font-size: 13px;
-        letter-spacing: 0.18em;
-    }
-
-    .teaching-hero.teaching-quote-showcase .section-eyebrow.teaching-eyebrow,
-    body.portfolio-page .portfolio-hero .section-eyebrow.portfolio-hero__eyebrow {
-        font-size: 13px;
-        letter-spacing: 0.18em;
+    .teaching-page .connect-teaching-intro .section-eyebrow {
+        margin-inline: auto;
+        align-items: center;
     }
 }

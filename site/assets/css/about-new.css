@@ -4,6 +4,9 @@
 ================================================== */
 
 .about-page {
+    --section-gap: clamp(48px, 5.5vw, 84px);
+    --half-gap: calc(var(--section-gap) / 2);
+    --card-title: clamp(18px, 1.48vw, 23px);
     --about-ink: #12183a;
     --about-copy: #4d5470;
     --about-violet: #6652d2;
@@ -285,56 +288,19 @@
     opacity: 1;
 }
 
-.hero-wave {
+.practice-wave {
     position: absolute;
-    right: 0;
-    top: -110px;
-    left: 0;
-    z-index: 0;
+    inset: auto 0 -1px;
     width: 100%;
-    height: clamp(150px, 12vw, 220px);
-    overflow: visible;
+    height: var(--wave-height);
     pointer-events: none;
-}
-
-.hero-wave-shape {
-    transform-box: fill-box;
-    transform-origin: center;
-    will-change: transform;
-}
-
-.hero-wave-shape-lavender {
-    animation: hero-wave-drift-one 16s ease-in-out infinite;
-}
-
-.hero-wave-shape-peach {
-    animation: hero-wave-drift-two 19s ease-in-out infinite;
-}
-
-.hero-wave-shape-teal {
-    animation: hero-wave-drift-three 22s ease-in-out infinite;
-}
-
-@keyframes hero-wave-drift-one {
-    0%, 100% { transform: translate3d(-.35%, 0, 0) scaleX(1.008); }
-    50% { transform: translate3d(.35%, 3px, 0) scaleX(.996); }
-}
-
-@keyframes hero-wave-drift-two {
-    0%, 100% { transform: translate3d(.3%, 2px, 0) scaleX(.998); }
-    50% { transform: translate3d(-.4%, -2px, 0) scaleX(1.006); }
-}
-
-@keyframes hero-wave-drift-three {
-    0%, 100% { transform: translate3d(-.25%, -1px, 0) scaleX(1.004); }
-    50% { transform: translate3d(.3%, 2px, 0) scaleX(.998); }
 }
 
 /* Journey */
 .journey-section {
     position: relative;
     z-index: 2;
-    padding: 86px 0 130px;
+    padding: var(--section-gap) 0 var(--half-gap);
     background:
         radial-gradient(circle at 90% 72%, rgba(230, 246, 243, .75), transparent 25%),
         radial-gradient(circle at 10% 76%, rgba(240, 233, 255, .8), transparent 24%),
@@ -376,7 +342,7 @@
 .journey-timeline {
     position: relative;
     width: min(100%, 1800px);
-    margin-top: 84px;
+    margin-top: var(--section-gap);
     margin-right: auto;
     margin-left: auto;
 }
@@ -410,7 +376,7 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 22px;
+    gap: clamp(26px, 2.4vw, 44px);
     padding: 0;
     list-style: none;
 }
@@ -519,12 +485,12 @@
     min-height: 5.88rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
-    font-size: 1.45rem;
+    font-size: var(--card-title);
     font-weight: 600;
     line-height: 1.35;
-    text-align: center;
+    text-align: left;
     overflow-wrap: anywhere;
     padding-bottom: 18px;
 }
@@ -583,8 +549,8 @@
 }
 
 .practice-dark {
-    padding-top: 58px;
-    padding-bottom: 58px;
+    --wave-height: clamp(44px, 6vw, 96px);
+    padding: var(--section-gap) 0 calc(var(--wave-height) + 28px);
 }
 
 .practice-light {
@@ -1042,6 +1008,17 @@
     color: #b6aacd;
     font-size: 1.15rem;
     font-weight: 400;
+}
+
+@media (hover: hover) {
+    .identity-column h3 small {
+        opacity: 0;
+        transition: opacity .2s ease;
+    }
+
+    .identity-column:is(:hover, :focus-within) h3 small {
+        opacity: 1;
+    }
 }
 
 .identity-education h3 small {
@@ -1699,7 +1676,7 @@
 
 /* Industry */
 .industry-section {
-    padding: 130px 0;
+    padding: var(--half-gap) 0;
     background:
         radial-gradient(circle at 14% 100%, rgba(239, 232, 255, .72), transparent 23%),
         radial-gradient(circle at 88% 100%, rgba(224, 246, 245, .7), transparent 24%),
@@ -1719,7 +1696,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(16px, 1.5vw, 24px);
     width: min(100%, 1900px);
-    margin-top: 54px;
+    margin-top: 26px;
     margin-right: auto;
     margin-left: auto;
     padding-top: 46px;
@@ -1825,10 +1802,11 @@
 
 .industry-card h3 {
     margin: 0;
-    font-size: 1.55rem;
+    width: 100%;
+    font-size: var(--card-title);
     font-weight: 600;
     line-height: 1.35;
-    text-align: center;
+    text-align: left;
 }
 
 .industry-card h3::after {
@@ -1842,7 +1820,7 @@
 }
 
 .industry-card ul {
-    width: fit-content;
+    width: 100%;
     margin: 14px auto 0;
     padding-left: 20px;
     color: #545c76;
@@ -1853,7 +1831,7 @@
 
 /* Beyond design */
 .beyond-section {
-    padding: 115px 0;
+    padding: var(--half-gap) 0 var(--section-gap);
     background: linear-gradient(135deg, #fbf9ff, #fff9f6 54%, #f7fbfa);
 }
 
@@ -2131,7 +2109,7 @@
 
 @media (max-width: 1400px) {
     .milestone h3 {
-        min-height: 10rem;
+        min-height: 8rem;
     }
 
     .milestone-tag {
@@ -2197,10 +2175,6 @@
     .about-hero-visual {
         width: 100%;
         max-width: 600px;
-    }
-
-    .milestone-list {
-        gap: 12px;
     }
 
     .milestone-visual {
@@ -2306,6 +2280,25 @@
 }
 
 /* Compact tablets: keep the artwork large enough to read instead of squeezing it. */
+@media (min-width: 768px) and (max-width: 960px) {
+    .identity-explorer {
+        grid-template-areas:
+            "ecosystem ecosystem"
+            "designer educator"
+            "design-panel education-panel";
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shared-ecosystem {
+        width: min(100%, 460px);
+        justify-self: center;
+    }
+
+    .principle-connections {
+        display: none;
+    }
+}
+
 @media (min-width: 768px) and (max-width: 900px) {
     .about-hero {
         padding: 96px 0 64px;
@@ -2410,27 +2403,6 @@
 
     .quality-list {
         gap: 10px 16px;
-    }
-
-    .journey-section,
-    .practice-section,
-    .industry-section,
-    .beyond-section {
-        padding: 100px 0;
-    }
-
-    .journey-section {
-        padding-top: 72px;
-    }
-
-    .hero-wave {
-        top: -55px;
-        height: 110px;
-    }
-
-    .journey-intro > p:last-child,
-    .section-heading > p:last-child {
-        font-size: 1.05rem;
     }
 
     .journey-timeline {
@@ -2761,5 +2733,38 @@
 
     .draw-line path {
         stroke-dashoffset: 0;
+    }
+}
+
+/* Keep section introductions centered and card copy on a common scale. */
+.about-page #industry-title {
+    margin-inline: auto;
+}
+
+.about-page :is(.about-hero-intro, .dark-heading-lead, .journey-intro > p:last-child,
+    .industry-section .section-heading > p:last-child, .beyond-copy > p:not(.section-eyebrow)) {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+.about-page :is(.milestone p, .industry-card ul, .identity-item-detail, .dark-summary, .identity-column h3 small) {
+    font-size: clamp(16px, 1.2vw, 18px);
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+@media (max-width: 540px) {
+    .milestone {
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .milestone-visual {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .milestone :is(h3, p, .milestone-tag) {
+        grid-column: 2;
     }
 }

@@ -8,7 +8,9 @@
     "slug": "wbd-hud",
     "file": "wbd-hud.html",
     "imageAlt": "Preview of the WBD game HUD navigation case study",
-    "cardTitle": "HUD Navigation Architecture | Design System | Accessibility - for WB Game",
+    "cardOrganization": "Warner Bros. Discovery",
+    "cardTitle": "Game HUD & Interaction Design",
+    "cardKeywords": ["Game UI", "Navigation", "Accessibility"],
     "cardTags": [
       "UX/UI Product Design",
       "Gaming & IxD",
@@ -70,7 +72,9 @@
     "slug": "smart-tv",
     "file": "smart-tv.html",
     "imageAlt": "Preview of a Smart TV interaction design case study",
-    "cardTitle": "Smart TV · Interaction Systems · Cross-Device UX",
+    "cardOrganization": "Samsung Smart TV",
+    "cardTitle": "Re-engaging the Multitasker",
+    "cardKeywords": ["TV UX", "Interaction", "Cross-Device"],
     "cardTags": [
       "UX/UI Product Design",
       "Design System",
@@ -107,7 +111,9 @@
     "slug": "colour-accessibility",
     "file": "colour-accessibility.html",
     "imageAlt": "Preview of BlackBerry dark theme accessibility guidelines",
-    "cardTitle": "Dark vs Lights Design System BlackBerry",
+    "cardOrganization": "BlackBerry",
+    "cardTitle": "Dark & Light Themes",
+    "cardKeywords": ["Contrast", "Accessibility", "Design Systems"],
     "cardTags": [
       "UX/UI Product Design",
       "Gaming & IxD",
@@ -157,7 +163,9 @@
     "slug": "bb-brand",
     "file": "bb-brand.html",
     "imageAlt": "Preview of BlackBerry brand packaging guidelines",
-    "cardTitle": "Design for Brand Marketing",
+    "cardOrganization": "BlackBerry",
+    "cardTitle": "Brand & Packaging Guidelines",
+    "cardKeywords": ["Identity", "Packaging", "Print"],
     "cardTags": [
       "Brand Marketing",
       "Illustrations",
@@ -184,7 +192,9 @@
     "slug": "design-guidelines",
     "file": "design-guidelines.html",
     "imageAlt": "Preview of enterprise web UI design system guidelines",
-    "cardTitle": "Web UI Design System",
+    "cardOrganization": "BlackBerry",
+    "cardTitle": "Enterprise UX & Design Systems",
+    "cardKeywords": ["Enterprise UX", "Design Systems", "Accessibility"],
     "cardTags": [
       "UX/UI Product Design",
       "Design System",
@@ -245,7 +255,9 @@
     "slug": "empty-data",
     "file": "empty-data.html",
     "imageAlt": "Preview of onboarding and empty-state illustration work",
-    "cardTitle": "Data Illustrations",
+    "cardOrganization": "BlackBerry",
+    "cardTitle": "Onboarding Illustrations",
+    "cardKeywords": ["Illustration", "Onboarding", "Empty States"],
     "cardTags": [
       "Illustrations",
       "UX/UI Product Design",
@@ -284,7 +296,9 @@
     "slug": "labella-umbrella",
     "file": "labella-umbrella.html",
     "imageAlt": "Preview of the Labella Umbrella responsive store",
+    "cardOrganization": "La Bella Umbrella",
     "cardTitle": "Responsive Online Store",
+    "cardKeywords": ["E-commerce", "Branding", "Web Design"],
     "cardTags": [
       "UX/UI Product Design",
       "Brand Marketing",
@@ -320,7 +334,9 @@
     "slug": "customer-satisfaction-kiosk",
     "file": "customer-satisfaction-kiosk.html",
     "imageAlt": "Preview of the customer satisfaction kiosk journey",
-    "cardTitle": "CUSTOMER EXPERIENCE & SATISFACTION",
+    "cardOrganization": "Compass Digital Labs",
+    "cardTitle": "Customer Satisfaction Kiosk",
+    "cardKeywords": ["Research", "Service Design", "Journey Mapping"],
     "cardTags": [
       "UX/UI Product Design",
       "Illustrations",
@@ -365,7 +381,9 @@
     "slug": "wizits",
     "file": "wizits.html",
     "imageAlt": "Preview of the Wizits mobile game case study",
-    "cardTitle": "Wizits Mobile Game",
+    "cardOrganization": "Wizits",
+    "cardTitle": "Slotagram Mobile Game",
+    "cardKeywords": ["Game UI", "Illustration", "Animation"],
     "cardTags": [
       "Illustrations",
       "Gaming & IxD",
@@ -406,7 +424,9 @@
     "slug": "tjx-market",
     "file": "tjx-market.html",
     "imageAlt": "Preview of the TJX Market mobile app concept",
+    "cardOrganization": "TJX Companies",
     "cardTitle": "TJX Market App",
+    "cardKeywords": ["Mobile UX", "Retail", "Visual Design"],
     "cardTags": [
       "Illustrations",
       "UX/UI Product Design"
@@ -440,7 +460,9 @@
     "slug": "sharplight",
     "file": "sharplight.html",
     "imageAlt": "Preview of the SharpLight beauty spa campaign",
+    "cardOrganization": "SharpLight",
     "cardTitle": "Beauty Spa Campaign",
+    "cardKeywords": ["Art Direction", "Branding", "Print"],
     "cardTags": [
       "Brand Marketing"
     ],
@@ -469,7 +491,9 @@
     "slug": "bwin",
     "file": "bwin.html",
     "imageAlt": "Preview of the Bwin festive game promotion",
+    "cardOrganization": "bwin",
     "cardTitle": "Festive Game Promotion",
+    "cardKeywords": ["Gaming", "Campaigns", "Localization"],
     "cardTags": [
       "Gaming & IxD",
       "Illustrations",
@@ -505,7 +529,9 @@
     "slug": "power-center",
     "file": "power-center.html",
     "imageAlt": "Preview of the BlackBerry Power Center app",
-    "cardTitle": "BlackBerry Battery App IXD",
+    "cardOrganization": "BlackBerry",
+    "cardTitle": "Power Center Battery App",
+    "cardKeywords": ["Mobile UX", "Interaction", "Battery Insights"],
     "cardTags": [
       "UX/UI Product Design",
       "Illustrations",
@@ -553,7 +579,9 @@
     "slug": "Interior-Illustrations",
     "file": "Interior-Illustrations.html",
     "imageAlt": "Preview of interior design illustration work",
+    "cardOrganization": "Marks Media Studio",
     "cardTitle": "Interior Design Illustrations",
+    "cardKeywords": ["3D", "Interior Design", "Rendering"],
     "cardTags": [
       "Brand Marketing",
       "Illustrations",
@@ -584,7 +612,9 @@
     "slug": "3d-exhibition",
     "file": "3d-exhibition.html",
     "imageAlt": "Preview of 3D exhibition design work",
+    "cardOrganization": "Barzilai Design Studio",
     "cardTitle": "3D Exhibition Design",
+    "cardKeywords": ["Spatial UX", "Branding", "Kiosks"],
     "cardTags": [
       "3D Design",
       "Brand Marketing"

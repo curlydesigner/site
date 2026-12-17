@@ -15,13 +15,14 @@
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         var activeIndex = 0;
         var autoplayTimer = null;
-        var manuallyPaused = reducedMotion.matches;
+        var manualOnly = carousel.hasAttribute('data-manual-carousel');
+        var manuallyPaused = manualOnly || reducedMotion.matches;
         var hoverPaused = false;
         var touchStartX = 0;
         var touchStartY = 0;
         var autoplayDelay = 6500;
 
-        if (!progress || !previousButton || !nextButton || !pauseButton || slides.length < 2) return;
+        if (!progress || !previousButton || !nextButton || (!manualOnly && !pauseButton) || slides.length < 2) return;
         if (reviewCount) reviewCount.textContent = slides.length;
 
         var progressButtons = slides.map(function (slide, index) {
@@ -94,6 +95,7 @@
         }
 
         function updatePauseControl() {
+            if (!pauseButton) return;
             pauseButton.setAttribute('aria-pressed', manuallyPaused ? 'true' : 'false');
             pauseButton.setAttribute('aria-label', manuallyPaused ? 'Resume automatic testimonial rotation' : 'Pause automatic testimonial rotation');
             if (pauseIcon) pauseIcon.setAttribute('name', manuallyPaused ? 'play-outline' : 'pause-outline');
@@ -113,7 +115,7 @@
         previousButton.addEventListener('click', showPrevious);
         nextButton.addEventListener('click', showNext);
 
-        pauseButton.addEventListener('click', function () {
+        if (pauseButton) pauseButton.addEventListener('click', function () {
             manuallyPaused = !manuallyPaused;
             updatePauseControl();
             if (manuallyPaused) {
@@ -149,7 +151,7 @@
             } else if (event.key === 'ArrowRight') {
                 event.preventDefault();
                 showNext();
-            } else if (event.key === ' ' && event.target === carousel) {
+            } else if (event.key === ' ' && pauseButton && event.target === carousel) {
                 event.preventDefault();
                 pauseButton.click();
             }

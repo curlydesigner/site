@@ -9,7 +9,8 @@ case studies, styles, scripts and full-resolution assets.
 - Find its stable slug in projects.json.
 - title, category, description, image, imageAlt: existing shared project
   metadata, exported to the public project-navigation catalog.
-- cardTitle, cardTags: exact text for the original project grid card.
+- cardOrganization, cardTitle and cardKeywords supply the Portfolio caption.
+  Use three short keywords. Keep cardTags for the complete list of filters.
 - featured: whether the project appears on the homepage.
 - Array order: default portfolio order.
 - evidence: skill IDs and short, exact quotations from that project's own
@@ -21,10 +22,9 @@ case studies, styles, scripts and full-resolution assets.
   duplicate grid blocks in site/index.html or either archive layout to change
   project content: the build replaces those blocks from the catalog.
 
-The unchanged catalog generates the original three grids and public JSON
-byte-for-byte before mount and image optimizations. The full optimized build
-must also preserve default output unless an owner-authorized content change
-is being made.
+The archive layouts and public profiles share the same card template.
+Changes to captions leave the public navigation JSON and filter categories
+unchanged. The homepage uses its own featured tile template.
 
 ## Tailor a portfolio for a job
 

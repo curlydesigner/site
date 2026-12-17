@@ -27,6 +27,19 @@
 /* ==================================================
 🟢 GREEN NOTE — General
 ==================================================*/
+ion-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+a[href^="mailto:"], a[href*="linkedin.com/"] {
+    cursor: pointer;
+}
+
 /* General
 ==================================================*/
 
@@ -110,16 +123,55 @@ h4 {
 
 /* Shared section typography
 ==================================================*/
-.section-eyebrow {
-    display: block;
-    margin: 0 0 18px;
-    color: #7557e8;
+:root {
+    --section-heading-size: clamp(26px, 3vw, 36px);
+    --section-label-size: clamp(14px, 1.1vw, 16px);
+}
+
+.section-eyebrow.section-eyebrow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 20px;
+    color: #493b88;
     font-family: "Poppins", sans-serif;
-    font-size: 12px;
+    font-size: var(--section-label-size);
     font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.18em;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-align: left;
     text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.section-eyebrow.section-eyebrow::before {
+    content: none;
+}
+
+.section-eyebrow.section-eyebrow::after {
+    display: block;
+    width: 30px;
+    height: 2px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: currentColor;
+    content: "";
+    opacity: 0.78;
+}
+
+.section-eyebrow.section-eyebrow--center {
+    align-items: center;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+}
+
+.section-eyebrow.section-eyebrow--on-dark {
+    color: #e4d9ff;
 }
 
 .brands-eyebrow {
@@ -1916,6 +1968,75 @@ h6 {
     position: relative;
     overflow: hidden;
     display: block;
+}
+
+/* Portfolio captions share the home tiles' bottom-left hierarchy. */
+.portfolio_item:has(.project-caption) {
+    container-type: inline-size;
+}
+
+.project-caption {
+    --inset: clamp(12px, 4cqi, 22px);
+    --arrow: clamp(34px, 11cqi, 52px);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: clamp(4px, 1.6cqi, 8px);
+    padding: var(--inset);
+    padding-right: calc(var(--inset) + var(--arrow) + 10px);
+    background: linear-gradient(0deg, #151021 1%, #151021f2 28%, #151021b8 49%, transparent 82%);
+    color: white;
+    text-align: left;
+    font-family: Poppins, sans-serif;
+    line-height: 1.35;
+    transition: opacity 200ms ease;
+}
+
+.project-caption small {
+    font-size: clamp(12px, 3.6cqi, 16px);
+    font-weight: 600;
+}
+
+.project-caption span {
+    font-size: clamp(17px, 6cqi, 28px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -.035em;
+}
+
+.project-keywords {
+    font-size: clamp(12px, 3.25cqi, 15px);
+    font-weight: 500;
+}
+
+.project-caption i {
+    position: absolute;
+    right: var(--inset);
+    bottom: var(--inset);
+    display: grid;
+    place-items: center;
+    width: var(--arrow);
+    height: var(--arrow);
+    border: 1px solid #ffffffbf;
+    border-radius: 50%;
+    background: #5940a4;
+    font: normal calc(var(--arrow) * .58)/1 sans-serif;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .portfolio_item:not(:hover, :focus-visible) .project-caption { opacity: 0; }
+}
+
+.portfolio_item:focus-visible {
+    outline: 3px solid #5940a4;
+    outline-offset: -3px;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-caption { transition: none; }
 }
 
 .portfolio_item .portfolio_item_hover {
@@ -5241,17 +5362,17 @@ textarea:focus {
         mask-image: radial-gradient(ellipse at center, #000 42%, rgba(0,0,0,0.98) 62%, rgba(0,0,0,0.84) 76%, transparent 94%);
     }
 
-    .hero-avatar-designer,
-    .hero-avatar-owner {
+    .box-intro:not(.home-hero) .hero-avatar-designer,
+    .box-intro:not(.home-hero) .hero-avatar-owner {
         -webkit-mask-image: none;
         mask-image: none;
     }
 
-    .hero-avatar-owner {
+    .box-intro:not(.home-hero) .hero-avatar-owner {
         opacity: 0.5;
     }
 
-    .hero-avatar-designer {
+    .box-intro:not(.home-hero) .hero-avatar-designer {
         opacity: 0.9;
     }
 
@@ -9515,4 +9636,68 @@ body.portfolio-page .portfolio-hero .portfolio-hero__inner {
     .portfolio-system-map .portfolio-principle--systems { top: 35%; }
     .portfolio-system-map .portfolio-principle--accessible { top: 18%; }
     .portfolio-system-map .portfolio-principle--research { top: 52%; }
+}
+
+/* Contact banners share one type scale across layouts. */
+#get-in-touch .connect-footer-content h2 {
+    max-width: 27ch;
+    margin: 22px auto;
+    font-size: var(--section-heading-size);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+#get-in-touch .connect-footer-content {
+    padding-inline: clamp(20px, 2.3vw, 44px);
+}
+
+#get-in-touch .connect-footer-subtitle {
+    margin: 0 auto clamp(24px, 2.4vw, 36px);
+    font-size: clamp(17px, 1.45vw, 20px);
+    line-height: 1.5;
+}
+
+#get-in-touch .connect-footer-actions a {
+    width: clamp(56px, 5vw, 72px);
+    height: clamp(56px, 5vw, 72px);
+    position: relative;
+}
+
+.connect-footer-actions a:focus-visible {
+    outline: 3px solid #513c98;
+    outline-offset: 4px;
+}
+
+.connect-footer-actions ion-icon {
+    pointer-events: none;
+    font-size: 32px;
+}
+
+@media (min-width: 768px) {
+    #get-in-touch .connect-footer-visual {
+        margin-right: 0;
+    }
+
+    #get-in-touch .connect-footer-visual img {
+        max-width: 100%;
+    }
+}
+
+body.portfolio-case-study-page p.section-eyebrow {
+    font-size: var(--section-label-size);
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+}
+
+body.portfolio-case-study-page h2.section-title,
+body.portfolio-case-study-page h2.portfolio-ending-heading:not(.portfolio-ending-heading--small) {
+    font-size: var(--section-heading-size);
+    line-height: 1.23;
+    letter-spacing: -0.035em;
+}
+
+.connect-footer-section {
+    scroll-margin-top: var(--global-nav-height);
 }

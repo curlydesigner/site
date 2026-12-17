@@ -1,5 +1,6 @@
 """Catalog validation, deterministic rendering, and profile privacy regressions."""
 import copy
+import html
 import json
 import re
 import sys
@@ -19,23 +20,34 @@ class PortfolioContentTests(unittest.TestCase):
         cls.layout = (c.SOURCE / "portfolio.html").read_text()
         cls.priority = ["design-guidelines", "colour-accessibility", "customer-satisfaction-kiosk"]
 
-    def test_original_catalog_reproduces_baseline_markup(self):
-        # Test the renderer against the archived original data, not the editable
-        # catalog: legitimate future card/order edits must not break this test.
-        original = json.loads((c.SOURCE / "assets/data/portfolio-projects.json").read_text())
-        home = (c.SOURCE / "index.html").read_text()
-        featured = {re.search(r'<a href="/([^"]+)" class="portfolio_item">', card)[1]
-                    for card in c.CARD.findall(home)}
-        cards = c.CARD.findall(self.layout)
-        self.assertEqual(len(cards), len(original))
-        for p, card in zip(original, cards):
-            self.assertIn('href="/'+p["slug"]+'"', card)
-            p["cardTitle"] = re.search(r'<span>(.*?)</span>', card, re.S)[1]
-            p["cardTags"] = [line.strip() for line in re.search(r'<em>(.*?)</em>', card, re.S)[1].splitlines()
-                             if line.strip() and line.strip() != "/"]
-            p["featured"] = p["slug"] in featured
-        for name, text in c.generated_pages(original, []).items():
-            self.assertEqual(text, (c.SOURCE / name).read_text(), name)
+    def test_archive_shell_and_public_metadata_stay_unchanged(self):
+        for name in c.ARCHIVES:
+            layout = (c.SOURCE / name).read_text()
+            result = c.render_grid(layout, self.projects, name)
+            self.assertEqual(c.CARD.sub("", result), c.CARD.sub("", layout))
+        baseline = (c.SOURCE / "assets/data/portfolio-projects.json").read_text()
+        self.assertEqual(c.public_catalog(json.loads(baseline)), baseline)
+
+    def test_archive_captions_preserve_images_routes_and_filters(self):
+        pages = c.generated_pages(self.projects, [])
+        for name in c.ARCHIVES:
+            cards = c.CARD.findall(pages[name])
+            self.assertEqual(len(cards), len(self.projects))
+            for p, card in zip(self.projects, cards):
+                self.assertIn('href="' + p["url"] + '"', card)
+                self.assertIn('src="' + p["image"] + '"', card)
+                self.assertIn('<small>' + html.escape(p["cardOrganization"]) + '</small>', card)
+                self.assertIn('<span>' + html.escape(p["cardTitle"]) + '</span>', card)
+                self.assertIn(html.escape(" · ".join(p["cardKeywords"])), card)
+                self.assertIn('<em hidden>' + html.escape(" / ".join(p["cardTags"])) + '</em>', card)
+
+    def test_homepage_renders_the_curated_projects(self):
+        page = c.generated_pages(self.projects, [])["index.html"]
+        self.assertEqual(re.findall(r'class="home-tile" href="/([^"]+)"', page), [
+            "wbd-hud", "design-guidelines", "customer-satisfaction-kiosk",
+        ])
+        self.assertEqual(page.count('class="home-tile-preview"'), 3)
+        self.assertNotIn(c.HOME_TILE_SLOT, page)
 
     def test_recommendation_uses_verified_evidence_and_is_stable(self):
         req = {"enterprise": 5, "accessibility": 3, "design-systems": 3,

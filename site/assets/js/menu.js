@@ -19,7 +19,6 @@
             '        <div class="col-xs-5">',
             '            <ul class="social-ul">',
             '                <li class="box-social"><a target="_blank" rel="noopener noreferrer" href="' + LINKEDIN_URL + '" aria-label="Visit Victoria on LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>',
-            '                <li class="box-social"><a target="_blank" rel="noopener noreferrer" href="https://www.behance.net/curlydesigner" aria-label="Visit Victoria on Behance"><ion-icon name="logo-behance"></ion-icon></a></li>',
             '                <li class="box-social"><a href="' + EMAIL_URL + '" aria-label="Email Victoria"><ion-icon name="mail-outline"></ion-icon></a></li>',
             '            </ul>',
             '        </div>',
@@ -117,7 +116,15 @@
             destination.pathname === window.location.pathname &&
             destination.search === window.location.search
         ) {
-            if (destination.hash) {
+            var contact = destination.hash === '#get-in-touch' && document.getElementById('get-in-touch');
+            if (contact) {
+                if (window.location.hash !== destination.hash) {
+                    window.history.pushState(window.history.state, '', destination.href);
+                }
+                contact.setAttribute('tabindex', '-1');
+                contact.focus({ preventScroll: true });
+                contact.scrollIntoView({ behavior: prefersReducedMotion() ? 'instant' : 'smooth', block: 'start' });
+            } else if (destination.hash) {
                 window.location.href = destination.href;
             } else {
                 window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -174,6 +181,7 @@
 
         header.classList.remove('menu-is-open');
         menu.classList.remove('is-visible');
+        menu.inert = true;
         menu.setAttribute('aria-hidden', 'true');
         trigger.setAttribute('aria-expanded', 'false');
         trigger.setAttribute('aria-label', 'Open navigation menu');
@@ -189,6 +197,7 @@
 
         header.classList.add('menu-is-open');
         menu.classList.add('is-visible');
+        menu.inert = false;
         menu.setAttribute('aria-hidden', 'false');
         trigger.setAttribute('aria-expanded', 'true');
         trigger.setAttribute('aria-label', 'Close navigation menu');
@@ -204,6 +213,11 @@
         if (!header) return;
 
         var activeSection = currentSection();
+        var testimonialsLink = navLink(
+            activeSection === 'home' ? '#testimonials' : '/#testimonials',
+            'Testimonials', 'testimonials', activeSection
+        );
+        var contactLink = navLink('#get-in-touch', 'Contact', 'contact', activeSection);
         var isNonSticky = false;
         var isCaseStudy = document.body.classList.contains('portfolio-case-study-page');
         var startsDark = document.body.classList.contains('teaching-page') ||
@@ -224,8 +238,10 @@
             '<span class="global-nav-indicator" aria-hidden="true"></span>',
             navLink('/', 'Home', 'home', activeSection),
             navLink(PORTFOLIO_URL, 'Portfolio', 'portfolio', activeSection),
-            navLink('/teaching.html', 'Design Educator', 'teaching', activeSection),
+            navLink('/teaching.html', 'Teaching', 'teaching', activeSection),
             navLink('/about.html', 'About', 'about', activeSection),
+            testimonialsLink,
+            contactLink,
             '</nav>',
             '<div class="global-nav-actions">',
             '  <a class="global-social-link global-social-link--linkedin" href="' + LINKEDIN_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Visit Victoria on LinkedIn"><ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon></a>',
@@ -240,6 +256,7 @@
         var mobileMenu = document.createElement('div');
         mobileMenu.id = 'global-mobile-menu';
         mobileMenu.className = 'global-mobile-menu';
+        mobileMenu.inert = true;
         mobileMenu.setAttribute('aria-hidden', 'true');
         mobileMenu.innerHTML = [
             '<div class="global-mobile-menu__inner">',
@@ -247,8 +264,10 @@
             '<nav class="global-mobile-links" aria-label="Mobile navigation">',
             navLink('/', 'Home', 'home', activeSection),
             navLink(PORTFOLIO_URL, 'Portfolio', 'portfolio', activeSection),
-            navLink('/teaching.html', 'Design Educator', 'teaching', activeSection),
+            navLink('/teaching.html', 'Teaching', 'teaching', activeSection),
             navLink('/about.html', 'About', 'about', activeSection),
+            testimonialsLink,
+            contactLink,
             '</nav>',
             '<div class="global-mobile-socials">',
             '<a href="' + LINKEDIN_URL + '" target="_blank" rel="noopener noreferrer">LinkedIn</a>',

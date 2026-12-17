@@ -1,4 +1,5 @@
 """Focused tests for build transformations, without a browser or dependencies."""
+import re
 import sys
 import unittest
 from pathlib import Path, PurePosixPath
@@ -9,6 +10,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BuildTests(unittest.TestCase):
+    def test_bundled_icons(self):
+        bundle = (ROOT / "site/assets/js/site-icons.js").read_text(encoding="utf-8")
+        for path in tracked_files():
+            if excluded(path) or path.suffix not in {".html", ".js"}:
+                continue
+            source = (ROOT / "site" / path).read_text(encoding="utf-8")
+            for name in re.findall(r"""<ion-icon\b[^>]*?\bname=["']([\w-]+)["']""", source):
+                self.assertIn(f"['{name}',", bundle, str(path))
+        home = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        result = rewrite(home, PurePosixPath("index.html"), "/portfolio", DEFAULT_ORIGIN, {"assets"})
+        self.assertIn('src="/portfolio/assets/js/site-icons.js"', result)
+
     def test_archive_slugs(self):
         roots = {p.parts[0] for p in tracked_files() if not excluded(p)}
         roots.update({"teaching", "about"})
