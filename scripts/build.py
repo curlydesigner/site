@@ -57,6 +57,9 @@ def validate_config(mount, origin):
 def rewrite(text, rel, mount, origin, roots):
     suffix = rel.suffix
     if suffix == ".html":
+        # Use the same local outline artwork on every page, including profiles.
+        text = text.replace("https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js",
+                            "/assets/js/site-icons.js")
         text = DRAFT_SCRIPT.sub("", text)
         text = DRAFT_REDIRECT.sub("", text)
         if "draft-index.js" in text or "location.replace('/portfolio/drafts/" in text:

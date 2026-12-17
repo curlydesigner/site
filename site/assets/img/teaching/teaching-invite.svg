@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <linearGradient id="leaf" x2="1" y2="1">
+      <stop stop-color="#bdd4b2"/><stop offset=".5" stop-color="#84ada4"/><stop offset="1" stop-color="#486c65"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#d9b9b4"/><stop offset=".28" stop-color="#fff2dd"/><stop offset=".7" stop-color="#fff9f0"/><stop offset="1" stop-color="#ddbab5"/>
+    </linearGradient>
+    <linearGradient id="purple" x2="0" y2="1">
+      <stop stop-color="#e5d3ff"/><stop offset=".28" stop-color="#cbb3fc"/><stop offset=".74" stop-color="#ae91e8"/><stop offset="1" stop-color="#6750a4"/>
+    </linearGradient>
+    <linearGradient id="peach" x2="0" y2="1">
+      <stop stop-color="#ffe1ce"/><stop offset=".35" stop-color="#ffbba7"/><stop offset=".73" stop-color="#f39a94"/><stop offset="1" stop-color="#b76179"/>
+    </linearGradient>
+    <linearGradient id="silk">
+      <stop stop-color="#513968" stop-opacity=".45"/><stop offset=".12" stop-color="white" stop-opacity=".24"/><stop offset=".22" stop-color="#493069" stop-opacity=".24"/><stop offset=".25" stop-color="white" stop-opacity=".22"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cap">
+      <stop stop-color="#4a3792"/><stop offset=".26" stop-color="#8b77d8"/><stop offset=".67" stop-color="#5440af"/><stop offset="1" stop-color="#a992ed"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".22" y2="1">
+      <stop stop-color="#f3e3ff"/><stop offset=".58" stop-color="#c4adff"/><stop offset="1" stop-color="#8874e3"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="sprig">
+      <path d="M0 0Q-31 -33 4 -88Q30 -43 0 0" fill="url(#leaf)"/>
+      <path d="M0 13Q-4 -32 4 -86" stroke="#507669" stroke-opacity=".65"/>
+    </g>
+    <g id="book">
+      <path d="M14 4L143 0L273 9L149 22Z" fill="currentColor"/>
+      <path d="M148 17L271 8Q262 25 271 40L148 52Z" fill="url(#paper)"/>
+      <path d="M155 26L262 16M155 40L264 30M155 45L263 35" stroke="#c89987" opacity=".32"/>
+      <path d="M148 17L273 8M148 51L273 40" stroke="currentColor" stroke-linecap="round" stroke-width="4"/>
+      <path id="spine" d="M17 4Q-5 6 5 32Q8 39 17 40L152 53Q141 33 153 15Z" fill="inherit"/>
+      <use href="#spine" fill="url(#silk)"/>
+    </g>
+  </defs>
+  <path d="M110 163Q104 110 55 75M100 138Q84 100 95 63" stroke="#658b76" stroke-width="3"/>
+  <use href="#sprig" transform="translate(87 104) rotate(-47) scale(.94)"/>
+  <use href="#sprig" transform="translate(94 79) rotate(12) scale(.87)"/>
+  <use href="#sprig" transform="translate(91 128) rotate(-81) scale(.91)"/>
+  <use href="#sprig" transform="translate(94 112) rotate(42) scale(.91)"/>
+  <ellipse cx="202" cy="207" rx="139" ry="7" fill="#7453a4" opacity=".29" filter="url(#soft)"/>
+  <use href="#book" x="64" y="157" color="#f39991" fill="url(#peach)"/>
+  <path d="M90 156L314 157L213 173Z" fill="#62427e" opacity=".55" filter="url(#soft)"/>
+  <use href="#book" transform="translate(78 122) scale(.93 .87)" color="#b499ef" fill="url(#purple)"/>
+  <ellipse cx="220" cy="127" rx="66" ry="6" fill="#62427e" opacity=".48" filter="url(#soft)"/>
+  <path d="M166 78L169 115C174 132 266 132 270 115L272 78Z" fill="url(#cap)"/>
+  <path d="M166 79L219 108L272 84V77Z" fill="#37247f" opacity=".55" filter="url(#soft)"/>
+  <path d="M133 70L220 44L307 70V75L220 103L133 75Z" fill="url(#cap)"/>
+  <path d="M133 70L220 41L307 70L220 98Z" fill="url(#top)" stroke="#dfd2ff"/>
+  <path d="M220 71L288 83V117" stroke="#6244be" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M220 70L289 82V116" stroke="#f2deff" stroke-width="1.5"/>
+  <ellipse cx="220" cy="71" rx="9" ry="4" fill="url(#cap)"/>
+  <ellipse cx="220" cy="69" rx="8" ry="3" fill="url(#top)"/>
+  <path d="M288 110Q281 119 282 131Q288 134 294 131Q295 119 288 110" fill="url(#cap)"/>
+  <circle cx="288" cy="111" r="4" fill="url(#top)"/>
+</svg>

@@ -5,7 +5,7 @@
     if (!hero) return;
     if (!imageStage) return;
 
-    var mq = window.matchMedia('(max-width: 991px), (pointer: coarse)');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var current = 50;
     var target = 50;
     var rafId = null;
@@ -50,28 +50,21 @@
       applyVars(current);
     }
 
-    function setFromPointer(clientX) {
-      if (!rect) {
-        rect = imageStage.getBoundingClientRect();
-      }
-
-      var ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
-      target = clamp(ratio * 100, 6, 94);
-      requestUpdate();
-    }
-
     function resetHero() {
       target = 50;
+      if (reducedMotion.matches) {
+        current = target;
+        applyVars(current);
+        return;
+      }
       requestUpdate();
     }
 
     function handleMove(event) {
-      if (mq.matches) return;
       syncToPointer(event.clientX);
     }
 
     function handleEnter(event) {
-      if (mq.matches) return;
       rect = imageStage.getBoundingClientRect();
       syncToPointer(event.clientX);
     }
@@ -83,21 +76,13 @@
 
     function handleResize() {
       rect = null;
-      if (mq.matches) {
-        resetHero();
-      }
+      resetHero();
     }
 
     hero.addEventListener('pointerenter', handleEnter);
     hero.addEventListener('pointermove', handleMove);
     hero.addEventListener('pointerleave', handleLeave);
     window.addEventListener('resize', handleResize);
-    if (mq.addEventListener) {
-      mq.addEventListener('change', handleResize);
-    } else if (mq.addListener) {
-      mq.addListener(handleResize);
-    }
-
     resetHero();
   }
 

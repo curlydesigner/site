@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "wbd-hud",
+    "organization": "Warner Bros. Discovery",
+    "title": "Game HUD & Interaction Design",
+    "keywords": [
+      "Game UI",
+      "Navigation",
+      "Accessibility"
+    ],
+    "preview": "/assets/posts/2025-12-09-p_wbd-4xhud/P_WB-hGOT.png"
+  },
+  {
+    "slug": "design-guidelines",
+    "organization": "BlackBerry",
+    "title": "Enterprise UX & Design Systems",
+    "keywords": [
+      "Enterprise UX",
+      "Design Systems",
+      "Accessibility"
+    ],
+    "preview": "/assets/posts/2021-06-29-p_bsims_web_guideline/dg-19-dashboard-light-mockup.png"
+  },
+  {
+    "slug": "customer-satisfaction-kiosk",
+    "organization": "Customer Satisfaction Kiosk",
+    "title": "Research & Service Experience",
+    "keywords": [
+      "Research",
+      "Journey Mapping",
+      "Prototyping"
+    ],
+    "preview": "/assets/posts/2018-05-02-customer-satisfaction-kiosk/CustomerSatisfaction_JourneyMap.jpg",
+    "cover": "/assets/posts/2018-05-02-customer-satisfaction-kiosk/cg_mobile_customer.jpg",
+    "coverAlt": "Three screens from the Your Opinion Counts customer feedback experience"
+  }
+]

@@ -1,0 +1,56 @@
+:root {
+    --cd-font: "Poppins", sans-serif;
+    --cd-script: "Great Vibes", cursive;
+    --cd-ink: #201a39;
+    --cd-muted: #524969;
+    --cd-accent: #5940a4;
+    --cd-accent-deep: #442c85;
+    --cd-paper: #fffcfa;
+    --cd-lilac: #f3edfc;
+    --cd-line: #dfd5ed;
+    --cd-wash: linear-gradient(115deg, #fff6ee, #f6ecff 60%, #edf1ff);
+    --cd-width: 76rem;
+    --cd-gutter: clamp(1rem, 4vw, 3.75rem);
+    --cd-section: clamp(2.75rem, 6vw, 5.75rem);
+    --cd-radius: 1.25rem;
+    --cd-h1: clamp(2rem, 4.45vw, 3.625rem);
+    --cd-h2: var(--section-heading-size);
+    --cd-h3: clamp(1rem, 1.8vw, 1.25rem);
+    --cd-h4: 1rem;
+    --cd-body: clamp(1rem, 1.4vw, 1.125rem);
+    --cd-fast: 200ms;
+}
+
+.cd-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    width: fit-content;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    border: 1px solid currentColor;
+    border-radius: 100vmax;
+    color: var(--cd-accent-deep);
+    background: var(--cd-paper);
+    font: 600 0.875rem/1.4 var(--cd-font);
+    text-decoration: none;
+    transition: background var(--cd-fast), color var(--cd-fast);
+}
+
+.cd-button:is(:hover, :focus-visible) {
+    color: var(--cd-accent-deep);
+    background: var(--cd-lilac);
+    text-decoration: none;
+}
+
+.cd-button--primary {
+    color: #fff;
+    background: var(--cd-accent-deep);
+    border-color: var(--cd-accent-deep);
+}
+
+.cd-button--primary:is(:hover, :focus-visible) {
+    color: #fff;
+    background: var(--cd-accent);
+}

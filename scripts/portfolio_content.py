@@ -18,12 +18,13 @@ CATALOG = CONTENT / "projects.json"
 CARD_TEMPLATE = CONTENT / "templates/project-card.html"
 PROFILES = CONTENT / "profiles"
 PUBLIC_KEYS = ("title", "category", "description", "image", "url", "slug", "file", "imageAlt")
-PROJECT_KEYS = set(PUBLIC_KEYS) | {"cardTitle", "cardTags", "featured", "evidence"}
+PROJECT_KEYS = set(PUBLIC_KEYS) | {"cardTitle", "cardOrganization", "cardKeywords", "cardTags", "featured", "evidence"}
 CARD = re.compile(r"<!-- single work -->[\s\S]*?<!-- end single work -->")
 SLUG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,80}\Z")
 SKILL = re.compile(r"[a-z][a-z0-9-]{0,80}\Z")
 PROFILE_ID = re.compile(r"[0-9a-f]{32}\Z")
-ARCHIVES = ("index.html", "portfolio.html", "portfolio/index.html")
+ARCHIVES = ("portfolio.html", "portfolio/index.html")
+HOME_TILE_SLOT = "<!-- featured project tiles -->"
 ANALYTICS = re.compile(r"<!-- Google Analytics \(GA4\) -->\s*<script async[^>]*googletagmanager[^>]*></script>\s*<script>[\s\S]*?gtag\('config',\s*'[^']+'\);\s*</script>")
 
 
@@ -68,7 +69,7 @@ def load_catalog():
         seen.add(slug)
         if p["url"] != "/" + slug or p["file"] != slug + ".html":
             raise ValueError(f"Invalid canonical route: {slug}")
-        for key in PUBLIC_KEYS + ("cardTitle",):
+        for key in PUBLIC_KEYS + ("cardTitle", "cardOrganization"):
             if not isinstance(p[key], str) or not p[key].strip():
                 raise ValueError(f"Empty project field: {slug}/{key}")
         image = p["image"]
@@ -77,7 +78,9 @@ def load_catalog():
             raise ValueError(f"Invalid project image: {slug}")
         if type(p["featured"]) is not bool or not isinstance(p["cardTags"], list) or not p["cardTags"]:
             raise ValueError(f"Invalid card metadata: {slug}")
-        if any(not isinstance(t, str) or not t.strip() or any(c in t for c in "<>\r\n") for t in [p["cardTitle"], *p["cardTags"]]):
+        if not isinstance(p["cardKeywords"], list) or len(p["cardKeywords"]) != 3:
+            raise ValueError(f"Expected three card keywords: {slug}")
+        if any(not isinstance(t, str) or not t.strip() or any(c in t for c in "<>\r\n") for t in [p["cardTitle"], p["cardOrganization"], *p["cardKeywords"], *p["cardTags"]]):
             raise ValueError(f"Invalid card text: {slug}")
         parser = CaseText()
         parser.feed((SOURCE / "portfolio/published" / p["file"]).read_text(encoding="utf-8"))
@@ -99,18 +102,15 @@ def public_catalog(projects):
     return json.dumps([{k: p[k] for k in PUBLIC_KEYS} for p in projects], ensure_ascii=False, indent=2) + "\n"
 
 
-def card(project, compact=False):
+def card(project):
     template = Template(CARD_TEMPLATE.read_text(encoding="utf-8").rstrip("\n"))
-    separator = "\n" + " "*28 + "\n" + " "*28 + "/\n" + " "*28 + "\n" + " "*24 + "\n" + " "*28
-    tags = "\n" + " "*24 + "\n" + " "*28 + separator.join(project["cardTags"]) + "\n" + " "*28 + "\n" + " "*24 + "\n" + " "*20
-    # Existing display strings are plain text, including literal ampersands.
-    # Validation rejects markup in these fields.
-    rendered = template.substitute(url=html.escape(project["url"], quote=True),
-                                   image=html.escape(project["image"], quote=True),
-                                   title=project["cardTitle"], tags=tags)
-    if compact:
-        rendered = re.sub(r"(?m)^[ \t]+(?=\n)", "", rendered)
-    return rendered
+    return template.substitute(
+        url=html.escape(project["url"]), image=html.escape(project["image"]),
+        organization=html.escape(project["cardOrganization"]),
+        title=html.escape(project["cardTitle"]),
+        keywords=html.escape(" · ".join(project["cardKeywords"])),
+        tags=html.escape(" / ".join(project["cardTags"])),
+    )
 
 
 def render_grid(layout, projects, path):
@@ -123,7 +123,7 @@ def render_grid(layout, projects, path):
     matches = list(CARD.finditer(region))
     if not matches:
         raise ValueError(f"No card template slots in {path}")
-    selected = [p for p in projects if path != "index.html" or p["featured"]]
+    selected = projects
     if not selected:
         raise ValueError("A portfolio grid must contain at least one project")
     gaps = [region[a.end():b.start()] for a, b in zip(matches, matches[1:])]
@@ -133,9 +133,34 @@ def render_grid(layout, projects, path):
     for i, p in enumerate(selected):
         if i:
             result.append(gaps[i-1] if i-1 < len(gaps) else gaps[-1] if gaps else "\n")
-        result.append(card(p, compact=path == "portfolio/index.html"))
+        result.append(card(p))
     result.append(region[matches[-1].end():])
     return layout[:begin] + "".join(result) + layout[end:]
+
+
+def render_home(layout, projects):
+    """Render the curated homepage tiles using canonical project images and URLs."""
+    if layout.count(HOME_TILE_SLOT) != 1:
+        raise ValueError("Homepage needs exactly one featured project slot")
+
+    featured = json.loads((CONTENT / "home-projects.json").read_text(encoding="utf-8"))
+    template = Template((CONTENT / "templates/home-project-tile.html").read_text(encoding="utf-8").strip())
+    catalog = {p["slug"]: p for p in projects}
+    tiles = []
+    for entry in featured:
+        project = catalog[entry["slug"]]
+        values = {
+            "slug": project["slug"],
+            "url": project["url"],
+            "image": entry.get("cover", project["image"]),
+            "image_alt": entry.get("coverAlt", project["imageAlt"]),
+            "preview": entry["preview"],
+            "organization": entry["organization"],
+            "title": entry["title"],
+            "keywords": " · ".join(entry["keywords"]),
+        }
+        tiles.append(template.substitute({key: html.escape(value) for key, value in values.items()}))
+    return layout.replace(HOME_TILE_SLOT, "\n".join(tiles))
 
 
 def profile_id(priority):
@@ -175,7 +200,8 @@ def render_profile(config, projects, layout):
 
 
 def generated_pages(projects, profile_paths=None):
-    pages = {}
+    home = (SOURCE / "index.html").read_text(encoding="utf-8")
+    pages = {"index.html": render_home(home, projects)}
     for path in ARCHIVES:
         layout = (SOURCE / path).read_text(encoding="utf-8")
         pages[path] = render_grid(layout, projects, path)
