@@ -11,14 +11,9 @@
     "cardOrganization": "Warner Bros. Discovery",
     "cardTitle": "Game HUD & Interaction Design",
     "cardKeywords": ["Game UI", "Navigation", "Accessibility"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Gaming & IxD",
-      "Design System",
-      "Data Visualization",
-      "Info Architecture",
-      "UX Research"
-    ],
+    "categories": ["product-design", "design-systems", "research-strategy", "data-visualization", "accessibility"],
+    "platforms": ["web-desktop", "mobile-tablet", "tv-gaming"],
+    "industries": ["entertainment-media"],
     "featured": true,
     "evidence": [
       {
@@ -75,13 +70,9 @@
     "cardOrganization": "Samsung Smart TV",
     "cardTitle": "Re-engaging the Multitasker",
     "cardKeywords": ["TV UX", "Interaction", "Cross-Device"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Design System",
-      "Data Visualization",
-      "Info Architecture",
-      "UX Research"
-    ],
+    "categories": ["product-design", "research-strategy"],
+    "platforms": ["tv-gaming"],
+    "industries": ["entertainment-media"],
     "featured": true,
     "evidence": [
       {
@@ -114,14 +105,9 @@
     "cardOrganization": "BlackBerry",
     "cardTitle": "Dark & Light Themes",
     "cardKeywords": ["Contrast", "Accessibility", "Design Systems"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Gaming & IxD",
-      "Illustrations",
-      "Design System",
-      "Data Visualization",
-      "UX Research"
-    ],
+    "categories": ["product-design", "enterprise-systems", "design-systems", "research-strategy", "accessibility"],
+    "platforms": ["web-desktop", "mobile-tablet"],
+    "industries": ["security-technology"],
     "featured": true,
     "evidence": [
       {
@@ -166,11 +152,9 @@
     "cardOrganization": "BlackBerry",
     "cardTitle": "Brand & Packaging Guidelines",
     "cardKeywords": ["Identity", "Packaging", "Print"],
-    "cardTags": [
-      "Brand Marketing",
-      "Illustrations",
-      "Design System"
-    ],
+    "categories": ["brand-business-design"],
+    "platforms": ["physical-spatial"],
+    "industries": ["security-technology"],
     "featured": true,
     "evidence": [
       {
@@ -195,13 +179,9 @@
     "cardOrganization": "BlackBerry",
     "cardTitle": "Enterprise UX & Design Systems",
     "cardKeywords": ["Enterprise UX", "Design Systems", "Accessibility"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Design System",
-      "Illustrations",
-      "Data Visualization",
-      "Info Architecture"
-    ],
+    "categories": ["product-design", "enterprise-systems", "design-systems", "research-strategy", "data-visualization", "accessibility"],
+    "platforms": ["web-desktop", "mobile-tablet"],
+    "industries": ["security-technology"],
     "featured": true,
     "evidence": [
       {
@@ -258,11 +238,9 @@
     "cardOrganization": "BlackBerry",
     "cardTitle": "Onboarding Illustrations",
     "cardKeywords": ["Illustration", "Onboarding", "Empty States"],
-    "cardTags": [
-      "Illustrations",
-      "UX/UI Product Design",
-      "Data Visualization"
-    ],
+    "categories": ["product-design", "enterprise-systems", "design-systems", "accessibility"],
+    "platforms": ["web-desktop", "mobile-tablet"],
+    "industries": ["security-technology"],
     "featured": true,
     "evidence": [
       {
@@ -299,12 +277,9 @@
     "cardOrganization": "La Bella Umbrella",
     "cardTitle": "Responsive Online Store",
     "cardKeywords": ["E-commerce", "Branding", "Web Design"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Brand Marketing",
-      "Illustrations",
-      "Info Architecture"
-    ],
+    "categories": ["product-design", "brand-business-design"],
+    "platforms": ["web-desktop", "mobile-tablet"],
+    "industries": ["commerce-retail", "fashion"],
     "featured": true,
     "evidence": [
       {
@@ -337,13 +312,9 @@
     "cardOrganization": "Compass Digital Labs",
     "cardTitle": "Customer Satisfaction Kiosk",
     "cardKeywords": ["Research", "Service Design", "Journey Mapping"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Illustrations",
-      "Info Architecture",
-      "UX Research",
-      "Data Visualization"
-    ],
+    "categories": ["product-design", "research-strategy"],
+    "platforms": ["mobile-tablet", "kiosks-touchscreens"],
+    "industries": ["architecture-hospitality"],
     "featured": true,
     "evidence": [
       {
@@ -384,13 +355,9 @@
     "cardOrganization": "Wizits",
     "cardTitle": "Slotagram Mobile Game",
     "cardKeywords": ["Game UI", "Illustration", "Animation"],
-    "cardTags": [
-      "Illustrations",
-      "Gaming & IxD",
-      "UX/UI Product Design",
-      "Video & Sound Editing",
-      "Data Visualization"
-    ],
+    "categories": ["product-design"],
+    "platforms": ["web-desktop", "mobile-tablet", "tv-gaming"],
+    "industries": ["entertainment-media"],
     "featured": true,
     "evidence": [
       {
@@ -427,10 +394,9 @@
     "cardOrganization": "TJX Companies",
     "cardTitle": "TJX Market App",
     "cardKeywords": ["Mobile UX", "Retail", "Visual Design"],
-    "cardTags": [
-      "Illustrations",
-      "UX/UI Product Design"
-    ],
+    "categories": ["product-design", "brand-business-design", "accessibility"],
+    "platforms": ["mobile-tablet"],
+    "industries": ["commerce-retail", "architecture-hospitality"],
     "featured": true,
     "evidence": [
       {
@@ -463,9 +429,9 @@
     "cardOrganization": "SharpLight",
     "cardTitle": "Beauty Spa Campaign",
     "cardKeywords": ["Art Direction", "Branding", "Print"],
-    "cardTags": [
-      "Brand Marketing"
-    ],
+    "categories": ["brand-business-design"],
+    "platforms": ["web-desktop", "physical-spatial"],
+    "industries": ["health-wellness"],
     "featured": true,
     "evidence": [
       {
@@ -494,12 +460,9 @@
     "cardOrganization": "bwin",
     "cardTitle": "Festive Game Promotion",
     "cardKeywords": ["Gaming", "Campaigns", "Localization"],
-    "cardTags": [
-      "Gaming & IxD",
-      "Illustrations",
-      "Video & Sound Editing",
-      "Brand Marketing"
-    ],
+    "categories": ["brand-business-design"],
+    "platforms": ["web-desktop", "tv-gaming"],
+    "industries": ["entertainment-media"],
     "featured": true,
     "evidence": [
       {
@@ -532,12 +495,9 @@
     "cardOrganization": "BlackBerry",
     "cardTitle": "Power Center Battery App",
     "cardKeywords": ["Mobile UX", "Interaction", "Battery Insights"],
-    "cardTags": [
-      "UX/UI Product Design",
-      "Illustrations",
-      "Data Visualization",
-      "Info Architecture"
-    ],
+    "categories": ["product-design", "design-systems", "data-visualization"],
+    "platforms": ["mobile-tablet"],
+    "industries": ["security-technology"],
     "featured": true,
     "evidence": [
       {
@@ -582,11 +542,9 @@
     "cardOrganization": "Marks Media Studio",
     "cardTitle": "Interior Design Illustrations",
     "cardKeywords": ["3D", "Interior Design", "Rendering"],
-    "cardTags": [
-      "Brand Marketing",
-      "Illustrations",
-      "3D Design"
-    ],
+    "categories": ["spatial-3d-design"],
+    "platforms": ["physical-spatial"],
+    "industries": ["architecture-hospitality"],
     "featured": false,
     "evidence": [
       {
@@ -615,10 +573,9 @@
     "cardOrganization": "Barzilai Design Studio",
     "cardTitle": "3D Exhibition Design",
     "cardKeywords": ["Spatial UX", "Branding", "Kiosks"],
-    "cardTags": [
-      "3D Design",
-      "Brand Marketing"
-    ],
+    "categories": ["spatial-3d-design", "brand-business-design"],
+    "platforms": ["physical-spatial", "kiosks-touchscreens"],
+    "industries": ["architecture-hospitality", "security-technology"],
     "featured": true,
     "evidence": [
       {

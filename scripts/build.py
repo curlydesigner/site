@@ -86,15 +86,6 @@ def rewrite(text, rel, mount, origin, roots):
         # Home links with hashes in quoted JavaScript/HTML URLs.
         if suffix == ".html" or str(rel) == "assets/js/menu.js":
             text = re.sub(r'(["\x27]|url\s*=\s*)/(?=#)', lambda m: m[1] + mount + "/", text)
-    # Archive filtering uses project slugs, not deployed URL prefixes.
-    # Preserve source markup and normalize mounted links to their final segment.
-    if mount and (str(rel) in {"portfolio.html", "portfolio/index.html"}
-                  or re.fullmatch(r"p/[0-9a-f]{32}/index\.html", str(rel))):
-        old = r"(link.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '')"
-        new = r"(link.getAttribute('href') || '').replace(/\/$/, '').split('/').pop().replace(/\.html$/, '')"
-        if text.count(old) != 1:
-            raise ValueError(f"Archive slug contract changed in {rel}; inspect filtering")
-        text = text.replace(old, new)
     # The original site's absolute same-origin links become mount URLs.
     if suffix in TEXT_SUFFIXES:
         text = OLD_ORIGIN.sub(origin + mount, text)

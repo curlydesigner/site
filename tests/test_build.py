@@ -28,7 +28,7 @@ class BuildTests(unittest.TestCase):
         for path in ("portfolio.html", "portfolio/index.html"):
             original = (ROOT / "site" / path).read_text(encoding="utf-8")
             result = rewrite(original, PurePosixPath(path), "/portfolio", DEFAULT_ORIGIN, roots)
-            self.assertIn(".split('/').pop().replace(/\\.html$/, '')", result)
+            self.assertIn("/portfolio/assets/js/work-filters.js", result)
             self.assertIn('href="/portfolio/wbd-hud"', result)
             self.assertNotIn(".replace(/^\\//, '').replace(/\\.html$/, '')", result)
 

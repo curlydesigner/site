@@ -9701,3 +9701,71 @@ body.portfolio-case-study-page h2.portfolio-ending-heading:not(.portfolio-ending
 .connect-footer-section {
     scroll-margin-top: var(--global-nav-height);
 }
+
+/* Continue the Portfolio hero into the project filters. */
+.work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: clamp(18px, 2vw, 30px) 4vw;
+    background: #080b19;
+    border-top: 1px solid #ffffff1f;
+}
+.work-filters a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px clamp(14px, 1.25vw, 22px);
+    border: 1px solid #77748d;
+    border-radius: 999px;
+    background: #ffffff0c;
+    color: #eeeafa;
+    font: 500 14px/1.4 Poppins, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.work-filters a:hover { background: #30294b; border-color: #c0aff6; }
+.work-filters a[aria-current] { background: #ded4ff; border-color: #ded4ff; color: #18152d; }
+.work-filters a:focus-visible { outline: 2px solid #ffc5a8; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+    .work-filters a { transition: color .2s, background-color .2s, border-color .2s; }
+}
+@media (max-width: 700px) {
+    .work-filters { gap: 8px; padding: 16px 12px; }
+    .work-filters a { font-size: 13px; padding-inline: 12px; }
+}
+.work-filters { scroll-margin-top: 100px; }
+.work-refinements {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+.work-refinements select,
+.work-refinements output {
+    margin: 0;
+    padding: 0;
+    color: #ded4ff;
+    font: 500 14px/1.4 Poppins, sans-serif;
+}
+.work-refinements select {
+    color-scheme: dark;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 1px solid #77748d;
+    background: #161929;
+    cursor: pointer;
+}
+.work-refinements select:focus-visible { outline: 2px solid #ffc5a8; outline-offset: 3px; }
+@media (max-width: 720px) {
+    .work-refinements select { width: min(100%, 320px); }
+    .work-refinements output { width: 100%; text-align: center; }
+}
