@@ -1,5 +1,5 @@
 <!-- single work -->
-<div class="col-md-3 col-sm-6">
+<div class="col-md-3 col-sm-6" data-categories="${categories}" data-platforms="${platforms}" data-industries="${industries}">
     <a href="${url}" class="portfolio_item">
         <img src="${image}" alt="" class="img-responsive" />
         <div class="item_info project-caption">
@@ -7,8 +7,6 @@
             <span>${title}</span>
             <div class="project-keywords">${keywords}</div>
             <i aria-hidden="true">↗</i>
-            <!-- The archive filters read the complete category list here. -->
-            <em hidden>${tags}</em>
         </div>
     </a>
 </div>

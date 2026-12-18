@@ -10,7 +10,7 @@ case studies, styles, scripts and full-resolution assets.
 - title, category, description, image, imageAlt: existing shared project
   metadata, exported to the public project-navigation catalog.
 - cardOrganization, cardTitle and cardKeywords supply the Portfolio caption.
-  Use three short keywords. Keep cardTags for the complete list of filters.
+  Use three short keywords. Use categories, platforms and industries for filtering. Each accepts multiple IDs defined in site/assets/js/work-filters.js.
 - featured: whether the project appears on the homepage.
 - Array order: default portfolio order.
 - evidence: skill IDs and short, exact quotations from that project's own

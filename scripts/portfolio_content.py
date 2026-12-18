@@ -18,7 +18,7 @@ CATALOG = CONTENT / "projects.json"
 CARD_TEMPLATE = CONTENT / "templates/project-card.html"
 PROFILES = CONTENT / "profiles"
 PUBLIC_KEYS = ("title", "category", "description", "image", "url", "slug", "file", "imageAlt")
-PROJECT_KEYS = set(PUBLIC_KEYS) | {"cardTitle", "cardOrganization", "cardKeywords", "cardTags", "featured", "evidence"}
+PROJECT_KEYS = set(PUBLIC_KEYS) | {"cardTitle", "cardOrganization", "cardKeywords", "categories", "platforms", "industries", "featured", "evidence"}
 CARD = re.compile(r"<!-- single work -->[\s\S]*?<!-- end single work -->")
 SLUG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,80}\Z")
 SKILL = re.compile(r"[a-z][a-z0-9-]{0,80}\Z")
@@ -76,12 +76,18 @@ def load_catalog():
         image_path = PurePosixPath(image)
         if not image.startswith("/assets/") or ".." in image_path.parts or not (SOURCE / image.lstrip("/")).is_file():
             raise ValueError(f"Invalid project image: {slug}")
-        if type(p["featured"]) is not bool or not isinstance(p["cardTags"], list) or not p["cardTags"]:
+        if type(p["featured"]) is not bool:
             raise ValueError(f"Invalid card metadata: {slug}")
         if not isinstance(p["cardKeywords"], list) or len(p["cardKeywords"]) != 3:
             raise ValueError(f"Expected three card keywords: {slug}")
-        if any(not isinstance(t, str) or not t.strip() or any(c in t for c in "<>\r\n") for t in [p["cardTitle"], p["cardOrganization"], *p["cardKeywords"], *p["cardTags"]]):
+        if any(not isinstance(t, str) or not t.strip() or any(c in t for c in "<>\r\n") for t in [p["cardTitle"], p["cardOrganization"], *p["cardKeywords"]]):
             raise ValueError(f"Invalid card text: {slug}")
+        for field in ("categories", "platforms", "industries"):
+            values = p[field]
+            if (not isinstance(values, list) or not values or
+                    any(not isinstance(v, str) or not SKILL.fullmatch(v) for v in values) or
+                    len(set(values)) != len(values)):
+                raise ValueError(f"Invalid {field}: {slug}")
         parser = CaseText()
         parser.feed((SOURCE / "portfolio/published" / p["file"]).read_text(encoding="utf-8"))
         body = parser.text()
@@ -109,7 +115,7 @@ def card(project):
         organization=html.escape(project["cardOrganization"]),
         title=html.escape(project["cardTitle"]),
         keywords=html.escape(" · ".join(project["cardKeywords"])),
-        tags=html.escape(" / ".join(project["cardTags"])),
+        **{key: " ".join(project[key]) for key in ("categories", "platforms", "industries")},
     )
 
 

@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="/assets/js/plugins/slick/slick.css">
 
     <!-- main css -->
-    <link href="/assets/css/style.css?v=20260811-1" rel="stylesheet">
+    <link href="/assets/css/style.css?v=20261217-filters" rel="stylesheet">
     <link href="/assets/css/section-eyebrow.css?v=20260809-6" rel="stylesheet">
 
 
@@ -153,6 +153,8 @@
     </div>
 </div>
 <!-- end top bar -->
+
+<nav class="work-filters" aria-label="Filter portfolio projects"></nav>
 
 <!-- main container -->
 <div class="main-container portfolio-inner clearfix" id="portfolio-work">
@@ -806,152 +808,7 @@
 <!--  ionicons script -->
 <script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
 <script src="/assets/js/portfolio-hero.js?v=20260809-4"></script>
-<script>
-    (function () {
-        var cards = Array.prototype.slice.call(document.querySelectorAll('.portfolio_container > [class*="col-"]'));
-        if (!cards.length) return;
-
-        var breadcrumbFilter = document.getElementById('portfolio-breadcrumb-filter');
-        var breadcrumbFilterLabel = document.getElementById('portfolio-breadcrumb-filter-label');
-        var filterLinks = Array.prototype.slice.call(document.querySelectorAll('.portfolio_filter a[data-filter]'));
-
-        var filterConfig = {
-            all: { label: 'All Projects' },
-            'product-design': { label: 'Product Design' },
-            'enterprise-systems': { label: 'Enterprise Systems' },
-            'design-systems': { label: 'Design Systems' },
-            '3d': { label: '3D' },
-            'visual-storytelling': { label: 'Visual Storytelling' },
-            research: { label: 'Research' },
-            accessibility: { label: 'Accessibility' }
-        };
-
-        var industryBySlug = {
-            'wbd-hud': ['gaming', 'media-entertainment'],
-            'smart-tv': ['media-entertainment', 'responsive-web-design'],
-            'colour-accessibility': ['gaming', 'secure-communication'],
-            'bb-brand': ['media-entertainment'],
-            'design-guidelines': ['secure-communication', 'responsive-web-design'],
-            'empty-data': ['secure-communication', 'productivity'],
-            'labella-umbrella': ['ecommerce', 'responsive-web-design'],
-            'customer-satisfaction-kiosk': ['productivity'],
-            'wizits': ['gaming'],
-            'tjx-market': ['productivity'],
-            'sharplight': ['architecture-interiors'],
-            'bwin': ['gaming', 'media-entertainment'],
-            'power-center': ['secure-communication', 'productivity', 'interaction-design'],
-            'Interior-Illustrations': ['architecture-interiors'],
-            '3d-exhibition': ['exhibitions', 'media-entertainment']
-        };
-
-        cards.forEach(function (card) {
-            var link = card.querySelector('.portfolio_item');
-            var meta = card.querySelector('.item_info em');
-            var title = card.querySelector('.item_info span');
-            var href = link ? (link.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '') : '';
-            var metaText = meta ? meta.textContent.replace(/\s+/g, ' ').trim() : '';
-            var titleText = title ? title.textContent.replace(/\s+/g, ' ').trim() : '';
-
-            card.dataset.slug = href;
-            card.dataset.meta = metaText;
-            card.dataset.title = titleText;
-        });
-
-        function matchesFilter(card, filterKey) {
-            if (!filterKey || filterKey === 'all') return true;
-
-            var meta = card.dataset.meta || '';
-            var slug = card.dataset.slug || '';
-            var localTags = (card.dataset.localTags || '').split(/\s+/).filter(Boolean);
-            var industryTags = (industryBySlug[slug] || []).concat(localTags);
-
-            switch (filterKey) {
-                case 'product-design':
-                    return meta.indexOf('Product Design') !== -1;
-                case 'enterprise-systems':
-                    return ['design-guidelines', 'empty-data', 'power-center', 'colour-accessibility'].indexOf(slug) !== -1 ||
-                        industryTags.indexOf('secure-communication') !== -1;
-                case 'design-systems':
-                    return meta.indexOf('Design System') !== -1;
-                case '3d':
-                    return slug === '3d-exhibition' || slug === 'Interior-Illustrations' || meta.indexOf('3D') !== -1;
-                case 'visual-storytelling':
-                    return meta.indexOf('Illustrations') !== -1 || meta.indexOf('Brand Marketing') !== -1 ||
-                        ['bb-brand', 'sharplight', 'bwin', 'Interior-Illustrations', '3d-exhibition'].indexOf(slug) !== -1;
-                case 'research':
-                    return meta.indexOf('UX Research') !== -1;
-                case 'accessibility':
-                    return slug === 'colour-accessibility' || slug === 'wbd-hud' || meta.indexOf('Accessibility') !== -1;
-                default:
-                    return industryTags.indexOf(filterKey) !== -1;
-            }
-        }
-
-        function setActiveFilterLink(filterKey) {
-            filterLinks.forEach(function (link) {
-                var isActive = link.getAttribute('data-filter') === filterKey;
-                link.classList.toggle('active', isActive);
-                if (isActive) {
-                    link.setAttribute('aria-current', 'page');
-                } else {
-                    link.removeAttribute('aria-current');
-                }
-            });
-        }
-
-        function updateHeader(filterKey) {
-            var config = filterConfig[filterKey];
-            if (!config || filterKey === 'all') {
-                if (breadcrumbFilter) breadcrumbFilter.hidden = true;
-                return;
-            }
-
-            if (breadcrumbFilter && breadcrumbFilterLabel) {
-                breadcrumbFilterLabel.textContent = config.label;
-                breadcrumbFilter.hidden = false;
-            }
-        }
-
-        function updateUrl(filterKey) {
-            var url = new URL(window.location.href);
-            if (!filterKey || filterKey === 'all') {
-                url.searchParams.delete('filter');
-            } else {
-                url.searchParams.set('filter', filterKey);
-            }
-            window.history.pushState({}, '', url.toString());
-        }
-
-        function applyFilter(filterKey, shouldPush) {
-            var selectedKey = filterConfig[filterKey] ? filterKey : 'all';
-
-            cards.forEach(function (card) {
-                card.style.display = matchesFilter(card, selectedKey) ? '' : 'none';
-            });
-
-            setActiveFilterLink(selectedKey);
-            updateHeader(selectedKey);
-
-            if (shouldPush) {
-                updateUrl(selectedKey);
-            }
-        }
-
-        filterLinks.forEach(function (link) {
-            link.addEventListener('click', function (event) {
-                event.preventDefault();
-                applyFilter(link.getAttribute('data-filter') || 'all', true);
-            });
-        });
-
-        window.addEventListener('popstate', function () {
-            var params = new URLSearchParams(window.location.search);
-            applyFilter(params.get('filter') || 'all', false);
-        });
-
-        applyFilter(new URLSearchParams(window.location.search).get('filter') || 'all', false);
-    })();
-</script>
+<script src="/assets/js/work-filters.js"></script>
 
 </body>
 

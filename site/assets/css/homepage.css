@@ -458,31 +458,4 @@
     }
 }
 
-/* Keep the original bright artwork and project surfaces on dark devices. */
-@media (prefers-color-scheme: dark) {
-    .home-page {
-        --home-navy: #f8f7ff;
-        --home-copy: #dcd9f4;
-        --cd-line: #45425d;
-        background: #15162e;
-    }
-    .home-page .home-capability-icon { color: #b9add9; }
-    .home-page .home-approach .section-eyebrow,
-    .home-page .home-brands .section-eyebrow { color: #d4c3ff; }
-    .home-page .home-brands { background: linear-gradient(120deg,#302643,#28274b); }
-    .home-page .teaching-invite { background: linear-gradient(120deg,#282443,#3d2b54); color: #fff; }
-    .home-page .invite-waves { opacity: .18; }
-    .home-page .invite-topics li { border-color: #ffffff29; }
-    .home-page .invite-copy a:focus-visible { outline-color: #f5daff; }
-    .home-page #testimonials { background: linear-gradient(130deg,#1e1e3a,#302549); }
-    .home-page #testimonials :is(.section-eyebrow,.collaborator-testimonials-title) { color: #f4eeff; }
-    .home-page #testimonials .collaborator-slide { background: #faf8ff; }
-    .home-page #testimonials .collaborator-progress button::before { background: #9992bc; }
-    .home-page #testimonials .collaborator-progress button.is-active::before { background: #fff; }
-    .home-page #testimonials :focus-visible { outline-color: #ffd5bf; }
-}
-
 .home-page #testimonials .collaborator-progress button:focus-visible { outline: 2px solid #5940a4; }
-@media (prefers-color-scheme: dark) {
-    .home-page #testimonials .collaborator-progress button:focus-visible { outline-color: white; }
-}

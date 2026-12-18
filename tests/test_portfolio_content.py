@@ -39,7 +39,16 @@ class PortfolioContentTests(unittest.TestCase):
                 self.assertIn('<small>' + html.escape(p["cardOrganization"]) + '</small>', card)
                 self.assertIn('<span>' + html.escape(p["cardTitle"]) + '</span>', card)
                 self.assertIn(html.escape(" · ".join(p["cardKeywords"])), card)
-                self.assertIn('<em hidden>' + html.escape(" / ".join(p["cardTags"])) + '</em>', card)
+                for field in ("categories", "platforms", "industries"):
+                    self.assertIn(f'data-{field}="{" ".join(p[field])}"', card)
+
+    def test_project_filter_ids_have_matching_controls(self):
+        script = (c.SOURCE / "assets/js/work-filters.js").read_text()
+        for field in ("categories", "platforms", "industries"):
+            choices = script.split(f"const {field} = {{", 1)[1].split("};", 1)[0]
+            ids = set(re.findall(r"^\s*'?([a-z0-9-]+)'?:", choices, re.M))
+            for project in self.projects:
+                self.assertFalse(set(project[field]) - ids, (project["slug"], field))
 
     def test_homepage_renders_the_curated_projects(self):
         page = c.generated_pages(self.projects, [])["index.html"]
@@ -109,7 +118,7 @@ class PortfolioContentTests(unittest.TestCase):
             roots.update({"teaching", "about", "p"})
             rendered = rewrite(pages[path], PurePosixPath(path), DEFAULT_MOUNT, DEFAULT_ORIGIN, roots)
             self.assertIn('href="/portfolio/design-guidelines"', rendered)
-            self.assertIn(".split('/').pop().replace(/\\.html$/, '')", rendered)
+            self.assertIn("/portfolio/assets/js/work-filters.js", rendered)
             self.assertIn('href="/portfolio/portfolio.html"', rendered)
             self.assertNotIn("draft-index.js", rendered)
 
