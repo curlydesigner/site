@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 dist-assets.json
 .herenow-skill/
+.venv/
