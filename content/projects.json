@@ -141,6 +141,52 @@
     ]
   },
   {
+    "title": "RE:BALANCE",
+    "category": "Product & Brand Design",
+    "description": "Zero-to-one wellness practice: multilingual UX, brand identity, print-to-digital journey and AI-assisted development.",
+    "image": "/assets/posts/rebalance/hero-watercolor.webp",
+    "url": "/rebalance",
+    "slug": "rebalance",
+    "file": "rebalance.html",
+    "imageAlt": "RE:BALANCE original watercolor reflexology brand artwork",
+    "cardOrganization": "RE:BALANCE",
+    "cardTitle": "Building a Wellness Business from Zero to Launch",
+    "cardKeywords": [
+      "Product Strategy",
+      "Multilingual UX",
+      "AI-Assisted Build"
+    ],
+    "categories": [
+      "product-design",
+      "brand-business-design",
+      "accessibility",
+      "research-strategy"
+    ],
+    "platforms": [
+      "web-desktop",
+      "mobile-tablet",
+      "physical-spatial"
+    ],
+    "industries": [
+      "health-wellness"
+    ],
+    "featured": false,
+    "evidence": [
+      {
+        "skill": "product-design",
+        "quote": "End-to-end product, UX/UI & brand designer"
+      },
+      {
+        "skill": "information-architecture",
+        "quote": "information architecture and interaction design"
+      },
+      {
+        "skill": "accessibility",
+        "quote": "keyboard focus, contrast, accessible labels and mobile reflow"
+      }
+    ]
+  },
+  {
     "title": "BlackBerry Brand",
     "category": "Branding",
     "description": "Packaging and brand marketing guidelines across product, print, and visual identity touchpoints.",

@@ -5,6 +5,11 @@
     var HEADER_HEIGHT = 82;
 
     var sectionMap = {
+        'rebalance': [
+            ['overview', 'Overview'], ['strategy', 'Product Strategy'], ['brand', 'Brand Identity'],
+            ['experience', 'UX Decisions'], ['localization', 'Multilingual UX'],
+            ['print', 'Print to Digital'], ['building', 'AI & Development'], ['outcome', 'Outcomes']
+        ],
         'wbd-hud': [
             ['overview', 'Overview'], ['research', 'Research'], ['player-journey', 'Player Journey'],
             ['ux-challenges', 'UX Challenges'], ['product-decisions', 'Product Decisions'],

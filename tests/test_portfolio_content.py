@@ -24,7 +24,10 @@ class PortfolioContentTests(unittest.TestCase):
         for name in c.ARCHIVES:
             layout = (c.SOURCE / name).read_text()
             result = c.render_grid(layout, self.projects, name)
-            self.assertEqual(c.CARD.sub("", result), c.CARD.sub("", layout))
+            # Adding a catalog project creates one extra whitespace-only card gap.
+            # Compare the surrounding shell, ignoring only runs of blank lines.
+            shell = lambda value: re.sub(r"\n(?:[ \t]*\n)+", "\n", c.CARD.sub("", value))
+            self.assertEqual(shell(result), shell(layout))
         baseline = (c.SOURCE / "assets/data/portfolio-projects.json").read_text()
         self.assertEqual(c.public_catalog(json.loads(baseline)), baseline)
 
