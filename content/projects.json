@@ -239,7 +239,7 @@
     "cardTitle": "Onboarding Illustrations",
     "cardKeywords": ["Illustration", "Onboarding", "Empty States"],
     "categories": ["product-design", "enterprise-systems", "design-systems", "accessibility"],
-    "platforms": ["web-desktop", "mobile-tablet"],
+    "platforms": ["mobile-tablet"],
     "industries": ["security-technology"],
     "featured": true,
     "evidence": [
@@ -430,7 +430,7 @@
     "cardTitle": "Beauty Spa Campaign",
     "cardKeywords": ["Art Direction", "Branding", "Print"],
     "categories": ["brand-business-design"],
-    "platforms": ["web-desktop", "physical-spatial"],
+    "platforms": [],
     "industries": ["health-wellness"],
     "featured": true,
     "evidence": [
@@ -461,7 +461,7 @@
     "cardTitle": "Festive Game Promotion",
     "cardKeywords": ["Gaming", "Campaigns", "Localization"],
     "categories": ["brand-business-design"],
-    "platforms": ["web-desktop", "tv-gaming"],
+    "platforms": ["tv-gaming"],
     "industries": ["entertainment-media"],
     "featured": true,
     "evidence": [

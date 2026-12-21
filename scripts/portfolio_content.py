@@ -84,7 +84,7 @@ def load_catalog():
             raise ValueError(f"Invalid card text: {slug}")
         for field in ("categories", "platforms", "industries"):
             values = p[field]
-            if (not isinstance(values, list) or not values or
+            if (not isinstance(values, list) or (not values and field != "platforms") or
                     any(not isinstance(v, str) or not SKILL.fullmatch(v) for v in values) or
                     len(set(values)) != len(values)):
                 raise ValueError(f"Invalid {field}: {slug}")
