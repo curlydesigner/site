@@ -42,7 +42,7 @@
     const status = document.createElement('output');
     status.setAttribute('aria-live', 'polite');
 
-    function dropdown(label, field, choices) {
+    function dropdown(label, field, choices, parameter) {
         const select = document.createElement('select');
         select.setAttribute('aria-label', label);
         select.add(new Option(label, ''));
@@ -52,14 +52,13 @@
             option.disabled = !count;
             select.add(option);
         }
-        select.onchange = () => update(active);
+        select.onchange = () => update(parameter, select.value);
         row.append(select);
         return select;
     }
 
-    let active;
-    const platform = dropdown('Platform', 'platforms', platforms);
-    const industry = dropdown('Industry', 'industries', industries);
+    const platform = dropdown('Platform', 'platforms', platforms, 'platform');
+    const industry = dropdown('Industry', 'industries', industries, 'industry');
     const links = Object.entries(categories).map(([key, text]) => {
         const link = document.createElement('a');
         link.textContent = text;
@@ -67,8 +66,7 @@
         link.onclick = event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
             event.preventDefault();
-            if (key === 'all') platform.value = industry.value = '';
-            update(key);
+            update('filter', key === 'all' ? '' : key);
         };
         bar.append(link);
         return link;
@@ -76,19 +74,15 @@
     row.append(status);
     bar.append(row);
 
-    function destination(key, reset = false) {
+    function destination(parameter, value) {
         const url = new URL(location.href);
-        const values = {filter: key === 'all' ? '' : key,
-            platform: reset ? '' : platform.value, industry: reset ? '' : industry.value};
-        for (const [name, value] of Object.entries(values)) {
-            if (value) url.searchParams.set(name, value);
-            else url.searchParams.delete(name);
-        }
+        for (const name of ['filter', 'platform', 'industry']) url.searchParams.delete(name);
+        if (value) url.searchParams.set(parameter, value);
         return url;
     }
 
-    function update(key) {
-        const url = destination(key);
+    function update(parameter, value) {
+        const url = destination(parameter, value);
         if (url.href !== location.href) history.pushState(null, '', url);
         render();
     }
@@ -96,24 +90,25 @@
     function render() {
         const params = new URLSearchParams(location.search);
         const filter = params.get('filter');
-        active = Object.hasOwn(categories, filter) ? filter :
+        const category = Object.hasOwn(categories, filter) ? filter :
             Object.hasOwn(aliases, filter) ? aliases[filter] : 'all';
-        platform.value = params.get('platform') || (filter === 'gaming' ? 'tv-gaming' : '');
-        industry.value = params.get('industry') || '';
-        for (const select of [platform, industry]) {
-            if (!select.value) select.selectedIndex = 0;
-        }
+        const industryKey = params.get('industry');
+        const platformKey = params.get('platform') || (filter === 'gaming' ? 'tv-gaming' : '');
+        // Older URLs can contain several filters. Use one, favoring Industry, then Platform.
+        const [field, key] = Object.hasOwn(industries, industryKey) ? ['industries', industryKey] :
+            Object.hasOwn(platforms, platformKey) ? ['platforms', platformKey] :
+            ['categories', category === 'all' ? '' : category];
+        industry.value = field === 'industries' ? key : '';
+        platform.value = field === 'platforms' ? key : '';
         for (const link of links) {
-            const key = link.dataset.filter;
-            link.href = destination(key, key === 'all');
-            if (key === active) link.setAttribute('aria-current', 'true');
+            const categoryKey = link.dataset.filter;
+            link.href = destination('filter', categoryKey === 'all' ? '' : categoryKey);
+            if (field === 'categories' && categoryKey === category) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
         }
         let count = 0;
         for (const card of cards) {
-            const visible = matches(card, 'categories', active === 'all' ? '' : active)
-                && matches(card, 'platforms', platform.value)
-                && matches(card, 'industries', industry.value);
+            const visible = matches(card, field, key);
             card.style.display = visible ? '' : 'none';
             if (visible) count++;
         }
