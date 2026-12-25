@@ -6,7 +6,7 @@
 
     var sectionMap = {
         'rebalance': [
-            ['opportunity', 'Business Opportunity'], ['journey', 'Customer Journey'],
+            ['opportunity', 'Business Opportunity'], ['journey', 'Product Strategy'], ['customer-journey', 'Customer Journey'],
             ['identity', 'Brand Identity'], ['website-design', 'Website Design'],
             ['design-system', 'Design System'],
             ['workflow', 'AI-Assisted Workflow'],

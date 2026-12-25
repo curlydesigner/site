@@ -401,6 +401,13 @@
 @media (max-width: 600px) { .rb-gallery.rb-print-gallery { grid-template-columns: 1fr; } }
 .rb-page .rb-content .rb-assumption-takeaway { color: var(--rb-ink); font-weight: 400; }
 .rb-page .rb-content .rb-small-caption { font-size: 14px; line-height: 1.5; }
+.rb-journey-scroll { overflow-x: auto; }
+.rb-journey-scroll:focus-visible { outline: 3px solid #5350ba; outline-offset: 3px; }
+.rb-journey.rb-flow { min-width: 700px; grid-auto-flow: column; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.rb-journey.rb-flow li { text-align: center; justify-items: center; border: 0; padding: 0; }
+.rb-journey.rb-flow li::before { content: none; }
+.rb-journey.rb-flow li:not(:last-child)::after { display: block; content: "→"; top: 12px; right: -20px; color: #627b53; }
+.rb-journey .rb-story-icon { box-sizing: content-box; padding: 10px; background: #f5e6d9; border-radius: 50%; }
 </style>
 </head>
 
@@ -520,7 +527,7 @@
         </section>
 
         <section class="rb-section" id="journey">
-            <h2>Product Strategy &amp; Customer Journey</h2>
+            <h2>Product Strategy</h2>
             <h3 id="strategy-map">Interactive strategy-to-design map</h3>
             <div class="rb-strategy">
                 <fieldset class="rb-ecosystem">
@@ -591,16 +598,20 @@
 
                 </section>
             </div>
-            <figure class="rb-diagram">
-                <figcaption>From first impression to first conversation</figcaption>
+        </section>
+
+        <section class="rb-section" id="customer-journey">
+            <h2>Customer Journey</h2>
+            <h3 id="journey-overview">From first impression to first conversation</h3>
+            <div class="rb-diagram rb-journey-scroll" tabindex="0" role="region" aria-labelledby="journey-overview">
                 <ol class="rb-flow rb-journey">
                     <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg><strong>Discover</strong><span>Recognize the service at a glance.</span></li>
                     <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v14"/></svg><strong>Understand</strong><span>See what a session involves.</span></li>
                     <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg><strong>Build trust</strong><span>Meet the practitioner and see her credentials.</span></li>
-                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M8 12h8m-8 4h5"/></svg><strong>Prepare</strong><span>Know that pressure and preferences can be discussed.</span></li>
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M8 12h8m-8 4h5"/></svg><strong>Build confidence</strong><span>Know what to expect and how to prepare for your first visit.</span></li>
                     <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 9h8m-8 3h5"/></svg><strong>Contact</strong><span>Arrange a visit directly.</span></li>
                 </ol>
-            </figure>
+            </div>
         </section>
 
         <section class="rb-section" id="identity">
@@ -1140,7 +1151,7 @@
 
 <!--  custom script -->
 <script src="/assets/js/custom.js"></script>
-<script src="/assets/js/case-study-navigation.js?v=rebalance-20261225"></script>
+<script src="/assets/js/case-study-navigation.js?v=rebalance-journey-20261225"></script>
 <script src="/assets/js/portfolio-search.js?v=case-study-nav-20260812h"></script>
 <!--  ionicons script -->
 <script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
