@@ -5,6 +5,14 @@
     var HEADER_HEIGHT = 82;
 
     var sectionMap = {
+        'rebalance': [
+            ['opportunity', 'Business Opportunity'], ['journey', 'Customer Journey'],
+            ['identity', 'Brand Identity'], ['website-design', 'Website Design'],
+            ['design-system', 'Design System'],
+            ['workflow', 'AI-Assisted Workflow'],
+            ['governance', 'AI Decision Matrix'], ['print', 'Print & Clinic Touchpoints'],
+            ['outcome', 'Outcome']
+        ],
         'wbd-hud': [
             ['overview', 'Overview'], ['research', 'Research'], ['player-journey', 'Player Journey'],
             ['ux-challenges', 'UX Challenges'], ['product-decisions', 'Product Decisions'],

@@ -301,6 +301,52 @@
     ]
   },
   {
+    "title": "RE:BALANCE · Wellness / Clinic",
+    "category": "Product Design",
+    "description": "From a new reflexology practice to a multilingual website and a cohesive visual identity across print and digital.",
+    "image": "/assets/posts/rebalance/clinic-hero.png",
+    "url": "/rebalance",
+    "slug": "rebalance",
+    "file": "rebalance.html",
+    "imageAlt": "RE:BALANCE clinic branding and website mockup",
+    "cardOrganization": "RE:BALANCE · Wellness / Clinic",
+    "cardTitle": "Designing a Multilingual Wellness Experience",
+    "cardKeywords": [
+      "Brand Identity",
+      "Multilingual UX",
+      "AI-Assisted Development"
+    ],
+    "categories": [
+      "product-design",
+      "brand-business-design",
+      "research-strategy",
+      "design-systems",
+      "accessibility"
+    ],
+    "platforms": [
+      "web-desktop",
+      "mobile-tablet"
+    ],
+    "industries": [
+      "health-wellness"
+    ],
+    "featured": false,
+    "evidence": [
+      {
+        "skill": "product-design",
+        "quote": "Designing a Multilingual Wellness Experience"
+      },
+      {
+        "skill": "branding",
+        "quote": "The visual direction was developed collaboratively with the client."
+      },
+      {
+        "skill": "design-systems",
+        "quote": "Design System Components"
+      }
+    ]
+  },
+  {
     "title": "Customer Kiosk",
     "category": "UX Research",
     "description": "A service kiosk and app concept for measuring customer satisfaction and operational feedback.",
