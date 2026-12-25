@@ -399,6 +399,8 @@
 .rb-section .rb-print-gallery figure { margin: 0; }
 .rb-print-gallery figcaption { margin-top: 6px; }
 @media (max-width: 600px) { .rb-gallery.rb-print-gallery { grid-template-columns: 1fr; } }
+.rb-page .rb-content .rb-assumption-takeaway { color: var(--rb-ink); font-weight: 400; }
+.rb-page .rb-content .rb-small-caption { font-size: 14px; line-height: 1.5; }
 </style>
 </head>
 
@@ -511,9 +513,9 @@
             </ol>
             <h3>Early assumptions</h3>
             <ul class="rb-assumptions">
-                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v14"/></svg><h4>Service understanding</h4><p>Visitors may be unfamiliar with reflexology.</p><p><strong>Explain the service before asking visitors to book.</strong></p></li>
-                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-8 11m2-7c1 3 4 6 7 7m1 4 4-10 4 10m-7-3h6"/></svg><h4>Language diversity</h4><p>Visitors may prefer information in their own language.</p><p><strong>Design for multilingual access.</strong></p></li>
-                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg><h4>Professional trust</h4><p>Visitors may want reassurance about the practitioner.</p><p><strong>Establish credibility early.</strong></p></li>
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v14"/></svg><h4>Service understanding</h4><p>Visitors may be unfamiliar with reflexology.</p><p class="rb-assumption-takeaway">Explain the service before asking visitors to book.</p></li>
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-8 11m2-7c1 3 4 6 7 7m1 4 4-10 4 10m-7-3h6"/></svg><h4>Language diversity</h4><p>Visitors may prefer information in their own language.</p><p class="rb-assumption-takeaway">Design for multilingual access.</p></li>
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg><h4>Professional trust</h4><p>Visitors may want reassurance about the practitioner.</p><p class="rb-assumption-takeaway">Establish credibility early.</p></li>
             </ul>
         </section>
 
@@ -540,7 +542,7 @@
                     </dl>
                     <figure class="rb-strategy-preview">
                         <img src="/assets/posts/rebalance/strategy-discoverability.png" width="680" height="480" loading="lazy" decoding="async" alt="Homepage hero and service highlights.">
-                        <figcaption>Homepage hero and service highlights</figcaption>
+                        <figcaption class="rb-small-caption">Homepage hero and service highlights</figcaption>
                     </figure>
                     </div>
                 </section>
@@ -610,21 +612,21 @@
                 <a href="/assets/posts/rebalance/brand-moodboard.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE moodboard in a new tab">
                     <img src="/assets/posts/rebalance/brand-moodboard.png" width="1664" height="934" loading="lazy" decoding="async" alt="RE:BALANCE moodboard with sage, terracotta, and ivory swatches, botanical and reflexology imagery, typography samples, and illustrated motifs.">
                 </a>
-                <figcaption>Brand values, palette, typography, and illustration references.</figcaption>
+                <figcaption class="rb-small-caption">Brand values, palette, typography, and illustration references.</figcaption>
             </figure>
             <h3 id="wordmark-exploration">Wordmark Exploration</h3>
             <figure class="rb-moodboard">
                 <a href="/assets/posts/rebalance/wordmark-exploration.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE wordmark exploration in a new tab">
                     <img src="/assets/posts/rebalance/wordmark-exploration.png" width="1676" height="913" loading="lazy" decoding="async" alt="Wordmark exploration progressing from serif, sans-serif, and script options through lettering refinements to the final script logo with a leaf accent.">
                 </a>
-                <figcaption>Typography identity exploration.</figcaption>
+                <figcaption class="rb-small-caption">Typography identity exploration.</figcaption>
             </figure>
             <h3 id="illustrative-language">Illustrative Language</h3>
             <figure class="rb-moodboard">
                 <a href="/assets/posts/rebalance/illustrative-language.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE illustration board in a new tab">
                     <img src="/assets/posts/rebalance/illustrative-language.png" width="1360" height="1028" loading="lazy" decoding="async" alt="Pencil studies beside finished sage and terracotta illustrations of leaves, reflexology points, flowing lines, stones, a heart, and a sunrise.">
                 </a>
-                <figcaption>From pencil to illustrative reflexology and wellness motifs.</figcaption>
+                <figcaption class="rb-small-caption">From pencil to illustrative reflexology and wellness motifs.</figcaption>
             </figure>
         </section>
 
