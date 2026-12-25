@@ -404,7 +404,8 @@
 .rb-journey-scroll { overflow-x: auto; }
 .rb-journey-scroll:focus-visible { outline: 3px solid #5350ba; outline-offset: 3px; }
 .rb-journey.rb-flow { min-width: 700px; grid-auto-flow: column; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-.rb-journey.rb-flow li { text-align: center; justify-items: center; border: 0; padding: 0; }
+.rb-journey.rb-flow li { text-align: left; justify-items: stretch; border: 0; padding: 0 6px; }
+.rb-journey.rb-flow .rb-story-icon { justify-self: center; }
 .rb-journey.rb-flow li::before { content: none; }
 .rb-journey.rb-flow li:not(:last-child)::after { display: block; content: "→"; top: 12px; right: -20px; color: #627b53; }
 .rb-journey .rb-story-icon { box-sizing: content-box; padding: 10px; background: #f5e6d9; border-radius: 50%; }
