@@ -4957,6 +4957,10 @@ Case-study navigation system
         padding-top: 18px !important;
     }
 
+    .portfolio-case-study-page .case-study-content-column > .row {
+        margin-inline: -14px;
+    }
+
     .case-section-nav {
         position: sticky;
         top: calc(var(--global-nav-height, 70px) + 64px);
@@ -6117,6 +6121,7 @@ h1.about-header {
 
 .post img {
     width: 100%;
+    height: auto;
 }
 
 /* ==================================================
