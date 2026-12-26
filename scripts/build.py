@@ -57,6 +57,11 @@ def validate_config(mount, origin):
 def rewrite(text, rel, mount, origin, roots):
     suffix = rel.suffix
     if suffix == ".html":
+        if mount:
+            text = re.sub(r'(\bsrcset\s*=\s*)(["\'])(.*?)\2',
+                          lambda m: m[1] + m[2] + re.sub(r"(,\s*)/(?=assets/)",
+                                                       lambda c: c[1] + mount + "/", m[3]) + m[2],
+                          text, flags=re.S)
         # Use the same local outline artwork on every page, including profiles.
         text = text.replace("https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js",
                             "/assets/js/site-icons.js")

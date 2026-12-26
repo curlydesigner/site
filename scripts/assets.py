@@ -9,11 +9,11 @@ from io import BytesIO
 from pathlib import PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
 
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageSequence, ImageStat
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif", ".ico", ".bmp"}
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".xml", ".svg"}
-CONVERTIBLE = {".png", ".jpg", ".jpeg"}
+CONVERTIBLE = {".png", ".jpg", ".jpeg", ".gif"}
 SLIDE_DIR = "assets/posts/2021-06-29-p_bsims_web_guideline/presentation/"
 # Existing slideshow builds its image URLs from the slide number at runtime.
 # Keep its original filenames and all 17 full-resolution images.
@@ -21,6 +21,7 @@ DYNAMIC = {SLIDE_DIR + f"bsims-slide-{i:02d}.png" for i in range(1, 18)}
 MIN_SAVING = 4096
 JPEG_QUALITY = 95
 MIN_PSNR = 42.0
+MAX_ANIMATION_PIXELS = 50_000_000
 
 
 def normalized(text):
@@ -71,6 +72,56 @@ def psnr(a, b):
     return math.inf if mse == 0 else 10 * math.log10(255**2 / mse)
 
 
+def animation_matches(original, actual):
+    if (original.size != actual.size or original.n_frames != actual.n_frames
+            or original.info.get("loop") != actual.info.get("loop")
+            or original.info.get("icc_profile") != actual.info.get("icc_profile")):
+        return False
+    for source, target in zip(ImageSequence.Iterator(original), ImageSequence.Iterator(actual)):
+        pixels = ImageChops.difference(source.convert("RGBA"), target.convert("RGBA"))
+        if source.info.get("duration") != target.info.get("duration"):
+            return False
+        if any(high for _, high in pixels.getextrema()):
+            return False
+    return True
+
+
+def encode_animation(original, output):
+    # Keep GIFs with finite playback or sub-20ms frames in their original format.
+    # Browser timing and loop conventions for those GIFs can differ from WebP.
+    if (original.info.get("loop") != 0
+            or original.width * original.height * original.n_frames > MAX_ANIMATION_PIXELS):
+        return False
+    frames, durations = [], []
+    for frame in ImageSequence.Iterator(original):
+        duration = frame.info.get("duration", 0)
+        if duration < 20:
+            return False
+        durations.append(duration)
+        frames.append(frame.convert("RGBA"))
+    frames[0].save(output, format="WEBP", save_all=True, append_images=frames[1:],
+                   duration=durations, loop=0, lossless=True, quality=65, method=3,
+                   exact=True, icc_profile=original.info.get("icc_profile"))
+    return True
+
+
+def optimize_animation(im, source, target, dst, size):
+    output = BytesIO()
+    if size < 1_000_000 or not encode_animation(im, output):
+        return None
+    data = output.getvalue()
+    if len(data) + MIN_SAVING >= size or len(data) > size * 0.99:
+        return None
+    im.seek(0)
+    with Image.open(BytesIO(data)) as decoded:
+        if not animation_matches(im, decoded):
+            return None
+    dst.write_bytes(data)
+    return {"source": source, "output": target, "before": size, "after": len(data),
+            "width": im.width, "height": im.height,
+            "mode": "animated-lossless", "psnr_db": None}
+
+
 def optimize_one(root, source, target):
     """Return a conversion only if it saves bytes and passes fidelity checks."""
     src = root / source
@@ -81,6 +132,10 @@ def optimize_one(root, source, target):
     try:
         with Image.open(src) as im:
             if getattr(im, "n_frames", 1) != 1:
+                if im.format == "GIF":
+                    return optimize_animation(im, source, target, dst, size)
+                return None
+            if im.format == "GIF":
                 return None
             if im.mode not in {"RGB", "RGBA", "P", "L", "LA"}:
                 return None

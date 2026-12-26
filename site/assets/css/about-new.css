@@ -2076,6 +2076,10 @@
 /* Intermediate widths cannot safely hold all five ecosystem columns. Keep the
    same visual order, but place the optional detail cards beneath their side. */
 @media (min-width: 1101px) and (max-width: 1400px) {
+    .about-hero-grid {
+        grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    }
+
     .identity-explorer {
         grid-template-areas:
             'designer ecosystem educator'
@@ -2301,7 +2305,7 @@
 
 @media (min-width: 768px) and (max-width: 900px) {
     .about-hero {
-        padding: 96px 0 64px;
+        padding: 76px 0 48px;
     }
 
     .about-hero-grid {
@@ -2318,8 +2322,8 @@
     .about-hero-visual {
         align-self: center;
         width: 100%;
-        max-width: 800px;
-        margin: 22px auto 0;
+        max-width: 640px;
+        margin: 12px auto 0;
     }
 }
 

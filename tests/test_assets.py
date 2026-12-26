@@ -2,6 +2,7 @@
 import sys
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 
@@ -42,6 +43,18 @@ class AssetTests(unittest.TestCase):
                 self.assertEqual(actual.size, im.size)
                 self.assertEqual(actual.convert("RGBA").tobytes(), im.tobytes())
             self.assertTrue((root / "original.png").exists())
+
+    def test_animated_webp_preserves_frames_and_timing(self):
+        source, output = BytesIO(), BytesIO()
+        first = Image.new("RGBA", (32, 24), (0, 0, 0, 0))
+        second = Image.new("RGBA", (32, 24), (196, 55, 27, 255))
+        first.save(source, format="GIF", save_all=True, append_images=[second],
+                   duration=[80, 120], loop=0, disposal=2)
+        with Image.open(source) as original:
+            self.assertTrue(assets.encode_animation(original, output))
+            original.seek(0)
+            with Image.open(output) as actual:
+                self.assertTrue(assets.animation_matches(original, actual))
 
     def test_photo_quality_metric(self):
         a = Image.new("RGB", (32, 32), (50, 100, 200))
