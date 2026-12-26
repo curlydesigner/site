@@ -112,6 +112,20 @@
 .home-hero .hero-statement span, .home-hero .hero-copy-left .hero-side-title { color: #ac4008; }
 .home-hero .hero-tags { margin-top: 8px; font-size: clamp(14px, 1.1vw, 17px); color: #514a60; }
 
+@media (min-width: 1000px) and (max-height: 820px) {
+    .home-hero {
+        min-height: clamp(500px, 76svh, 600px);
+    }
+
+    .home-hero .hero-image-stage {
+        width: min(100%, 1190px, 142svh);
+    }
+
+    .home-hero .hero-center-copy {
+        padding-bottom: 42px;
+    }
+}
+
 @media (max-width: 900px) {
 
     .home-hero .hero-image-stage { top: 56px; }

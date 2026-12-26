@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
 from build import ROOT, SOURCE, OUTPUT, ASSET_REPORT, DEFAULT_MOUNT, DEFAULT_ORIGIN, public_inputs, validate_config
-from assets import DYNAMIC, IMAGE_SUFFIXES, MIN_PSNR, image_inventory, psnr, rewrite_filename
+from assets import DYNAMIC, IMAGE_SUFFIXES, MIN_PSNR, animation_matches, image_inventory, psnr, rewrite_filename
 from portfolio_content import ARCHIVES
 from PIL import Image, ImageChops
 from hashlib import file_digest
@@ -33,8 +33,13 @@ class References(HTMLParser):
             if key == "style":
                 self.urls.extend(m[2] for m in CSS_URL.finditer(value))
             if key == "srcset":
-                # The imported site has no srcset; fail rather than silently skip future markup.
-                raise ValueError("srcset requires explicit URL parsing support")
+                # Site candidates use URL-encoded filenames and optional width/density descriptors.
+                for candidate in value.split(","):
+                    fields = candidate.split()
+                    if not fields or len(fields) > 2 or (len(fields) == 2 and not re.fullmatch(
+                            r"(?:[1-9]\d*w|(?:\d+(?:\.\d+)?|\.\d+)x)", fields[1])):
+                        raise ValueError(f"Invalid site srcset candidate: {candidate}")
+                    self.urls.append(fields[0])
         if tag == "style":
             self.style = True
         if tag == "meta" and (d.get("http-equiv") or "").lower() == "refresh":
@@ -84,18 +89,22 @@ def validate(mount, origin, development=False):
                 raise ValueError(f"Invalid optimized image dimensions or format: {target}")
             if original.info.get("icc_profile") != actual.info.get("icc_profile"):
                 raise ValueError(f"Image color profile changed: {target}")
-            mode = "RGBA" if original.mode in {"RGBA", "LA"} or "transparency" in original.info else "RGB"
-            a, b = original.convert(mode), actual.convert(mode)
-            if r["mode"] == "lossless":
-                if any(hi != 0 for lo, hi in ImageChops.difference(a, b).getextrema()):
-                    raise ValueError(f"Lossless image pixels differ: {target}")
-            elif r["mode"] == "high-quality" and psnr(a, b) < MIN_PSNR:
-                raise ValueError(f"Recomputed photo quality check failed: {target}")
+            if r["mode"] == "animated-lossless":
+                if not animation_matches(original, actual):
+                    raise ValueError(f"Animated image pixels or timing differ: {target}")
+            else:
+                mode = "RGBA" if original.mode in {"RGBA", "LA"} or "transparency" in original.info else "RGB"
+                a, b = original.convert(mode), actual.convert(mode)
+                if r["mode"] == "lossless":
+                    if any(hi != 0 for lo, hi in ImageChops.difference(a, b).getextrema()):
+                        raise ValueError(f"Lossless image pixels differ: {target}")
+                elif r["mode"] == "high-quality" and psnr(a, b) < MIN_PSNR:
+                    raise ValueError(f"Recomputed photo quality check failed: {target}")
         if (SOURCE / source).stat().st_size != r["before"] or (OUTPUT / target).stat().st_size != r["after"]:
             raise ValueError(f"Image size differs from build report: {target}")
         if r["mode"] == "high-quality" and (r["psnr_db"] is None or r["psnr_db"] < MIN_PSNR):
             raise ValueError(f"Photo quality check failed: {target}")
-        if r["mode"] not in {"lossless", "high-quality"}:
+        if r["mode"] not in {"lossless", "high-quality", "animated-lossless"}:
             raise ValueError(f"Unrecognized optimization mode: {target}")
         mapped.add(source)
         expected.remove(source)

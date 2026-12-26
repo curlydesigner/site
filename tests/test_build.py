@@ -37,6 +37,14 @@ class BuildTests(unittest.TestCase):
         result = rewrite(original, PurePosixPath("index.html"), "/portfolio", DEFAULT_ORIGIN, {"assets"})
         self.assertEqual(result, '<a href="/portfolio/">Home</a><a href="/portfolio/#testimonials">Testimonials</a><a href="https://example.org/">External</a>')
 
+    def test_rewrite_responsive_image_candidates(self):
+        source = ('<img src="/assets/large.png" '
+                  'srcset="/assets/small.webp 768w, /assets/large.png 1536w">')
+        args = (PurePosixPath("index.html"),)
+        result = rewrite(source, *args, "/portfolio", DEFAULT_ORIGIN, {"assets"})
+        self.assertEqual(result, source.replace("/assets/", "/portfolio/assets/"))
+        self.assertEqual(rewrite(source, *args, "", "https://curlydesigner.com", {"assets"}), source)
+
     def test_development_html(self):
         original = ('<html><head><meta name="robots" content="index,follow">'
                     '<script async src="https://www.googletagmanager.com/x"></script>'

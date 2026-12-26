@@ -310,6 +310,9 @@
 .rb-ds-icons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .rb-ds-icons .rb-ds-line { width: 28px; height: 28px; }
 @container (max-width: 360px) {
+    .rb-ds-calendar table { table-layout: fixed; border-spacing: 2px 8px; }
+    .rb-page .rb-content .rb-ds .rb-ds-calendar th { font-size: clamp(11px, 5cqi, 15px); }
+    .rb-ds-calendar td [aria-current] { min-width: min(100%, 28px); }
     .rb-ds-states { border-spacing: 3px 8px; }
     .rb-ds-states th:first-child { width: 21%; }
     .rb-ds-states .rb-ds-pill { min-height: 66px; overflow-wrap: anywhere; }
