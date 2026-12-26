@@ -9751,70 +9751,270 @@ body.portfolio-case-study-page h2.portfolio-ending-heading:not(.portfolio-ending
     scroll-margin-top: var(--global-nav-height);
 }
 
-/* Continue the Portfolio hero into the project filters. */
+/* Portfolio archive controls and project previews. */
+.work-filters,
+#portfolio-work {
+    --work-width: 1240px;
+    --work-gutter: clamp(16px, 4vw, 64px);
+    --work-line: #ffffff29;
+    --work-accent: #ded4ff;
+    padding-inline: var(--work-gutter);
+    background: #080b19;
+}
+
 .work-filters {
+    border-top: 1px solid var(--work-line);
+    color: #eeeafa;
+    font: 500 14px/1.4 Poppins, sans-serif;
+}
+
+.work-toolbar,
+.work-refinements,
+.work-filter-status,
+#portfolio-work .portfolio {
+    max-width: var(--work-width);
+    margin-inline: auto;
+}
+
+.work-toolbar {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    padding: clamp(18px, 2vw, 30px) 4vw;
-    background: #080b19;
-    border-top: 1px solid #ffffff1f;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-block: 14px;
 }
-.work-filters a {
+
+.work-views {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--work-line);
+    border-radius: 999px;
+    background: #161929;
+}
+
+.work-toolbar button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 8px clamp(14px, 1.25vw, 22px);
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+}
+
+.work-toolbar svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+}
+
+.work-toolbar .work-filter-toggle {
+    border-color: #77748d;
+}
+
+.work-toolbar button:hover,
+.work-filter-toggle[aria-expanded="true"] {
+    background: #30294b;
+    border-color: #a598c8;
+}
+
+.work-views button[aria-pressed="true"] {
+    background: var(--work-accent);
+    color: #18152d;
+}
+
+.work-filter-toggle.has-selection::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--work-accent);
+}
+
+.work-filters :is(button, select):focus-visible {
+    outline: 2px solid #ffc5a8;
+    outline-offset: 2px;
+}
+
+.work-refinements {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.work-refinements[inert] {
+    grid-template-rows: 0fr;
+}
+
+.work-filter-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    overflow: hidden;
+}
+
+.work-filter-fields label {
+    min-width: 0;
+    margin: 0;
+    padding-block: 12px 18px;
+    border-block: 1px solid var(--work-line);
+    font-weight: inherit;
+}
+
+.work-filter-fields select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 5px;
+    padding: 6px 12px;
     border: 1px solid #77748d;
     border-radius: 999px;
-    background: #ffffff0c;
-    color: #eeeafa;
-    font: 500 14px/1.4 Poppins, sans-serif;
-    text-decoration: none;
-    white-space: nowrap;
-}
-.work-filters a:hover { background: #30294b; border-color: #c0aff6; }
-.work-filters a[aria-current] { background: #ded4ff; border-color: #ded4ff; color: #18152d; }
-.work-filters a:focus-visible { outline: 2px solid #ffc5a8; outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) {
-    .work-filters a { transition: color .2s, background-color .2s, border-color .2s; }
-}
-@media (max-width: 700px) {
-    .work-filters { gap: 8px; padding: 16px 12px; }
-    .work-filters a { font-size: 13px; padding-inline: 12px; }
-}
-.work-filters { scroll-margin-top: 100px; }
-.work-refinements {
-    flex: 0 0 100%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
-}
-.work-refinements select,
-.work-refinements output {
-    margin: 0;
-    padding: 0;
-    color: #ded4ff;
-    font: 500 14px/1.4 Poppins, sans-serif;
-}
-.work-refinements select {
-    color-scheme: dark;
-    max-width: 100%;
-    min-height: 42px;
-    padding: 8px 14px;
-    border-radius: 14px;
-    border: 1px solid #77748d;
     background: #161929;
+    color: inherit;
+    color-scheme: dark;
+    font: inherit;
     cursor: pointer;
 }
-.work-refinements select:focus-visible { outline: 2px solid #ffc5a8; outline-offset: 3px; }
-@media (max-width: 720px) {
-    .work-refinements select { width: min(100%, 320px); }
-    .work-refinements output { width: 100%; text-align: center; }
+
+.work-filter-fields select:focus-visible { outline-offset: -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .work-refinements { transition: grid-template-rows 220ms ease; }
+}
+
+.work-filter-status:not(.sr-only) {
+    display: block;
+    padding-block: 12px;
+}
+
+#portfolio-work {
+    padding-block: 0 26px !important;
+}
+
+#portfolio-work .portfolio_container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#portfolio-work .portfolio_container > [class^="col-"] {
+    width: auto;
+    min-width: 0;
+    float: none;
+}
+
+#portfolio-work .portfolio_item {
+    display: block;
+    aspect-ratio: 1;
+    border: 1px solid var(--work-line);
+    border-radius: 10px;
+    background: #161929;
+}
+
+#portfolio-work .portfolio_item:focus-visible {
+    outline-color: #ffc5a8;
+}
+
+#portfolio-work .portfolio_item :is(img, picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#portfolio-work .project-summary {
+    display: none;
+}
+
+#portfolio-work[data-view="case-studies"] .portfolio_container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+#portfolio-work[data-view="case-studies"] .portfolio_item {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    align-items: stretch;
+    aspect-ratio: auto;
+    text-decoration: none;
+}
+
+#portfolio-work[data-view="case-studies"] .portfolio_item > :is(img, picture) {
+    aspect-ratio: 1;
+}
+
+#portfolio-work[data-view="case-studies"] .project-caption {
+    --inset: clamp(16px, 2.6vw, 36px);
+    --arrow: 42px;
+    position: relative;
+    justify-content: center;
+    gap: 8px;
+    background: #161929;
+    opacity: 1;
+    transition: none;
+}
+
+#portfolio-work[data-view="case-studies"] .portfolio_item:is(:hover, :focus-visible) .project-caption {
+    background: #201d34;
+}
+
+#portfolio-work[data-view="case-studies"] .project-caption small {
+    color: var(--work-accent);
+    font-size: 13px;
+}
+
+#portfolio-work[data-view="case-studies"] .project-caption span {
+    font-size: clamp(22px, 2.5vw, 34px);
+}
+
+#portfolio-work[data-view="case-studies"] .project-summary {
+    display: block;
+    max-width: 58ch;
+    margin: 2px 0 4px;
+    color: #eeeafa;
+    font-size: clamp(14px, 1.4vw, 16px);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+#portfolio-work[data-view="case-studies"] .project-keywords {
+    color: var(--work-accent);
+    font-size: 13px;
+}
+
+@media (max-width: 950px) {
+    #portfolio-work .portfolio_container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .work-toolbar button { padding-inline: 9px; }
+    .work-filter-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .work-filter-fields label { padding-block: 8px 12px; border-bottom: 0; }
+    .work-filter-fields label:last-child { padding-bottom: 16px; }
+    #portfolio-work .portfolio_container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #portfolio-work[data-view="case-studies"] .portfolio_item { grid-template-columns: minmax(0, 1fr); }
+    #portfolio-work[data-view="case-studies"] .portfolio_item > :is(img, picture) { aspect-ratio: 4 / 3; }
+    #portfolio-work[data-view="case-studies"] .portfolio_item img { object-position: center 25%; }
+}
+
+@media (max-width: 460px) {
+    #portfolio-work:not([data-view="case-studies"]) .project-caption {
+        padding-right: var(--inset);
+        background: linear-gradient(0deg, #151021 2%, #151021e8 47%, transparent 94%);
+    }
+    #portfolio-work:not([data-view="case-studies"]) .project-caption i {
+        top: 8px;
+        right: 8px;
+        bottom: auto;
+        --arrow: 26px;
+    }
+    #portfolio-work:not([data-view="case-studies"]) .project-caption span { font-size: clamp(14px, 8cqi, 17px); }
+    #portfolio-work:not([data-view="case-studies"]) .project-keywords { font-size: 11px; }
 }

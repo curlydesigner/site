@@ -115,6 +115,7 @@ def card(project):
         organization=html.escape(project["cardOrganization"]),
         title=html.escape(project["cardTitle"]),
         keywords=html.escape(" · ".join(project["cardKeywords"])),
+        summary=html.escape(project["description"]),
         **{key: " ".join(project[key]) for key in ("categories", "platforms", "industries")},
     )
 
