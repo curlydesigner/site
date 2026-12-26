@@ -53,10 +53,13 @@
                     Case Studies
                 </button>
             </div>
-            <button class="work-filter-toggle" type="button" aria-expanded="false" aria-controls="work-refinements" aria-describedby="work-filter-selection">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7m3 0h2M2 8h2m3 0h7M2 12h8m3 0h1M9 2v4M4 6v4m6 0v4"/></svg>
-                Filters
-            </button>
+            <div class="work-filter-actions">
+                <button class="work-filter-clear" type="button" aria-controls="portfolio-work" hidden>Clear all filters</button>
+                <button class="work-filter-toggle" type="button" aria-expanded="false" aria-controls="work-refinements" aria-describedby="work-filter-selection">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7m3 0h2M2 8h2m3 0h7M2 12h8m3 0h1M9 2v4M4 6v4m6 0v4"/></svg>
+                    Filters
+                </button>
+            </div>
             <span id="work-filter-selection" class="sr-only"></span>
         </div>
         <div id="work-refinements" class="work-refinements" inert>
@@ -67,6 +70,7 @@
 
     const viewButtons = bar.querySelectorAll('[data-view]');
     const toggle = bar.querySelector('.work-filter-toggle');
+    const clear = bar.querySelector('.work-filter-clear');
     const panel = bar.querySelector('.work-refinements');
     const fields = bar.querySelector('.work-filter-fields');
     const selection = bar.querySelector('#work-filter-selection');
@@ -89,12 +93,7 @@
             option.disabled = !count;
             select.add(option);
         }
-        select.addEventListener('change', () => {
-            const url = new URL(location.href);
-            for (const refinement of refinements) url.searchParams.delete(refinement.parameter);
-            if (select.value) url.searchParams.set(parameter, select.value);
-            update(url);
-        });
+        select.addEventListener('change', () => updateFilter(parameter, select.value));
         wrapper.append(select);
         fields.append(wrapper);
         return select;
@@ -108,6 +107,10 @@
     }
 
     toggle.addEventListener('click', () => setFiltersOpen(panel.inert));
+    clear.addEventListener('click', () => {
+        toggle.focus();
+        updateFilter();
+    });
     panel.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || event.defaultPrevented) return;
         setFiltersOpen(false);
@@ -122,6 +125,13 @@
             else url.searchParams.set('view', button.dataset.view);
             update(url);
         });
+    }
+
+    function updateFilter(parameter, value) {
+        const url = new URL(location.href);
+        for (const refinement of refinements) url.searchParams.delete(refinement.parameter);
+        if (value) url.searchParams.set(parameter, value);
+        update(url);
     }
 
     function update(url) {
@@ -150,6 +160,7 @@
         selects.forEach((select, position) => {
             select.value = position === index ? key : '';
         });
+        clear.hidden = !key;
         toggle.classList.toggle('has-selection', Boolean(key));
         selection.textContent = key ? 'Active ' + label.toLowerCase() + ': ' + choices[key] : '';
 

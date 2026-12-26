@@ -9816,6 +9816,19 @@ body.portfolio-case-study-page h2.portfolio-ending-heading:not(.portfolio-ending
     stroke-linecap: round;
 }
 
+.work-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+.work-toolbar .work-filter-clear {
+    color: var(--work-accent);
+}
+
+.work-toolbar .work-filter-clear[hidden] { display: none; }
+
 .work-toolbar .work-filter-toggle {
     border-color: #77748d;
 }
