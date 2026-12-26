@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>RE:BALANCE | Curly Designer</title>
+    <link rel="icon" href="/assets/img/fav.png" type="image/x-icon">
+
+    <!-- Bootstrap -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link href="/assets/ionicons/css/ionicons.min.css" rel="stylesheet"> -->
+
+    <!-- slick slider -->
+    <link rel="stylesheet" href="/assets/js/plugins/slick/slick.css">
+
+    <!-- main css -->
+    <link href="/assets/css/style.css?v=case-study-nav-20260812h" rel="stylesheet">
+
+
+    <!-- modernizr -->
+    <script src="/assets/js/modernizr.js"></script>
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- social share meta tags -->
+  <meta property="og:title" content="CurlyDesigner">
+  <meta property="og:description" content="Portfolio">
+  <meta property="og:image" content="https://curlydesigner.com/assets/img/logo-light.svg">
+  <meta property="og:url" content="https://curlydesigner.com/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Analytics (GA4) -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XEPH1STMM3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XEPH1STMM3');
+</script>
+
+
+
+<style>
+.rb-page {
+    --rb-ink: #263f2a;
+    --rb-muted: #4d5848;
+    --rb-border: #c8cdb8;
+    --rb-ivory: #faf5e7;
+    --rb-sage: #edf2e7;
+    --rb-selected: #d9e6ce;
+    --rb-accent: #516b46;
+    --rb-type-body: 17px;
+    --rb-type-label: 15px;
+    --rb-type-subheading: clamp(19px, 2vw, 22px);
+    --rb-type-heading: clamp(26px, 3vw, 36px);
+    --rb-reading-line: 1.6;
+}
+.rb-page .rb-content,
+.rb-page .rb-content :is(h2, h3, h4, p, dt, dd, figcaption, legend, label),
+.rb-page .rb-hero-caption { font-family: inherit; }
+.rb-page .rb-content :is(p, dd, figcaption) {
+    font-size: var(--rb-type-body);
+    line-height: var(--rb-reading-line);
+}
+.rb-page .rb-content h2 { font-size: var(--rb-type-heading); line-height: 1.23; }
+.rb-page .rb-content :is(h3, h4) { font-size: var(--rb-type-subheading); line-height: 1.35; }
+.rb-page .rb-content :is(p, dd, figcaption) { text-wrap: pretty; }
+.rb-hero { margin: 28px 0 0; }
+.rb-hero-image { display: block; width: 100%; height: auto; border-radius: 22px; }
+.rb-hero-caption { display: grid; gap: 4px; padding: 20px 0 5px; text-align: left; }
+.rb-hero-caption .case-study-intro__keywords { max-width: none; margin: 0; }
+.rb-transformation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rb-business-stage { background: #efefea; border-radius: 18px; padding: clamp(16px, 2.5vw, 30px); align-self: stretch; }
+.rb-business-stage--launched { background: #dee6d4; }
+.rb-business-stage > svg, .rb-touchpoints { display: block; width: 100%; height: 133px; }
+.rb-business-stage p, .rb-discovery { margin-bottom: 0; }
+.rb-challenge { margin: 24px 0 15px; padding: clamp(18px, 3vw, 32px); border-left: 3px solid #899374; background: var(--rb-ivory); }
+.rb-challenge h3 { margin-top: 0; }
+.rb-page .rb-content .rb-challenge p { margin: 0; color: var(--rb-ink); font-size: clamp(20px, 2.6vw, 31px); font-weight: 600; line-height: 1.36; }
+.rb-discovery { font-size: 16px; }
+.rb-strategy { margin: 18px 0 35px; }
+.rb-ecosystem { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.rb-ecosystem legend { color: var(--rb-ink); border: 0; font-size: var(--rb-type-body); font-weight: 600; margin-bottom: 14px; }
+.rb-map-nodes { position: relative; display: grid; grid-template: 1fr 1fr 1fr / 1fr 1fr; align-items: center; justify-items: center; min-height: 300px; background: var(--rb-ivory); border-radius: 20px; padding: 12px 8px; }
+.rb-map-nodes path { fill: none; stroke: #afbaa2; stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke .2s, stroke-width .2s; }
+.rb-map-hub { position: relative; grid-area: 2 / 1 / 3 / 3; display: grid; justify-items: center; gap: 4px; background: var(--rb-ivory); border: 1px solid #899779; border-radius: 50%; width: 145px; aspect-ratio: 1; align-content: center; color: #40553c; font-size: var(--rb-type-label); }
+.rb-map-hub img { width: 106px; height: auto; }
+.rb-node { position: relative; cursor: pointer; margin: 0; width: min(92%, 245px); }
+.rb-node input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.rb-node span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 8px;
+    border: 2px solid #7f9076;
+    border-radius: 12px;
+    background: var(--rb-ivory);
+    color: #2d432d;
+    font-size: var(--rb-type-body);
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: 0 3px 0 #bcc7b4;
+    transition: background .18s, box-shadow .18s, transform .18s;
+}
+.rb-node:hover span { background: var(--rb-sage); }
+.rb-node:active span { transform: translateY(2px); box-shadow: 0 1px 0 #bcc7b4; }
+.rb-node input:checked + span { background: var(--rb-selected); border-color: #405b37; box-shadow: 0 3px 0 #809574; }
+.rb-node input:focus-visible + span { outline: 3px solid var(--rb-accent); outline-offset: 4px; }
+.rb-node--discoverability { grid-area: 1 / 1; }
+.rb-node--trust { grid-area: 1 / 2; }
+.rb-node--accessibility { grid-area: 3 / 1; }
+.rb-node--action { grid-area: 3 / 2; }
+.rb-strategy:has([value="discoverability"]:checked) .rb-route--discoverability,
+.rb-strategy:has([value="trust"]:checked) .rb-route--trust,
+.rb-strategy:has([value="accessibility"]:checked) .rb-route--accessibility,
+.rb-strategy:has([value="action"]:checked) .rb-route--action { stroke: #617756; stroke-width: 4; }
+.rb-priority { display: none; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--rb-border); border-radius: 16px; }
+.rb-strategy:has([value="discoverability"]:checked) #rb-panel-discoverability,
+.rb-strategy:has([value="trust"]:checked) #rb-panel-trust,
+.rb-strategy:has([value="accessibility"]:checked) #rb-panel-accessibility,
+.rb-strategy:has([value="action"]:checked) #rb-panel-action { display: block; }
+.rb-priority h4 { color: var(--rb-ink); margin: 0 0 18px; }
+.rb-priority dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+.rb-priority dt { color: var(--rb-ink); font-size: 16px; }
+.rb-priority dd { font-size: 16px; margin: 5px 0 0; }
+@media (max-width: 650px) {
+    .rb-transformation, .rb-priority dl { grid-template-columns: 1fr; }
+    .rb-map-hub { width: 125px; }
+    .rb-node span { font-size: 16px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rb-map-nodes path, .rb-node span { transition: none; }
+}
+.rb-content { --rb-tint: var(--rb-sage); color: var(--rb-ink); }
+.rb-page .rb-content .rb-lead { font-size: clamp(18px, 2vw, 25px); line-height: 1.55; max-width: 40em; color: var(--rb-ink); }
+.rb-section { margin: clamp(47px, 7vw, 88px) 0 0; scroll-margin-top: 104px; }
+.rb-section h2 { color: var(--rb-ink); margin: 0 0 14px; }
+.rb-section h3 { color: var(--rb-ink); margin: 28px 0 12px; }
+.rb-section > p { max-width: 64ch; margin-bottom: 16px; }
+.rb-section > .rb-full-width-copy { max-width: none; }
+.rb-section figure { margin: 20px 0 30px; }
+.rb-section figcaption { font-size: 16px; line-height: 1.6; color: var(--rb-muted); }
+.rb-diagram { padding: clamp(15px, 3vw, 30px); border-radius: 18px; background: var(--rb-tint); }
+.rb-page .case-section-nav__list a { font-size: var(--rb-type-label); }
+.rb-page .case-section-nav__heading, .rb-page .case-section-nav__toggle,
+.rb-page .case-section-nav__toggle-current { font-size: 13px; }
+.rb-diagram--warm { background: var(--rb-ivory); }
+.rb-diagram--warm .rb-flow li { border-color: #c69a81; }
+.rb-diagram--warm .rb-flow li::before { background: #956047; }
+.rb-diagram--warm .rb-flow li::after { color: #804f3b; }
+.rb-diagram figcaption { font-weight: 600; margin-bottom: 18px; color: var(--rb-ink); }
+.rb-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.rb-flow li { position: relative; display: grid; align-content: start; gap: 6px; padding-top: 13px; border-top: 2px solid var(--rb-accent); }
+.rb-flow li::before { content: ""; position: absolute; top: -5px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rb-accent); }
+.rb-flow li:not(:last-child)::after { content: "›"; position: absolute; right: -12px; top: -13px; color: var(--rb-accent); font-size: 17px; }
+.rb-flow span, .rb-cards dd { color: var(--rb-muted); font-size: 16px; line-height: 1.55; }
+.rb-flow strong, .rb-cards dt { color: var(--rb-ink); font-size: 17px; line-height: 1.4; }
+.rb-cards, .rb-gallery, .rb-split { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rb-cards > div { padding: 16px 18px; border: 1px solid var(--rb-border); border-radius: 14px; }
+.rb-cards dd { margin: 5px 0 0; }
+.rb-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rb-gallery figure { margin: 0; }
+.rb-split { align-items: center; }
+.rb-split figure { margin: 0; }
+.rb-brand { display: flex; justify-content: center; align-items: center; gap: 5px; min-height: 150px; border-radius: 14px; background: var(--rb-ivory); padding: 20px; margin-bottom: 8px; }
+.rb-brand img { height: auto; min-width: 0; }
+.rb-moodboard a { display: block; border-radius: 14px; }
+.rb-moodboard a:focus-visible { outline: 3px solid var(--rb-accent); outline-offset: 4px; }
+.rb-moodboard img { display: block; width: 100%; height: auto; border: 1px solid var(--rb-border); border-radius: 14px; }
+.rb-moodboard figcaption { margin-top: 10px; }
+.rb-placeholder { overflow: hidden; border: 1px dashed #9daac5; border-radius: 14px; background: var(--rb-tint); }
+.rb-placeholder figcaption { display: grid; gap: 3px; padding: 14px 17px 17px; background: #fff; }
+.rb-placeholder small { font-size: var(--rb-type-label); letter-spacing: .04em; text-transform: uppercase; font-weight: 700; color: #494197; }
+.rb-placeholder strong { color: var(--rb-ink); }
+.rb-shape { display: grid; place-items: center; min-height: 122px; background: radial-gradient(#bfc7de 1px, transparent 1.5px) 0 0 / 12px 12px; }
+.rb-placeholder--wide .rb-shape { min-height: 156px; }
+.rb-shape::before { content: ""; width: 56%; max-width: 250px; aspect-ratio: 1.7; border: 1px solid #8391b3; border-radius: 5px; background: #e1e5f6; box-shadow: 7px 7px 0 #cbd3e9; }
+.rb-shape--leaflet::before { aspect-ratio: 1; background: linear-gradient(90deg,#d7dff2 0 33%,#fafbff 33% 66%,#e1e7f8 66%); }
+.rb-shape--poster::before { width: 34%; aspect-ratio: .73; border: 5px double #8391b3; background: #fafbff; }
+.rb-shape--workflow::before { aspect-ratio: 2.5; background: repeating-linear-gradient(#fff 0 8px,#e1e5f6 8px 17px); }
+.rb-content a { color: var(--rb-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.rb-outcome { padding: clamp(18px, 4vw, 44px); background: var(--rb-tint); border-radius: 18px; }
+@media (min-width: 768px) and (max-width: 991px) {
+    .portfolio-case-study-page .portfolio-post > .rb-content.case-study-content-column {
+        width: calc(100% - var(--case-section-nav-width) - var(--case-section-nav-gap)) !important;
+    }
+}
+@media (max-width: 1250px) {
+    .rb-flow { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; gap: 0; }
+    .rb-flow li { border-top: 0; border-left: 2px solid var(--rb-accent); padding: 0 0 17px 16px; }
+    .rb-flow li:last-child { padding-bottom: 0; }
+    .rb-flow li::before { left: -5px; top: 7px; }
+    .rb-flow li::after { display: none; }
+}
+@media (max-width: 600px) {
+    .rb-cards, .rb-gallery, .rb-split, .rb-flow { grid-template-columns: 1fr; }
+}
+/* Workflow and governance share the portfolio's selected-control treatment. */
+.rb-selection { margin: 22px 0 28px; }
+.rb-selection fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rb-selection legend { margin-bottom: 12px; border: 0; color: var(--rb-ink); font-size: var(--rb-type-body); font-weight: 600; }
+.rb-choices { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; padding: 5px 5px 9px; margin: 0 -5px; }
+.rb-choice { position: relative; display: block; margin: 0; min-width: 0; cursor: pointer; }
+.rb-choice input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.rb-choice-label { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 7px; min-height: 54px; height: 100%; padding: 9px 4px; border: 2px solid #899881; border-radius: 12px; background: var(--rb-ivory); color: #2d432d; font-size: var(--rb-type-body); line-height: 1.3; text-align: center; box-shadow: 0 3px 0 #bcc7b4; }
+.rb-choice-index { font-size: var(--rb-type-label); font-weight: 500; }
+.rb-choice:hover .rb-choice-label { background: var(--rb-sage); }
+.rb-choice input:checked + .rb-choice-label { background: var(--rb-selected); border-color: #405b37; box-shadow: 0 3px 0 #809574; }
+.rb-choice input:focus-visible + .rb-choice-label { outline: 3px solid var(--rb-accent); outline-offset: 3px; }
+.rb-selection-panel { display: none; padding: clamp(16px, 3vw, 28px); margin-top: 12px; border: 1px solid var(--rb-border); border-radius: 16px; }
+.rb-selection-panel h3 { margin: 0 0 16px; }
+.rb-selection-panel dl { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 14px 22px; margin: 0; }
+#workflow .rb-selection-panel dl { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.rb-selection-panel dt { color: var(--rb-ink); font-size: var(--rb-type-body); }
+.rb-selection-panel dd { margin: 5px 0 0; }
+.rb-selection:has(.rb-choice:nth-child(1) input:checked) > .rb-selection-panel:nth-of-type(1),
+.rb-selection:has(.rb-choice:nth-child(2) input:checked) > .rb-selection-panel:nth-of-type(2),
+.rb-selection:has(.rb-choice:nth-child(3) input:checked) > .rb-selection-panel:nth-of-type(3),
+.rb-selection:has(.rb-choice:nth-child(4) input:checked) > .rb-selection-panel:nth-of-type(4),
+.rb-selection:has(.rb-choice:nth-child(5) input:checked) > .rb-selection-panel:nth-of-type(5) { display: block; }
+@media (max-width: 680px) {
+    .rb-selection-panel dl, #workflow .rb-selection-panel dl { grid-template-columns: 1fr; }
+    .rb-choices { grid-auto-columns: minmax(76px, 1fr); overflow-x: auto; }
+    .rb-choice-label { font-size: 16px; }
+}
+.rb-ds {
+    --ds-ink: #2f4a2c;
+    --ds-sage: #768560;
+    --ds-light-sage: #c8d0b1;
+    --ds-beige: #f5e6d9;
+    --ds-ivory: #fff9f2;
+    --ds-border: #ded2c2;
+}
+.rb-ds-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.rb-ds-panel { margin-top: 18px; padding: clamp(15px, 3vw, 28px); background: var(--ds-ivory); border: 1px solid var(--ds-border); border-radius: 18px; }
+.rb-ds.rb-section .rb-ds-panel > h3:first-child { margin-top: 0; }
+.rb-ds :is(ul,dl) { list-style: none; margin: 0; padding: 0; }
+.rb-ds-line { display: block; width: 22px; height: 22px; flex: 0 0 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--ds-ink); }
+.rb-ds-swatches { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 12px; }
+.rb-ds-swatches dt { display: flex; align-items: center; gap: 7px; }
+.rb-ds-swatches dt span { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 1px solid #a59680; background: var(--swatch); }
+.rb-ds-swatches dd { margin-left: 31px; }
+.rb-ds-type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rb-ds-type > div + div { padding-left: 12px; border-left: 1px solid var(--ds-border); }
+.rb-ds-booking-banner img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.rb-ds-type dt span { display: inline-block; font-size: 25px; line-height: 1.25; margin-right: 6px; }
+.rb-ds-type > div:last-child dt span { font-weight: 400; }
+.rb-ds-icons { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.rb-ds-icons li { display: grid; justify-items: center; gap: 3px; font-size: var(--rb-type-label); }
+.rb-ds-states, .rb-ds-calendar table { width: 100%; border-collapse: separate; border-spacing: 4px 8px; }
+.rb-ds-states :is(th,td) { padding: 0; text-align: center; font-size: var(--rb-type-label); }
+.rb-ds-states th[scope="row"] { text-align: left; }
+.rb-ds-pill { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; border-radius: 30px; border: 1px solid var(--ds-border); font-size: var(--rb-type-label); line-height: 1.35; }
+.rb-ds-primary, .rb-ds-times [aria-current], .rb-ds-calendar td [aria-current] { background: var(--ds-ink); color: #fff; }
+
+.rb-ds-secondary { border-color: var(--ds-sage); color: var(--ds-ink); }
+.rb-ds-ghost { background: var(--ds-beige); }
+.rb-ds-primary-hover { background: var(--ds-sage); }
+.rb-ds-primary-pressed { background: var(--ds-ink); }
+.rb-ds-secondary-hover { background: #e9eddd; border-color: var(--ds-sage); }
+.rb-ds-secondary-pressed { background: var(--ds-light-sage); border-color: var(--ds-sage); }
+.rb-ds-ghost-hover { background: #efd8bf; }
+.rb-ds-ghost-pressed { background: #e7c8ad; }
+.rb-ds-fields { display: grid; gap: 7px; }
+.rb-ds-fields li { display: flex; align-items: center; gap: 7px; border: 1px solid #b9ae9a; border-radius: 8px; padding: 7px 10px; }
+.rb-ds-fields li:last-child .rb-ds-line:last-child { margin-left: auto; }
+.rb-ds-required { color: #9d4425; }
+.rb-ds-options { display: flex; gap: 8px 14px; flex-wrap: wrap; margin-top: 13px !important; }
+.rb-ds-options li { display: flex; align-items: center; gap: 6px; font-size: var(--rb-type-label); }
+.rb-ds-check, .rb-ds-radio { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--ds-ink); border-radius: 4px; }
+.rb-ds-radio { border-radius: 50%; }
+.rb-ds-marked { background: var(--ds-ink); color: #fff; }
+.rb-ds-radio.rb-ds-marked { box-shadow: inset 0 0 0 3px var(--ds-ivory); }
+.rb-ds-calendar { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.rb-ds-calendar caption { height: 44px; padding: 0 8px; display: flex; justify-content: space-between; align-items: center; text-align: center; font-weight: 600; color: var(--ds-ink); }
+.rb-ds-calendar :is(th,td) { padding: 0; text-align: center; font-size: var(--rb-type-label); }
+.rb-ds-calendar td [aria-current] { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; border-radius: 50%; }
+.rb-ds-times { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; max-width: 270px; }
+@media (max-width: 1050px) { .rb-ds-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+    .rb-ds-calendar { grid-template-columns: 1fr; }
+    .rb-ds-states .rb-ds-pill { padding-inline: 5px; }
+}
+
+.rb-ds-panel { container-type: inline-size; }
+.rb-ds-states { table-layout: fixed; }
+.rb-ds-states th[scope="row"] { overflow-wrap: anywhere; }
+.rb-ds-states .rb-ds-pill { width: 100%; min-height: 54px; text-align: center; padding: 6px 4px; }
+.rb-ds-primary-hover { color: #fff; background: #506444; }
+.rb-ds-primary-pressed { color: #fff; background: #21381f; }
+.rb-ds-time-panel { padding-left: 20px; border-left: 1px solid var(--ds-border); }
+.rb-ds-time-panel h4 { display: flex; align-items: center; min-height: 44px; margin: 0 0 8px; }
+.rb-page .rb-content .rb-ds :is(.rb-ds-states th, .rb-ds-pill, .rb-ds-options li, .rb-ds-icons li, .rb-ds-swatches dt, .rb-ds-swatches dd, .rb-ds-type dt, .rb-ds-type dd, .rb-ds-fields li, .rb-ds-calendar th, .rb-ds-calendar td) { font-size: 15px; line-height: 1.45; }
+.rb-ds-fields li { min-height: 44px; gap: 10px; }
+.rb-ds-icons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.rb-ds-icons .rb-ds-line { width: 28px; height: 28px; }
+@container (max-width: 360px) {
+    .rb-ds-states { border-spacing: 3px 8px; }
+    .rb-ds-states th:first-child { width: 21%; }
+    .rb-ds-states .rb-ds-pill { min-height: 66px; overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+    .rb-ds-time-panel { padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--ds-border); }
+}
+.rb-page .rb-content .rb-challenge .rb-challenge-summary {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rb-border);
+    font-size: var(--rb-type-body);
+    font-weight: 400;
+    line-height: var(--rb-reading-line);
+}
+.rb-assumptions, .rb-language-examples {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+.rb-assumptions li { padding: 16px; background: var(--rb-ivory); border: 1px solid var(--rb-border); border-radius: 14px; }
+.rb-assumptions h4 { margin: 10px 0 8px; }
+.rb-assumptions p:last-child { border-top: 1px solid var(--rb-border); padding-top: 10px; margin-bottom: 0; }
+.rb-story-icon { display: block; width: 25px; height: 25px; margin-bottom: 5px; fill: none; stroke: #48623e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rb-ecosystem legend { color: var(--rb-muted); font-weight: 400; }
+.rb-map-nodes { grid-template: auto / repeat(4, minmax(0, 1fr)); gap: 10px; min-height: 0; padding: 12px; }
+.rb-map-nodes .rb-node { grid-area: auto; width: 100%; }
+.rb-map-nodes .rb-node span { overflow-wrap: anywhere; }
+.rb-strategy-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; align-items: start; }
+.rb-priority dl { grid-template-columns: 1fr; }
+.rb-priority dd, .rb-journey span { font-size: var(--rb-type-body); }
+.rb-section .rb-strategy-preview { margin: 0; }
+.rb-strategy-preview img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.rb-language-examples figure { margin: 0; }
+.rb-language-example img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.rb-language-example figcaption { margin-top: 8px; }
+.rb-print-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+@media (max-width: 850px) { .rb-map-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .rb-assumptions, .rb-language-examples, .rb-strategy-detail { grid-template-columns: 1fr; } }
+/* Design ownership and delivery stages */
+.rb-workflow-overview { padding: clamp(14px, 2.6vw, 26px); background: var(--rb-ivory); border: 1px solid var(--rb-border); border-radius: 18px; }
+.rb-workflow-overview figcaption { display: grid; gap: 5px; padding: 14px 18px; background: var(--rb-sage); border: 1px solid #a5b299; border-radius: 12px; text-align: center; }
+.rb-workflow-overview figcaption strong { color: #2f4a2c; font-size: var(--rb-type-subheading); }
+.rb-workflow-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.rb-workflow-track li { position: relative; display: grid; align-content: start; justify-items: center; gap: 7px; padding: 14px 8px; border: 1px solid var(--rb-border); border-radius: 12px; background: var(--rb-ivory); text-align: center; }
+.rb-workflow-track li:last-child { background: var(--rb-sage); border-color: #a5b299; }
+.rb-workflow-track li::before { position: absolute; content: ""; top: -27px; left: 50%; width: 1px; height: 26px; background: #899779; }
+.rb-workflow-track li + li::after { position: absolute; content: ""; top: 50%; left: -13px; width: 12px; height: 1px; background: #899779; }
+.rb-workflow-track span { color: var(--rb-muted); font-size: var(--rb-type-body); line-height: 1.45; }
+@media (max-width: 1050px) {
+    .rb-workflow-track { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .rb-workflow-track li { grid-template-columns: 30px minmax(0, 1fr); justify-items: start; text-align: left; padding: 12px; }
+    .rb-workflow-track svg { grid-row: span 2; }
+    .rb-workflow-track li::before { top: -13px; left: 25px; height: 12px; }
+    .rb-workflow-track li + li::after { content: none; }
+}
+.rb-outcome > p { max-width: none; }
+.rb-outcome-measures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; }
+.rb-outcome-measures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rb-border); }
+.rb-outcome-measures dt { font-size: var(--rb-type-body); font-weight: 400; color: var(--rb-muted); }
+.rb-page .rb-content .rb-outcome-measures dd { margin: 0; font-size: var(--rb-type-subheading); font-weight: 600; color: var(--rb-ink); }
+@media (max-width: 600px) { .rb-outcome-measures { grid-template-columns: 1fr; } }
+.rb-map-nodes .rb-node span svg { display: block; width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.rb-map-nodes .rb-node span { min-height: 48px; gap: 7px; border: 1px solid var(--rb-border); border-radius: 8px; box-shadow: none; }
+.rb-map-nodes .rb-node input:checked + span { background: var(--rb-selected); border-color: var(--rb-accent); box-shadow: inset 0 -3px 0 var(--rb-accent); }
+#rb-panel-action .rb-strategy-preview { width: min(100%, 297px); justify-self: center; }
+.rb-strategy-preview figcaption { margin-top: 8px; }
+.rb-opportunity-image { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; }
+.rb-opportunity-image > img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.rb-opportunity-wordmark { position: absolute; inset: 39.55% 31.45% 34.4% 31.45%; display: flex; gap: 2%; align-items: center; justify-content: center; border: 1px solid #404632; border-radius: 50%; background: var(--rb-ivory); }
+.rb-opportunity-wordmark img { width: 70%; height: auto; }
+.rb-opportunity-wordmark img + img { width: 10%; }
+.rb-opportunity-process { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin: 16px 0 22px; padding: 12px 8px; list-style: none; background: var(--rb-sage); border-radius: 12px; color: #2f4a2c; font-weight: 600; }
+.rb-opportunity-process span { padding-right: 10px; color: var(--rb-accent); }
+.rb-gallery.rb-print-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.rb-section .rb-print-gallery figure { margin: 0; }
+.rb-print-gallery figcaption { margin-top: 6px; }
+@media (max-width: 600px) { .rb-gallery.rb-print-gallery { grid-template-columns: 1fr; } }
+.rb-page .rb-content .rb-assumption-takeaway { color: var(--rb-ink); font-weight: 400; }
+.rb-page .rb-content .rb-small-caption { font-size: 14px; line-height: 1.5; }
+.rb-journey-scroll { overflow-x: auto; }
+.rb-journey-scroll:focus-visible { outline: 3px solid var(--rb-accent); outline-offset: 3px; }
+.rb-journey.rb-flow { min-width: 700px; grid-auto-flow: column; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.rb-journey.rb-flow li { text-align: center; justify-items: stretch; border: 0; padding: 0 6px; }
+.rb-journey.rb-flow .rb-story-icon { justify-self: center; }
+.rb-journey.rb-flow li::before { content: none; }
+.rb-journey.rb-flow li:not(:last-child)::after { display: block; content: "→"; top: 12px; right: -20px; color: var(--rb-accent); }
+.rb-journey .rb-story-icon { box-sizing: content-box; padding: 10px; background: var(--rb-ivory); border-radius: 50%; }
+
+.rb-page .case-study-intro__title,
+.rb-page .case-study-intro__label,
+.rb-page .rb-content :is(h2, h3, h4) { color: var(--rb-ink); }
+.rb-page .case-study-intro__label { background: var(--rb-sage); }
+.rb-page .case-study-intro__keywords,
+.rb-page .rb-content p { color: var(--rb-muted); }
+.rb-priority,
+.rb-selection-panel { background: var(--rb-ivory); }
+.rb-journey .rb-story-icon { background: var(--rb-ivory); }
+
+/* Case study canvas and presentation cards */
+.rb-page {
+    --rb-canvas: #f4f5f5;
+    --rb-paper: #fff;
+    --rb-frame: #e2e6e1;
+    --rb-card-padding: clamp(16px, 3vw, 40px);
+    --rb-card-shadow: 0 8px 24px rgb(38 63 42 / 6%);
+    background: var(--rb-canvas);
+}
+.rb-page .case-study-top {
+    background: var(--rb-canvas);
+    border-bottom: 0;
+}
+.rb-content > .rb-section,
+.rb-content > .rb-challenge,
+.rb-hero {
+    min-width: 0;
+    border: 1px solid var(--rb-frame);
+    background: var(--rb-paper);
+    border-radius: 18px;
+    box-shadow: var(--rb-card-shadow);
+}
+.rb-content > .rb-section {
+    margin-top: clamp(20px, 3vw, 36px);
+    padding: var(--rb-card-padding);
+}
+.rb-content > .rb-challenge {
+    margin: 0;
+    padding: var(--rb-card-padding);
+    border-left: 3px solid var(--rb-accent);
+}
+.rb-hero { padding: clamp(8px, 1.5vw, 16px); }
+.rb-hero-image { border-radius: 12px; }
+.rb-hero-caption { padding: 14px 8px 4px; }
+.rb-page .rb-hero-caption .case-study-intro__keywords { font-size: var(--rb-type-label); }
+.rb-moodboard,
+.rb-language-example,
+.rb-print-gallery figure,
+.rb-strategy-preview {
+    min-width: 0;
+    padding: clamp(7px, 1vw, 12px);
+    border: 1px solid var(--rb-frame);
+    border-radius: 12px;
+    background: var(--rb-paper);
+}
+.rb-moodboard img { border: 0; border-radius: 8px; }
+.rb-page .rb-content :is(.rb-moodboard, .rb-language-example, .rb-print-gallery, .rb-strategy-preview) figcaption {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--rb-muted);
+}
+.rb-page .rb-content .rb-section > h2 { margin-bottom: 16px; }
+.rb-page .rb-content .rb-section > p { margin-bottom: 16px; }
+.rb-map-nodes,
+.rb-workflow-overview,
+.rb-ds-panel,
+.rb-selection-panel,
+.rb-priority { background: #f7f8f5; border-color: var(--rb-frame); }
+.rb-assumptions li,
+.rb-workflow-track li,
+.rb-cards > div { background: var(--rb-paper); border-color: var(--rb-frame); }
+.rb-workflow-track li:last-child { background: var(--rb-sage); border-color: var(--rb-border); }
+.rb-map-nodes .rb-node span,
+.rb-choice-label {
+    border: 1px solid var(--rb-border);
+    background: var(--rb-paper);
+    color: var(--rb-ink);
+    border-radius: 8px;
+    box-shadow: none;
+}
+.rb-map-nodes .rb-node:hover span,
+.rb-choice:hover .rb-choice-label { background: var(--rb-sage); }
+.rb-map-nodes .rb-node input:checked + span,
+.rb-choice input:checked + .rb-choice-label {
+    background: var(--rb-selected);
+    border-color: var(--rb-accent);
+    box-shadow: inset 0 -3px 0 var(--rb-accent);
+}
+</style>
+</head>
+
+<body class="portfolio-case-study-page rb-page">
+
+    <!-- Preloader -->
+<div id="preloader">
+    <div class="pre-container">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+    </div>
+</div>
+<!-- end Preloader -->
+
+    <div class="container-fluid">
+        <!-- box header -->
+        <header class="box-header case-study-site-header">
+            <div class="box-logo">
+                <a href="/" class="page-logo"><img src="/assets/img/logo-light.svg" width="230" alt="Logo"></a>
+                <a href="/" class="menu-logo"><img src="/assets/img/logo-dark.svg" width="150" alt="Logo"></a>
+            </div>
+            <nav class="case-study-header-breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <span class="case-study-header-breadcrumb__separator" aria-hidden="true">/</span>
+                <a href="/portfolio">Portfolio</a>
+            </nav>
+            <button class="case-study-search-trigger" type="button" aria-label="Search portfolio">
+                <span class="case-study-search-icon" aria-hidden="true"></span>
+                <span class="case-study-search-text">Search portfolio</span>
+            </button>
+            <!-- box-nav -->
+            <a class="box-primary-nav-trigger" href="#0">
+                <span class="box-menu-text">Menu</span><span class="box-menu-icon"></span>
+            </a>
+            <!-- box-primary-nav-trigger -->
+        </header>
+        <!-- end box header -->
+
+        <!-- nav -->
+<nav>
+    <div class="box-primary-nav row">
+        <div class="col-xs-6 text-center"><img src="/assets/img/ic_menu-side-img.png" style="width: 576px;"></div>
+        <div class="col-xs-6">
+            <ul>
+                <li class="box-label">Menu</li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/teaching.html">Design Educator</a></li>
+                <li class="nav-trigger"><a href="/#testimonials">Testimonials</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li class="nav-trigger"><a href="#get-in-touch">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- end nav -->
+
+
+    </div>
+
+<section class="case-study-top" aria-label="Case study introduction">
+    <div class="case-study-top__inner">
+        <header class="case-study-intro">
+            <p class="case-study-intro__label">RE:BALANCE · Wellness / Clinic</p>
+            <h1 class="case-study-intro__title">Designing a Multilingual Wellness Experience</h1>
+            <p class="case-study-intro__keywords">End-to-End Product Design · Branding · AI-Assisted Website Development</p>
+            <figure class="rb-hero">
+                <img class="rb-hero-image" src="/assets/posts/rebalance/clinic-hero.png" width="1670" height="941" alt="RE:BALANCE clinic mockup with the website on a desktop monitor, a booking concept on a tablet, branded print materials, and a holiday gift." fetchpriority="high">
+                <figcaption class="rb-hero-caption">
+                    <p class="case-study-intro__keywords"><strong>Scope:</strong> From Zero to Launch.</p>
+                    <p class="case-study-intro__keywords">Designing and building Brand identity UX and multilingual Wellness Experience</p>
+                </figcaption>
+            </figure>
+        </header>
+    </div>
+</section>
+<main class="container main-container post portfolio-post">
+    <div class="case-study-shell rb-content" id="case-content-start">
+            <div class="rb-challenge">
+                <h3>The design challenge</h3>
+                <p>How might we help first-time visitors understand reflexology, trust the practitioner, and feel ready to book?</p>
+                <p class="rb-challenge-summary">I led the transformation of a new reflexology practice into a cohesive wellness brand and multilingual digital experience, connecting business strategy, customer needs, brand identity and implementation.</p>
+            </div>
+        <section class="rb-section" id="opportunity">
+            <h2>Business Opportunity</h2>
+            <div class="rb-transformation">
+                <div class="rb-business-stage">
+                    <div class="rb-opportunity-image">
+                        <img src="/assets/posts/rebalance/opportunity-start.png" width="1521" height="1010" loading="lazy" alt="Starting point. A new practitioner with identity, website, print, and contact shown as separate opportunities.">
+                    </div>
+                    <h3>A new independent practice</h3>
+                    <p>Professional expertise with no established identity or digital presence.</p>
+                </div>
+                <div class="rb-business-stage rb-business-stage--launched">
+                    <div class="rb-opportunity-image">
+                        <img src="/assets/posts/rebalance/opportunity-ecosystem.png" width="1525" height="1011" loading="lazy" alt="Designed ecosystem. RE:BALANCE connects identity, website, print, and contact.">
+                        <span class="rb-opportunity-wordmark" aria-hidden="true"><img src="/assets/posts/rebalance/wordmark.svg" width="239" height="52" alt=""><img src="/assets/posts/rebalance/brand-leaves.svg" width="38" height="44" alt=""></span>
+                    </div>
+                    <h3>A connected wellness experience</h3>
+                    <p>A recognizable identity, a multilingual site, and print touchpoints with a clear path to contact.</p>
+                </div>
+            </div>
+            <ol class="rb-opportunity-process" aria-label="Process from opportunity to launch">
+                <li>Position</li>
+                <li><span aria-hidden="true">→</span> Design</li>
+                <li><span aria-hidden="true">→</span> Build</li>
+                <li><span aria-hidden="true">→</span> Launch</li>
+            </ol>
+            <h3>Early assumptions</h3>
+            <ul class="rb-assumptions">
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v14"/></svg><h4>Service understanding</h4><p>Visitors may be unfamiliar with reflexology.</p><p class="rb-assumption-takeaway">Explain the service before asking visitors to book.</p></li>
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M9 3v2m3 0c-1 6-4 9-8 11m2-7c1 3 4 6 7 7m1 4 4-10 4 10m-7-3h6"/></svg><h4>Language diversity</h4><p>Visitors may prefer information in their own language.</p><p class="rb-assumption-takeaway">Design for multilingual access.</p></li>
+                <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg><h4>Professional trust</h4><p>Visitors may want reassurance about the practitioner.</p><p class="rb-assumption-takeaway">Establish credibility early.</p></li>
+            </ul>
+        </section>
+
+        <section class="rb-section" id="journey">
+            <h2>Product Strategy</h2>
+            <h3 id="strategy-map">Interactive strategy-to-design map</h3>
+            <div class="rb-strategy">
+                <fieldset class="rb-ecosystem">
+                    <legend>Choose a priority to see its business need &amp; design decision</legend>
+                    <div class="rb-map-nodes">
+                    <label class="rb-node rb-node--discoverability"><input type="radio" name="rb-priority" value="discoverability" aria-controls="rb-panel-discoverability" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></svg>Discoverability</span></label>
+                    <label class="rb-node rb-node--trust"><input type="radio" name="rb-priority" value="trust" aria-controls="rb-panel-trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg>Trust</span></label>
+                    <label class="rb-node rb-node--accessibility"><input type="radio" name="rb-priority" value="accessibility" aria-controls="rb-panel-accessibility"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>Accessibility</span></label>
+                    <label class="rb-node rb-node--action"><input type="radio" name="rb-priority" value="action" aria-controls="rb-panel-action"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>Action</span></label>
+                    </div>
+                </fieldset>
+                <section class="rb-priority" id="rb-panel-discoverability" aria-label="Discoverability details">
+                    <h4>Discoverability</h4>
+                    <div class="rb-strategy-detail">
+                    <dl>
+                        <div><dt>Business need</dt><dd>Make a new practice recognizable.</dd></div>
+                        <div><dt>Design decision</dt><dd>Name the service up front and give the practice a recognizable identity.</dd></div>
+                        <div><dt>Implemented solution</dt><dd>A service-led homepage with an original illustrated hero and a clear first action.</dd></div>
+                    </dl>
+                    <figure class="rb-strategy-preview">
+                        <img src="/assets/posts/rebalance/strategy-discoverability.png" width="680" height="480" loading="lazy" decoding="async" alt="Homepage hero and service highlights.">
+                        <figcaption class="rb-small-caption">Homepage hero and service highlights</figcaption>
+                    </figure>
+                    </div>
+                </section>
+                <section class="rb-priority" id="rb-panel-trust" aria-label="Trust details">
+                    <h4>Trust</h4>
+                    <div class="rb-strategy-detail">
+                    <dl>
+                        <div><dt>Business need</dt><dd>Help first-time visitors feel comfortable reaching out.</dd></div>
+                        <div><dt>Design decision</dt><dd>Show who provides care and explain what a session involves.</dd></div>
+                        <div><dt>Implemented solution</dt><dd>A practitioner introduction with nursing and reflexology credentials, alongside an explanation of personalized care.</dd></div>
+                    </dl>
+                    <figure class="rb-strategy-preview">
+                        <img src="/assets/posts/rebalance/strategy-trust.png" width="559" height="258" loading="lazy" decoding="async" alt="Practice introduction and first-visit expectations.">
+                        <figcaption>Practice introduction and first-visit expectations</figcaption>
+                    </figure>
+                    </div>
+
+                </section>
+                <section class="rb-priority" id="rb-panel-accessibility" aria-label="Accessibility details">
+                    <h4>Accessibility</h4>
+                    <div class="rb-strategy-detail">
+                    <dl>
+                        <div><dt>Business need</dt><dd>Make the experience usable across language preferences and screen sizes.</dd></div>
+                        <div><dt>Design decision</dt><dd>Keep the content hierarchy consistent and account for right-to-left reading.</dd></div>
+                        <div><dt>Implemented solution</dt><dd>A visible three-language switcher, right-to-left support, and responsive layouts.</dd></div>
+                    </dl>
+                    <figure class="rb-strategy-preview">
+                        <img src="/assets/posts/rebalance/strategy-accessibility.png" width="792" height="406" loading="lazy" decoding="async" alt="English and French homepage comparison.">
+                        <figcaption>English and French homepage comparison</figcaption>
+                    </figure>
+                    </div>
+                </section>
+                <section class="rb-priority" id="rb-panel-action" aria-label="Action details">
+                    <h4>Action</h4>
+                    <div class="rb-strategy-detail">
+                    <dl>
+                        <div><dt>Business need</dt><dd>Give visitors a practical way to ask questions and arrange a visit.</dd></div>
+                        <div><dt>Design decision</dt><dd>Make WhatsApp the primary route, with phone and email available as alternatives.</dd></div>
+                        <div><dt>Implemented solution</dt><dd>A booking link in the hero and a dedicated contact section.</dd></div>
+                    </dl>
+                    <figure class="rb-strategy-preview">
+                        <img src="/assets/posts/rebalance/strategy-action.png" width="297" height="206" loading="lazy" decoding="async" alt="Contact options for WhatsApp, phone, and email.">
+                        <figcaption>Contact options for WhatsApp, phone, and email</figcaption>
+                    </figure>
+                    </div>
+
+                </section>
+            </div>
+        </section>
+
+        <section class="rb-section" id="customer-journey">
+            <h2>Customer Journey</h2>
+            <h3 id="journey-overview">From first impression to first conversation</h3>
+            <div class="rb-diagram rb-journey-scroll" tabindex="0" role="region" aria-labelledby="journey-overview">
+                <ol class="rb-flow rb-journey">
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg><strong>Discover</strong><span>Recognize the service at a glance.</span></li>
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 3 6 3 3 4v14c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v14"/></svg><strong>Understand</strong><span>See what a session involves.</span></li>
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Zm-3 9 2 2 4-4"/></svg><strong>Build trust</strong><span>Meet the practitioner and see her credentials.</span></li>
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4m8-4v4M8 12h8m-8 4h5"/></svg><strong>Build confidence</strong><span>Know what to expect and how to prepare for your first visit.</span></li>
+                    <li><svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 9h8m-8 3h5"/></svg><strong>Contact</strong><span>Arrange a visit directly.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="rb-section" id="identity">
+            <h2>Brand Positioning &amp; Identity</h2>
+            <h3>Balancing warmth with professional credibility</h3>
+            <p class="rb-full-width-copy">The identity combines expressive typography, natural illustrations and a grounded color palette to communicate personal care without losing professional credibility. The visual direction was developed collaboratively with the client.</p>
+            <h3 id="moodboard">Brand Moodboard</h3>
+            <figure class="rb-moodboard">
+                <a href="/assets/posts/rebalance/brand-moodboard.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE moodboard in a new tab">
+                    <img src="/assets/posts/rebalance/brand-moodboard.png" width="1664" height="934" loading="lazy" decoding="async" alt="RE:BALANCE moodboard with sage, terracotta, and ivory swatches, botanical and reflexology imagery, typography samples, and illustrated motifs.">
+                </a>
+                <figcaption class="rb-small-caption">Brand values, palette, typography, and illustration references.</figcaption>
+            </figure>
+            <h3 id="wordmark-exploration">Wordmark Exploration</h3>
+            <figure class="rb-moodboard">
+                <a href="/assets/posts/rebalance/wordmark-exploration.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE wordmark exploration in a new tab">
+                    <img src="/assets/posts/rebalance/wordmark-exploration.png" width="1676" height="913" loading="lazy" decoding="async" alt="Wordmark exploration progressing from serif, sans-serif, and script options through lettering refinements to the final script logo with a leaf accent.">
+                </a>
+                <figcaption class="rb-small-caption">Typography identity exploration.</figcaption>
+            </figure>
+            <h3 id="illustrative-language">Illustrative Language</h3>
+            <figure class="rb-moodboard">
+                <a href="/assets/posts/rebalance/illustrative-language.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE illustration board in a new tab">
+                    <img src="/assets/posts/rebalance/illustrative-language.png" width="1360" height="1028" loading="lazy" decoding="async" alt="Pencil studies beside finished sage and terracotta illustrations of leaves, reflexology points, flowing lines, stones, a heart, and a sunrise.">
+                </a>
+                <figcaption class="rb-small-caption">From pencil to illustrative reflexology and wellness motifs.</figcaption>
+            </figure>
+            <figure class="rb-moodboard">
+                <img src="/assets/posts/rebalance/illustrative-language-in-use.png" width="1526" height="970" loading="lazy" decoding="async" alt="Watercolor reflexology artwork with botanical leaves, stacked stones, and four illustrated service icons.">
+            </figure>
+        </section>
+
+
+        <section class="rb-section" id="website-design">
+            <h2>Website Design System &amp; Multilingual Experience</h2>
+            <h3>Personal care with professional credibility</h3>
+            <p class="rb-full-width-copy">The client chose the illustrated motifs and calm atmosphere. I paired the expressive artwork with a quiet reading area and clear calls to action. The foot illustration cues the service before visitors read a word.</p>
+            <p class="rb-full-width-copy">The homepage design brings together the illustrated hero, service highlights, and ways to get in touch.</p>
+            <figure class="rb-moodboard">
+                <a href="/assets/posts/rebalance/website-design.png" target="_blank" rel="noopener" aria-label="Open the full-size RE:BALANCE website design in a new tab">
+                    <img src="/assets/posts/rebalance/website-design.png" width="1025" height="1534" loading="lazy" decoding="async" alt="Full-page RE:BALANCE homepage design showing an illustrated hero, four service highlights, the practice introduction, a booking call to action, and contact options.">
+                </a>
+            </figure>
+            <h3>Multilingual layout adaptation</h3>
+            <p>Compare how navigation labels, headline wrapping, and booking button widths adapt across languages.</p>
+            <div class="rb-language-examples">
+                <figure class="rb-language-example">
+                    <img src="/assets/posts/rebalance/layout-english.png" width="560" height="578" alt="RE:BALANCE english homepage preview showing localized navigation, hero copy, and booking button." loading="lazy" decoding="async">
+                    <figcaption>English homepage preview</figcaption>
+                </figure>
+                <figure class="rb-language-example">
+                    <img src="/assets/posts/rebalance/layout-russian.png" width="566" height="578" alt="RE:BALANCE russian homepage preview showing localized navigation, hero copy, and booking button." loading="lazy" decoding="async">
+                    <figcaption>Russian homepage preview</figcaption>
+                </figure>
+                <figure class="rb-language-example">
+                    <img src="/assets/posts/rebalance/layout-french.png" width="564" height="578" alt="RE:BALANCE french homepage preview showing localized navigation, hero copy, and booking button." loading="lazy" decoding="async">
+                    <figcaption>French homepage preview</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="rb-section rb-ds" id="design-system">
+            <h2>Design System Components</h2>
+            <p>Visual examples of the RE:BALANCE palette, typography, icons, and interface elements.</p>
+            <div class="rb-ds-grid">
+                <div class="rb-ds-panel">
+                    <h3>Color palette</h3>
+                    <dl class="rb-ds-swatches">
+                        <div><dt><span style="--swatch:#2F4A2C" aria-hidden="true"></span>Deep Green</dt><dd>#2F4A2C</dd></div>
+                        <div><dt><span style="--swatch:#768560" aria-hidden="true"></span>Sage</dt><dd>#768560</dd></div>
+                        <div><dt><span style="--swatch:#C8D0B1" aria-hidden="true"></span>Light Sage</dt><dd>#C8D0B1</dd></div>
+                        <div><dt><span style="--swatch:#D58A5A" aria-hidden="true"></span>Terracotta</dt><dd>#D58A5A</dd></div>
+                        <div><dt><span style="--swatch:#F5E6D9" aria-hidden="true"></span>Beige</dt><dd>#F5E6D9</dd></div>
+                        <div><dt><span style="--swatch:#FFF9F2" aria-hidden="true"></span>Ivory</dt><dd>#FFF9F2</dd></div>
+                    </dl>
+                    <h3>Typography</h3>
+                    <dl class="rb-ds-type">
+                        <div><dt><span aria-hidden="true">Aa</span> Poppins Semibold</dt><dd>Headings and component labels</dd></div>
+                        <div><dt><span aria-hidden="true">Aa</span> Poppins Regular</dt><dd>Body copy and interface text</dd></div>
+                    </dl>
+                    <h3>Icons</h3>
+                    <ul class="rb-ds-icons" aria-label="Icon samples">
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Calendar</li><li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</li><li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c-2 3 6 13 10 15 3 1 5-1 6-3l-5-3-2 2c-3-2-5-4-6-7l2-2z"/></svg>Phone</li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-5 8-8 15-14M11 13C7 14 4 10 4 5c6 0 9 2 8 7m1-1c0-5 3-8 8-9 0 6-3 10-8 10"/></svg>Leaf</li><li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 17 3 13 3 8c0-6 7-7 9-2 2-5 9-4 9 2 0 5-6 9-9 13Z"/></svg>Care</li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/></svg>Profile</li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="10" ry="3"/><ellipse cx="12" cy="12" rx="7" ry="3"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg>Stones</li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 0 1 14 0M12 3v3M5 6l2 2m12-2-2 2M2 12l3 1m17-1-3 1M1 18h2m18 0h2"/></svg>Sun</li>
+                    </ul>
+                </div>
+                <div class="rb-ds-panel">
+                    <h3>Buttons and states</h3>
+                    <table class="rb-ds-states">
+                        <thead><tr><td></td><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Pressed</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Primary</th><td><span class="rb-ds-pill rb-ds-primary">Book a session</span></td><td><span class="rb-ds-pill rb-ds-primary-hover">Book a session</span></td><td><span class="rb-ds-pill rb-ds-primary-pressed">Book a session</span></td></tr>
+                            <tr><th scope="row">Secondary</th><td><span class="rb-ds-pill rb-ds-secondary">Learn more</span></td><td><span class="rb-ds-pill rb-ds-secondary-hover">Learn more</span></td><td><span class="rb-ds-pill rb-ds-secondary-pressed">Learn more</span></td></tr>
+                            <tr><th scope="row">Ghost</th><td><span class="rb-ds-pill rb-ds-ghost">View details</span></td><td><span class="rb-ds-pill rb-ds-ghost-hover">View details</span></td><td><span class="rb-ds-pill rb-ds-ghost-pressed">View details</span></td></tr>
+                        </tbody>
+                    </table>
+                    <h3>Form elements</h3>
+                    <ul class="rb-ds-fields">
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/></svg> Full name <span class="rb-ds-required" aria-label="required">*</span></li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Email <span class="rb-ds-required" aria-label="required">*</span></li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 5c-2 3 6 13 10 15 3 1 5-1 6-3l-5-3-2 2c-3-2-5-4-6-7l2-2z"/></svg> Phone number <span class="rb-ds-required" aria-label="required">*</span></li>
+                        <li><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="10" ry="3"/><ellipse cx="12" cy="12" rx="7" ry="3"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg> <span>Select a preference</span> <svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></li>
+                    </ul>
+                    <ul class="rb-ds-options" aria-label="Checkbox and radio examples">
+                        <li><span class="rb-ds-check rb-ds-marked" aria-hidden="true">✓</span>Email (selected)</li>
+                        <li><span class="rb-ds-check" aria-hidden="true"></span>Text (SMS)</li>
+                        <li><span class="rb-ds-check" aria-hidden="true"></span>WhatsApp</li>
+                        <li><span class="rb-ds-radio rb-ds-marked" aria-hidden="true"></span>Selected</li>
+                        <li><span class="rb-ds-radio" aria-hidden="true"></span>Unselected</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rb-ds-panel">
+                <h3>Calendar &amp; Time Picker</h3>
+                <div class="rb-ds-calendar">
+                    <table>
+                        <caption><span aria-hidden="true">‹</span> March 2026 <span aria-hidden="true">›</span></caption>
+                        <thead><tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+                        <tbody>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+                                <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+                                <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+                                <tr><td>16</td><td>17</td><td>18</td><td>19</td><td><span aria-current="date">20</span></td><td>21</td><td>22</td></tr>
+                                <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+                                <tr><td>30</td><td>31</td><td></td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="rb-ds-time-panel"><h4>Choose a time</h4><ul class="rb-ds-times"><li class="rb-ds-pill">10:00</li><li class="rb-ds-pill" aria-current="true">13:00</li><li class="rb-ds-pill">11:00</li><li class="rb-ds-pill">14:30</li><li class="rb-ds-pill">16:00</li><li class="rb-ds-pill">17:00</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rb-section" id="workflow">
+            <h2>AI-Assisted Design-to-Code Workflow</h2>
+            <p>I chose the positioning, hierarchy, and interaction patterns. Copilot helped explore options and translate those decisions into code.</p>
+            <figure class="rb-workflow-overview">
+                <figcaption>
+                    <strong>My design judgment guides each stage</strong>
+                    <span>Set direction, make design decisions, evaluate AI output, and check quality and consistency.</span>
+                </figcaption>
+                <ol class="rb-workflow-track">
+                    <li>
+                        <svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+                        <strong>Strategy</strong>
+                        <span>Customer journey and experience plan</span>
+                    </li>
+                    <li>
+                        <svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18m-12 0v12m3-8h6m-6 4h6"/></svg>
+                        <strong>Figma / Design</strong>
+                        <span>UX, UI, and components</span>
+                    </li>
+                    <li>
+                        <svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>
+                        <strong>GitHub</strong>
+                        <span>AI-assisted code and implementation</span>
+                    </li>
+                    <li>
+                        <svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18m-13 6 3 3 5-5"/></svg>
+                        <strong>Quality Review</strong>
+                        <span>Test, refine, and check consistency</span>
+                    </li>
+                    <li>
+                        <svg class="rb-story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18m-15 4h5m-5 4h5m3-4h4v5h-4z"/></svg>
+                        <strong>Live Site</strong>
+                        <span>Multilingual launch and delivery</span>
+                    </li>
+                </ol>
+            </figure>
+            <div class="rb-selection">
+                <fieldset>
+                    <legend>Select a workflow stage</legend>
+                    <div class="rb-choices">
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-stage" aria-controls="rb-stage-define" checked>
+                        <span class="rb-choice-label"><span class="rb-choice-index" aria-hidden="true">01</span>Define</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-stage" aria-controls="rb-stage-design">
+                        <span class="rb-choice-label"><span class="rb-choice-index" aria-hidden="true">02</span>Design</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-stage" aria-controls="rb-stage-build">
+                        <span class="rb-choice-label"><span class="rb-choice-index" aria-hidden="true">03</span>Build</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-stage" aria-controls="rb-stage-validate">
+                        <span class="rb-choice-label"><span class="rb-choice-index" aria-hidden="true">04</span>Validate</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-stage" aria-controls="rb-stage-launch">
+                        <span class="rb-choice-label"><span class="rb-choice-index" aria-hidden="true">05</span>Launch</span>
+                    </label>
+                    </div>
+                </fieldset>
+                <section class="rb-selection-panel" id="rb-stage-define" aria-label="Define details">
+                    <h3>Define</h3>
+                    <dl>
+                        <div><dt>Design activity</dt><dd>Set the positioning and customer journey around understanding reflexology, trusting the practitioner, and arranging a visit.</dd></div>
+                        <div><dt>Deliverable</dt><dd>Product strategy and five-step customer journey.</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-stage-design" aria-label="Design details">
+                    <h3>Design</h3>
+                    <dl>
+                        <div><dt>Design activity</dt><dd>Explore identity directions and use Figma to define layouts and interactions for the multilingual site.</dd></div>
+                        <div><dt>Deliverable</dt><dd>Wordmark exploration and responsive design specifications.</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-stage-build" aria-label="Build details">
+                    <h3>Build</h3>
+                    <dl>
+                        <div><dt>Design activity</dt><dd>Translate design decisions into code directly. Use Copilot to explore implementation options and review changes with the developer in GitHub.</dd></div>
+                        <div><dt>Deliverable</dt><dd>Responsive site, language switcher, and direct contact paths.</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-stage-validate" aria-label="Validate details">
+                    <h3>Validate</h3>
+                    <dl>
+                        <div><dt>Design activity</dt><dd>Review the layout in the browser and check language switching, right-to-left reading, and contact paths.</dd></div>
+                        <div><dt>Deliverable</dt><dd>Desktop and mobile browser views and verified contact paths.</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-stage-launch" aria-label="Launch details">
+                    <h3>Launch</h3>
+                    <dl>
+                        <div><dt>Design activity</dt><dd>Refine the experience after review and approve the final version for release.</dd></div>
+                        <div><dt>Deliverable</dt><dd>Live multilingual RE:BALANCE website.</dd></div>
+                    </dl>
+                </section>
+            </div>
+        </section>
+
+        <section class="rb-section" id="governance">
+            <h2>Human-Led Design &amp; AI Decision Matrix</h2>
+            <div class="rb-selection">
+                <fieldset>
+                    <legend>Select a decision to see the review criteria</legend>
+                    <div class="rb-choices">
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-verdict" aria-controls="rb-verdict-accept" checked>
+                        <span class="rb-choice-label">Accept</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-verdict" aria-controls="rb-verdict-refine">
+                        <span class="rb-choice-label">Refine</span>
+                    </label>
+                    <label class="rb-choice">
+                        <input type="radio" name="rb-verdict" aria-controls="rb-verdict-reject">
+                        <span class="rb-choice-label">Reject</span>
+                    </label>
+                    </div>
+                </fieldset>
+                <section class="rb-selection-panel" id="rb-verdict-accept" aria-label="Accept details">
+                    <h3>Accept</h3>
+                    <dl>
+                        <div><dt>Example</dt><dd>A Copilot code suggestion helps implement an approved interaction.</dd></div>
+                        <div><dt>Review criteria</dt><dd>Accept after checking correctness, fit with the design, and browser behavior.</dd></div>
+                        <div><dt>Decision owner</dt><dd>Developer and designer</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-verdict-refine" aria-label="Refine details">
+                    <h3>Refine</h3>
+                    <dl>
+                        <div><dt>Example</dt><dd>AI-assisted multilingual copy needs a tone, meaning, or layout adjustment.</dd></div>
+                        <div><dt>Review criteria</dt><dd>Revise the wording, then check meaning, cultural context, and fit in the layout.</dd></div>
+                        <div><dt>Decision owner</dt><dd>Designer, with developer support for layout</dd></div>
+                    </dl>
+                </section>
+                <section class="rb-selection-panel" id="rb-verdict-reject" aria-label="Reject details">
+                    <h3>Reject</h3>
+                    <dl>
+                        <div><dt>Example</dt><dd>A suggestion introduces an unsupported wellness claim, invented credential, or change outside the approved scope.</dd></div>
+                        <div><dt>Review criteria</dt><dd>Discard it and keep the approved content or implementation.</dd></div>
+                        <div><dt>Decision owner</dt><dd>Designer for claims and scope, developer for code changes</dd></div>
+                    </dl>
+                </section>
+            </div>
+            <dl class="rb-cards">
+                <div><dt>Human Approval</dt><dd>I review AI suggestions in context and verify the result before release.</dd></div>
+            </dl>
+        </section>
+
+        <section class="rb-section" id="print">
+            <h2>Physical &amp; Digital Brand Experience</h2>
+            <p>A cohesive brand experience across digital and physical touchpoints, connecting the website, clinic environment, print materials, and branded merchandise through a consistent visual identity.</p>
+            <div class="rb-gallery rb-print-gallery">
+                <figure>
+                    <img src="/assets/posts/rebalance/print-framed-artwork.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Framed RE:BALANCE artwork displayed above a wooden clinic console.">
+                    <figcaption>Framed clinic artwork</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/posts/rebalance/print-holiday-gift-v2.png" width="1536" height="1024" loading="lazy" decoding="async" alt="RE:BALANCE holiday gift box with branded socks and a greeting card.">
+                    <figcaption>Holiday gift</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/posts/rebalance/print-business-card.png" width="1448" height="1086" loading="lazy" decoding="async" alt="RE:BALANCE business cards displayed in a wooden reception tray.">
+                    <figcaption>Business card</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/posts/rebalance/print-screen-mockup.png" width="1536" height="1024" loading="lazy" decoding="async" alt="RE:BALANCE website design shown on a laptop, tablet, and phone.">
+                    <figcaption>Website screen mockup</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="rb-section rb-outcome" id="outcome">
+            <h2>Outcome</h2>
+            <p>Through human-led design and AI-assisted implementation, I contributed directly to bringing the experience from concept to launch. A live multilingual website that introduces the practice, explains what to expect, and helps visitors arrange a first session.</p>
+            <dl class="rb-outcome-measures">
+                <div><dt>Business and brand foundation</dt><dd>0 → 1</dd></div>
+                <div><dt>Supported languages</dt><dd>3</dd></div>
+                <div><dt>Strategy, design and delivery</dt><dd>End-to-end</dd></div>
+            </dl>
+        </section>
+    </div>
+</main>
+
+<!-- portfolio-page-ending:start -->
+<div class="portfolio-page-ending">
+    <div class="portfolio-page-ending__inner">
+        <section class="portfolio-ending-section portfolio-ending-section--projects" aria-labelledby="other-projects-rebalance">
+            <div class="portfolio-ending-section__header">
+                <p class="portfolio-ending-eyebrow">OTHER PROJECTS</p>
+                <h2 class="portfolio-ending-heading" id="other-projects-rebalance">Browse more portfolio work</h2>
+            </div>
+            <div class="portfolio-project-grid">
+                <a class="portfolio-project-card" href="/wbd-hud">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/wb-feaut-img.png" alt="Preview of the WBD game HUD navigation case study" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Interaction Design</span>
+                        <span class="portfolio-project-card__title">WBD HUD</span>
+                        <span class="portfolio-project-card__description">A dense game HUD system focused on navigation clarity, tile maps, accessibility, and reusable patterns.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/smart-tv">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_tv-samsung.png" alt="Preview of a Smart TV interaction design case study" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Interaction Design</span>
+                        <span class="portfolio-project-card__title">Smart TV UX</span>
+                        <span class="portfolio-project-card__description">Visual-first interaction concepts for cross-device TV experiences and re-engagement flows.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/colour-accessibility">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_bberry_color1.png" alt="Preview of BlackBerry dark theme accessibility guidelines" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Accessibility</span>
+                        <span class="portfolio-project-card__title">Dark Theme</span>
+                        <span class="portfolio-project-card__description">BlackBerry dark and light theme guidelines shaped around contrast, readability, and inclusive UX.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/bb-brand">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_bberry_poster2.png" alt="Preview of BlackBerry brand packaging guidelines" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Branding</span>
+                        <span class="portfolio-project-card__title">BlackBerry Brand</span>
+                        <span class="portfolio-project-card__description">Packaging and brand marketing guidelines across product, print, and visual identity touchpoints.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/design-guidelines">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2021-06-29-p_bsims_web_guideline/fp_ph_bberry_bsimsportala.png" alt="Preview of enterprise web UI design system guidelines" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Design Systems</span>
+                        <span class="portfolio-project-card__title">Design System</span>
+                        <span class="portfolio-project-card__description">Enterprise web UI guidelines for dashboards, components, empty states, and accessibility rules.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/empty-data">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2021-01-01-b_EmptyData_Illustrations/fp_ph_bberry_emptydata.png" alt="Preview of onboarding and empty-state illustration work" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Illustration</span>
+                        <span class="portfolio-project-card__title">Empty Data</span>
+                        <span class="portfolio-project-card__description">Onboarding and empty-state illustrations that guide users through first-use product moments.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/customer-satisfaction-kiosk">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2018-05-02-customer-satisfaction-kiosk/fp_customer-journey.jpg" alt="Preview of the customer satisfaction kiosk journey" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">UX Research</span>
+                        <span class="portfolio-project-card__title">Customer Kiosk</span>
+                        <span class="portfolio-project-card__description">A service kiosk and app concept for measuring customer satisfaction and operational feedback.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/wizits">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2015-07-26-wizits/fp_ph_wizits.jpg" alt="Preview of the Wizits mobile game case study" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Interaction Design</span>
+                        <span class="portfolio-project-card__title">Wizits Game</span>
+                        <span class="portfolio-project-card__description">A mobile game interface with character art, themed screens, animation, and playful UX systems.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/tjx-market">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_tjx.png" alt="Preview of the TJX Market mobile app concept" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Interaction Design</span>
+                        <span class="portfolio-project-card__title">TJX Market</span>
+                        <span class="portfolio-project-card__description">A multi-brand retail app concept exploring navigation, product discovery, and mobile shopping.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/sharplight">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_sharplight3.png" alt="Preview of the SharpLight beauty spa campaign" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Branding</span>
+                        <span class="portfolio-project-card__title">SharpLight</span>
+                        <span class="portfolio-project-card__description">Beauty spa campaign materials spanning print design, promotional layouts, and branded visuals.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/bwin">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_bwin.png" alt="Preview of the Bwin festive game promotion" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Branding</span>
+                        <span class="portfolio-project-card__title">Bwin Promo</span>
+                        <span class="portfolio-project-card__description">A festive gaming promotion with campaign concepts, interface graphics, and seasonal art direction.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/power-center">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2021-06-31-p_bb-power_centre/featureimage2.png" alt="Preview of the BlackBerry Power Center app" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Data Visualization</span>
+                        <span class="portfolio-project-card__title">Power Center</span>
+                        <span class="portfolio-project-card__description">Battery app interaction design with information architecture, visual states, and usage insights.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/Interior-Illustrations">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/2021-06-28-p_Interior-Illustrations/Image3-kitchen.webp" alt="Preview of interior design illustration work" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Illustration</span>
+                        <span class="portfolio-project-card__title">Interior Art</span>
+                        <span class="portfolio-project-card__description">Interior and architectural illustrations using 3D composition, rooms, textures, and visual mood.</span>
+                    </span>
+                </a>
+                <a class="portfolio-project-card" href="/3d-exhibition">
+                    <span class="portfolio-project-card__image">
+                        <img src="/assets/posts/FeaturedPortfolio- photos/fp_ph_3D.png" alt="Preview of 3D exhibition design work" loading="lazy">
+                    </span>
+                    <span class="portfolio-project-card__content">
+                        <span class="portfolio-project-card__category">Physical + Digital Experience</span>
+                        <span class="portfolio-project-card__title">3D Exhibition</span>
+                        <span class="portfolio-project-card__description">Exhibition work connecting brand identity, spatial planning, interactive kiosks, product displays, and service conversations.</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+        <section class="portfolio-ending-section portfolio-ending-section--pages" aria-labelledby="other-pages-labella-umbrella">
+            <h2 class="portfolio-ending-heading portfolio-ending-heading--small" id="other-pages-labella-umbrella">Other Pages</h2>
+            <nav class="portfolio-page-nav" aria-label="Other pages">
+                <a class="portfolio-page-pill" href="/about.html">About</a>
+                <a class="portfolio-page-pill" href="/portfolio">Portfolio</a>
+                <a class="portfolio-page-pill" href="/#testimonials">Testimonials</a>
+                <a class="portfolio-page-pill" href="/teaching.html">Workshops</a>
+            </nav>
+        </section>
+    </div>
+    <section class="connect-footer-section connect-footer-section--portfolio" id="get-in-touch" aria-labelledby="connect-footer-title-rebalance">
+        <div class="connect-footer-shell">
+            <div class="connect-footer-visual">
+                <img src="/assets/img/get_intouch/img_contact-portfolio.png" alt="Project overview, case study, and wireframe design boards with a color palette and pencils" loading="lazy" decoding="async">
+            </div>
+            <div class="connect-footer-content">
+                <p class="section-eyebrow section-eyebrow--center">Let’s shape what comes next.</p>
+                <h2 id="connect-footer-title-rebalance">Challenges create opportunities to <span class="connect-footer-accent">explore, innovate &amp; make an impact.</span></h2>
+                <p class="connect-footer-subtitle">Let’s shape what comes next.</p>
+                <div class="connect-footer-actions">
+                    <a href="mailto:victoria@curlydesigner.com" aria-label="Email Victoria"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></a>
+                    <a href="https://www.linkedin.com/in/curlydesigner/" target="_blank" rel="noopener noreferrer" aria-label="Visit Victoria’s LinkedIn profile"><ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon></a>
+                </div>
+            </div>
+            <div class="connect-footer-landscape" aria-hidden="true">
+                <img src="/assets/img/get_intouch/img_contactme-landscape-3d.png" alt="" loading="lazy" decoding="async">
+            </div>
+        </div>
+    </section>
+</div>
+<!-- portfolio-page-ending:end -->
+
+    <!-- footer -->
+<footer class="no-print">
+    <div class="container-fluid">
+        <p class="copyright">© CurlyDesigner2026</p>
+    </div>
+</footer>
+<!-- end footer -->
+
+    <!-- back to top -->
+    <a href="#0" class="cd-top"><ion-icon name="chevron-up-outline"></ion-icon></a>
+    <!-- end back to top -->
+
+
+    <!-- jQuery -->
+<script src="/assets/js/jquery-2.1.1.js"></script>
+<!--  plugins -->
+<script src="/assets/js/bootstrap.min.js"></script>
+<script src="/assets/js/menu.js?v=case-study-nav-20260812h"></script>
+<script src="/assets/js/animated-headline.js"></script>
+<script src="/assets/js/isotope.pkgd.min.js"></script>
+
+<!-- slick slider -->
+<script src="/assets/js/plugins/slick/slick.min.js"></script>
+
+<!--  custom script -->
+<script src="/assets/js/custom.js"></script>
+<script src="/assets/js/case-study-navigation.js?v=rebalance-journey-20261225"></script>
+<script src="/assets/js/portfolio-search.js?v=case-study-nav-20260812h"></script>
+<!--  ionicons script -->
+<script type="module" src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"></script>
+
+</body>
+
+</html>
