@@ -291,18 +291,11 @@
 .rb-ds-calendar :is(th,td) { padding: 0; text-align: center; font-size: var(--rb-type-label); }
 .rb-ds-calendar td [aria-current] { display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; border-radius: 50%; }
 .rb-ds-times { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; max-width: 270px; }
-.rb-ds-benefits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; text-align: center; }
-.rb-ds-benefits > div { padding: 10px 6px; }
 .rb-ds-icon { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--ds-beige); }
 .rb-ds-icon .rb-ds-line { color: #9c4f2b; width: 40px; height: 40px; }
-.rb-ds-benefits h4 { margin: 10px 0 6px; }
-.rb-ds-benefits p, .rb-ds-practitioner p { margin-bottom: 0; }
-.rb-ds-practitioner { display: grid; grid-template-columns: 1fr minmax(0, .7fr); align-items: center; gap: 20px; padding-block: 20px; border-top: 1px solid var(--ds-border); }
-.rb-ds-practitioner img { width: 100%; height: auto; border-radius: 35% 24% 33% 26%; }
 @media (max-width: 1050px) { .rb-ds-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
-    .rb-ds-calendar, .rb-ds-practitioner { grid-template-columns: 1fr; }
-    .rb-ds-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .rb-ds-calendar { grid-template-columns: 1fr; }
     .rb-ds-states .rb-ds-pill { padding-inline: 5px; }
 }
 
@@ -318,12 +311,6 @@
 .rb-ds-fields li { min-height: 44px; gap: 10px; }
 .rb-ds-icons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .rb-ds-icons .rb-ds-line { width: 28px; height: 28px; }
-.rb-ds-benefits { gap: 0; }
-.rb-ds-benefits > div { padding: 14px 12px; }
-.rb-ds-benefits > div + div { border-left: 1px solid var(--ds-border); }
-.rb-ds-benefits h4 { min-height: 2.7em; display: grid; align-items: center; text-wrap: balance; }
-.rb-ds-practitioner h4 { max-width: 23ch; margin: 8px 0 10px; font-weight: 600; }
-.rb-page .rb-content .rb-ds-practitioner .rb-ds-kicker { color: #87472d; font-size: 15px; font-weight: 600; }
 @container (max-width: 360px) {
     .rb-ds-states { border-spacing: 3px 8px; }
     .rb-ds-states th:first-child { width: 21%; }
@@ -331,7 +318,6 @@
 }
 @media (max-width: 640px) {
     .rb-ds-time-panel { padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--ds-border); }
-    .rb-ds-benefits > div:nth-child(odd) { border-left: 0; }
 }
 .rb-page .rb-content .rb-challenge .rb-challenge-summary {
     margin-top: 16px;
@@ -505,6 +491,11 @@
     border-color: var(--rb-accent);
     box-shadow: inset 0 -3px 0 var(--rb-accent);
 }
+.rb-ds-illustrated-icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; }
+.rb-ds-illustrated-icons li { display: grid; justify-items: center; padding: 8px 0; }
+.rb-ds-illustrated-icons li + li { border-left: 1px solid var(--rb-frame); }
+.rb-ds-illustrated-icons .rb-ds-icon { width: clamp(34px, 8vw, 64px); height: clamp(34px, 8vw, 64px); }
+.rb-ds-illustrated-icons .rb-ds-line { width: 55%; height: 55%; }
 </style>
 </head>
 
@@ -772,7 +763,7 @@
 
         <section class="rb-section rb-ds" id="design-system">
             <h2>Design System Components</h2>
-            <p>Visual examples of the RE:BALANCE palette, typography, interface elements, and how they come together. The calendar illustrates a proposed appointment flow.</p>
+            <p>Visual examples of the RE:BALANCE palette, typography, icons, and interface elements. The calendar illustrates a proposed appointment flow.</p>
             <div class="rb-ds-grid">
                 <div class="rb-ds-panel">
                     <h3>Color palette</h3>
@@ -842,18 +833,14 @@
                     <div class="rb-ds-time-panel"><h4>Choose a time</h4><ul class="rb-ds-times"><li class="rb-ds-pill">10:00</li><li class="rb-ds-pill" aria-current="true">13:00</li><li class="rb-ds-pill">11:00</li><li class="rb-ds-pill">14:30</li><li class="rb-ds-pill">16:00</li><li class="rb-ds-pill">17:00</li></ul></div>
                 </div>
             </div>
-            <div class="rb-ds-panel rb-ds-composition">
-                <h3>Components in context</h3>
-                <div class="rb-ds-benefits">
-                        <div><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 17 3 13 3 8c0-6 7-7 9-2 2-5 9-4 9 2 0 5-6 9-9 13Z"/></svg></span><h4>Mindful touch</h4><p>Gentle, focused touch with pressure adjusted to your comfort.</p></div>
-                        <div><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="10" ry="3"/><ellipse cx="12" cy="12" rx="7" ry="3"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg></span><h4>Balance and harmony</h4><p>A moment to slow down and reconnect.</p></div>
-                        <div><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 0 1 14 0M12 3v3M5 6l2 2m12-2-2 2M2 12l3 1m17-1-3 1M1 18h2m18 0h2"/></svg></span><h4>Deep relaxation</h4><p>A peaceful experience designed to ease everyday tension.</p></div>
-                        <div><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-5 8-8 15-14M11 13C7 14 4 10 4 5c6 0 9 2 8 7m1-1c0-5 3-8 8-9 0 6-3 10-8 10"/></svg></span><h4>Personalized approach</h4><p>Each session is tailored to your needs and sensitivities.</p></div>
-                </div>
-                <div class="rb-ds-practitioner">
-                    <div><p class="rb-ds-kicker">About the practitioner</p><h4>A professional, attentive approach to reflexology.</h4><p>Each session is shaped around your comfort, with gentle pressure and a pace that suits you.</p></div>
-                    <img src="/assets/posts/rebalance/practitioner-photo.png" width="406" height="324" loading="lazy" decoding="async" alt="Hands gently holding a foot during a reflexology session">
-                </div>
+            <div class="rb-ds-panel">
+                <h3>Illustrated icons</h3>
+                <ul class="rb-ds-illustrated-icons">
+                    <li aria-label="Mindful touch"><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 17 3 13 3 8c0-6 7-7 9-2 2-5 9-4 9 2 0 5-6 9-9 13Z"/></svg></span></li>
+                    <li aria-label="Balance and harmony"><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="18" rx="10" ry="3"/><ellipse cx="12" cy="12" rx="7" ry="3"/><ellipse cx="12" cy="6" rx="5" ry="3"/></svg></span></li>
+                    <li aria-label="Deep relaxation"><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 0 1 14 0M12 3v3M5 6l2 2m12-2-2 2M2 12l3 1m17-1-3 1M1 18h2m18 0h2"/></svg></span></li>
+                    <li aria-label="Personalized approach"><span class="rb-ds-icon"><svg class="rb-ds-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c4-5 8-8 15-14M11 13C7 14 4 10 4 5c6 0 9 2 8 7m1-1c0-5 3-8 8-9 0 6-3 10-8 10"/></svg></span></li>
+                </ul>
             </div>
         </section>
 
