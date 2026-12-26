@@ -56,9 +56,9 @@
             --hero-pink: #f878d4;
             position: relative;
             isolation: isolate;
-            min-height: min(880px, 100vh);
+            min-height: 0;
             overflow: hidden;
-            padding: 154px 0 92px;
+            padding: 154px 0 56px;
             background:
                 radial-gradient(circle at 74% 48%, rgba(88, 57, 179, 0.24), transparent 33%),
                 radial-gradient(circle at 19% 30%, rgba(72, 47, 145, 0.16), transparent 26%),
@@ -303,7 +303,7 @@
         .teaching-topics-section {
             position: relative;
             overflow: hidden;
-            padding: clamp(50px, 5vw, 78px) 0 clamp(90px, 8vw, 132px);
+            padding: clamp(32px, 3.5vw, 48px) 0 clamp(90px, 8vw, 132px);
             background:
                 radial-gradient(circle at 8% 30%, rgba(139, 111, 222, 0.06), transparent 22%),
                 radial-gradient(circle at 90% 72%, rgba(106, 188, 149, 0.07), transparent 24%),
@@ -478,7 +478,7 @@
         .teaching-where-section {
             position: relative;
             overflow: hidden;
-            padding: clamp(86px, 9vw, 136px) 0 clamp(96px, 10vw, 154px);
+            padding: clamp(86px, 9vw, 136px) 0 clamp(60px, 6vw, 84px);
             border-top: 0;
             background:
                 radial-gradient(circle at 88% 14%, rgba(117, 87, 232, 0.09), transparent 25%),
@@ -898,7 +898,7 @@
         .academic-practice-section {
             position: relative;
             overflow: hidden;
-            padding: clamp(94px, 9vw, 132px) 0 clamp(128px, 11vw, 168px);
+            padding: clamp(58px, 5.5vw, 80px) 0 clamp(128px, 11vw, 168px);
             background:
                 radial-gradient(circle at 8% 18%, rgba(117, 87, 232, 0.07), transparent 23%),
                 radial-gradient(circle at 92% 80%, rgba(87, 152, 245, 0.06), transparent 24%),
@@ -2207,7 +2207,7 @@
 
         @media (max-width: 991px) {
             .teaching-hero.teaching-quote-showcase {
-                padding: 130px 0 88px;
+                padding: 130px 0 52px;
             }
 
             .teaching-hero-shell {
@@ -2283,7 +2283,7 @@
             }
 
             .teaching-hero.teaching-quote-showcase {
-                padding: 112px 0 72px;
+                padding: 112px 0 48px;
             }
 
             .teaching-hero-shell {
@@ -2435,7 +2435,7 @@
             }
 
             .teaching-topics-section {
-                padding-top: 42px;
+                padding-top: 32px;
             }
 
             .teaching-topics-shell {
@@ -2484,7 +2484,7 @@
             }
 
             .teaching-where-section {
-                padding: 76px 0 92px;
+                padding: 76px 0 54px;
             }
 
             .teaching-where-shell {
@@ -2552,7 +2552,7 @@
             }
 
             .academic-practice-section {
-                padding: 82px 0 112px;
+                padding: 52px 0 112px;
             }
 
             .academic-practice-grid {
@@ -3049,6 +3049,10 @@
             font-weight: 400;
             line-height: 1.5;
             cursor: pointer;
+        }
+
+        .teaching-page .connect-permission[hidden] {
+            display: none;
         }
 
         .teaching-page .connect-permission input {
@@ -3820,9 +3824,9 @@
                         </label>
                     </div>
 
-                    <label class="connect-permission" for="review-anonymous">
-                        <input id="review-anonymous" name="anonymous" type="checkbox">
-                        <span>If my message is shared publicly, please keep it anonymous.</span>
+                    <label class="connect-permission" for="review-anonymous" hidden>
+                        <input id="review-anonymous" name="anonymous" type="checkbox" disabled>
+                        <span>Please keep my reflection anonymous.</span>
                     </label>
 
                     <button class="connect-send-button" type="submit">
@@ -3924,6 +3928,18 @@
         var successMessage = document.getElementById('teaching-form-success');
         if (!form) return;
 
+        var reflection = document.getElementById('interest-collaboration');
+        var anonymous = document.getElementById('review-anonymous');
+
+        function syncAnonymity() {
+          anonymous.closest('label').hidden = !reflection.checked;
+          anonymous.disabled = !reflection.checked;
+        }
+
+        form.addEventListener('change', syncAnonymity);
+        window.addEventListener('pageshow', syncAnonymity);
+        syncAnonymity();
+
         form.addEventListener('submit', function (event) {
           event.preventDefault();
 
@@ -3937,11 +3953,14 @@
             'Email: ' + (formData.get('email') || ''),
             'Organization or role: ' + (formData.get('role') || ''),
             'Reason for getting in touch: ' + (formData.get('interest') || ''),
-            'Keep public message anonymous: ' + (formData.get('anonymous') ? 'Yes' : 'No'),
             '',
             'Message:',
             formData.get('message') || ''
           ];
+
+          if (reflection.checked && formData.has('anonymous')) {
+            bodyLines.splice(4, 0, 'Please keep my reflection anonymous.');
+          }
 
           var mailtoHref = 'mailto:victoria@curlydesigner.com'
             + '?subject=' + encodeURIComponent(subject)
@@ -3952,6 +3971,7 @@
           }
 
           form.reset();
+          syncAnonymity();
 
           window.setTimeout(function () {
             window.location.href = mailtoHref;
